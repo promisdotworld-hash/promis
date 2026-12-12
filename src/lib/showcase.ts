@@ -25,7 +25,8 @@ export async function showcase(): Promise<ShowcaseItem[]> {
   const keys = (await store.listDocs("sites/")).slice(-300);
   const all = await Promise.all(keys.map((k) => store.getDoc<PublishedSite>(k)));
   const have = await coverSlugs();
-  const items = all.filter((s): s is PublishedSite => !!s && s.listed !== false).map(card).filter((c): c is ShowcaseItem => !!c).sort((a, b) => b.publishedAt.localeCompare(a.publishedAt)).slice(0, 120).map((c) => (have.has(c.slug) ? { ...c, cover: `/api/showcase/cover/${c.slug}` } : c));
+  const pid = new Map(all.filter((s): s is PublishedSite => !!s).map((s) => [s.slug, s.projectId])); /* 12 Dec 2026: a game's own picture from the Lab (what its creator sees under Keep building) is its cover too */
+  const items = all.filter((s): s is PublishedSite => !!s && s.listed !== false).map(card).filter((c): c is ShowcaseItem => !!c).sort((a, b) => b.publishedAt.localeCompare(a.publishedAt)).slice(0, 120).map((c) => (have.has(c.slug) || have.has(`${pid.get(c.slug)}.still`) ? { ...c, cover: `/api/showcase/cover/${c.slug}` } : c));
   cache = { at: Date.now(), items };
   return items;
 }

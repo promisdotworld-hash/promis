@@ -58,3 +58,7 @@ The contracts in `contracts/` are tested on a local chain. They are not audited.
 ## Stack
 
 Next.js 15, React 19, three.js, TypeScript, Tailwind, viem, Solidity, Vitest.
+
+## License
+
+[AGPL-3.0](LICENSE). You may use, change and share this code. If you run a changed version as a service for others, you must publish its source under the same license.
