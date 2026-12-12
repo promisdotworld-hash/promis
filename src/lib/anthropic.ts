@@ -7,7 +7,7 @@ export interface Meter { label: string; sink: ModelCall[] }
 const record = (m: Meter | undefined, t0: number, u: ModelUsage, ok: boolean, estimated = false, retries = 0, model?: string) => { if (m) m.sink.push({ label: m.label, model: model ?? modelName(), inputTokens: u.inputTokens, outputTokens: u.outputTokens, ...(u.cacheWriteTokens ? { cacheWriteTokens: u.cacheWriteTokens } : {}), ...(u.cacheReadTokens ? { cacheReadTokens: u.cacheReadTokens } : {}), ...(retries ? { retries } : {}), ...(u.webSearches ? { webSearches: u.webSearches } : {}), ms: Date.now() - t0, ok, at: new Date(t0).toISOString(), ...(estimated ? { estimated } : {}) }); };
 const URL = "https://api.anthropic.com/v1/messages";
 export const modelName = () => process.env.CORE_MODEL || "claude-sonnet-5-5";
-export const hasModel = () => !!process.env.ANTHROPIC_API_KEY;
+export const hasModel = () => !!process.env.ANTHROPIC_API_KEY || (/^gpt-|^o\d/.test(modelName()) && !!process.env.OPENAI_API_KEY);
 /** The small, fast model for many short calls (people in a world talking back). */
 export const talkModelName = () => process.env.TALK_MODEL || "claude-haiku-5-5";
 
@@ -26,11 +26,11 @@ const RETRYABLE = new Set([408, 409, 429, 500, 502, 503, 504, 529]);
 const pause = (ms: number, signal?: AbortSignal) => new Promise<void>((resolve, reject) => { if (signal?.aborted) return reject(new Error("Build canceled")); const t = setTimeout(resolve, ms); signal?.addEventListener("abort", () => { clearTimeout(t); reject(new Error("Build canceled")); }, { once: true }); });
 export const backoffMs = (attempt: number, retryAfter: string | null) => { const ra = Number(retryAfter); return ra > 0 ? Math.min(ra * 1000, 60000) : Math.min(30000, 1000 * 2 ** attempt) * (0.6 + Math.random() * 0.8); };
 /** POST to the provider with retries. Returns the final response and how many retries it took. */
-async function post(body: unknown, signal?: AbortSignal): Promise<{ res: Response; retries: number }> {
+async function post(body: unknown, signal?: AbortSignal, to?: { url: string; headers: Record<string, string> }): Promise<{ res: Response; retries: number }> {
   const MAX = 5;
   for (let attempt = 0; ; attempt++) {
     let res: Response | null = null;
-    try { res = await slot(() => fetch(URL, { method: "POST", headers: headers(), signal, body: JSON.stringify(body) })); }
+    try { res = await slot(() => fetch(to?.url ?? URL, { method: "POST", headers: to?.headers ?? headers(), signal, body: JSON.stringify(body) })); }
     catch (e) { if (signal?.aborted || attempt >= MAX) throw e; } // network error: retry
     if (res && (!RETRYABLE.has(res.status) || attempt >= MAX)) return { res, retries: attempt };
     try { await res?.body?.cancel(); } catch {}
@@ -44,6 +44,51 @@ const readUsage = (u: any, usage: ModelUsage) => { // eslint-disable-line @types
   if (u?.cache_creation_input_tokens) usage.cacheWriteTokens = (usage.cacheWriteTokens ?? 0) + u.cache_creation_input_tokens;
   if (u?.cache_read_input_tokens) usage.cacheReadTokens = (usage.cacheReadTokens ?? 0) + u.cache_read_input_tokens;
 };
+
+
+// ---- the OpenAI path (12 Dec 2026, the owner: "byt modell så vi testar göra världarna med den") ----
+// CORE_MODEL (or a call's own model) starting with "gpt-" sends that call to OpenAI's Responses API with OPENAI_API_KEY. Same four functions,
+// same answers, same metering: the pipeline does not know which provider answered. The tool is forced as a function call; web search is
+// OpenAI's own tool. Reasoning effort is PROMIS_REASONING (low, medium, high; medium when unset); reasoning tokens share the output budget,
+// so the budget is raised to leave room for them.
+const OA_URL = "https://api.openai.com/v1/responses";
+export const isOpenAI = (model: string | undefined) => /^gpt-|^o\d/.test(String(model ?? ""));
+const oaHeaders = () => ({ "content-type": "application/json", authorization: `Bearer ${process.env.OPENAI_API_KEY ?? ""}` });
+const oaEffort = () => (["low", "medium", "high", "xhigh", "max"].includes(String(process.env.PROMIS_REASONING)) ? String(process.env.PROMIS_REASONING) : "medium");
+const oaBudget = (n: number | undefined, base: number) => Math.max(16000, (n ?? base) * 3);
+type OaItem = { type: string; name?: string; arguments?: string; content?: { type: string; text?: string; annotations?: { type: string; url?: string }[] }[]; status?: string };
+async function oaSend(body: Record<string, unknown>, usage: ModelUsage, signal?: AbortSignal): Promise<{ j: { output?: OaItem[]; status?: string; incomplete_details?: { reason?: string } }; retries: number }> {
+  if (!process.env.OPENAI_API_KEY) down("401 no OpenAI key set (OPENAI_API_KEY)");
+  const sent = await post(body, signal, { url: OA_URL, headers: oaHeaders() }); if (!sent.res.ok) await fail(sent.res);
+  const j = await sent.res.json(); const u = j?.usage ?? {}; usage.inputTokens += u.input_tokens ?? 0; usage.outputTokens += u.output_tokens ?? 0; const cached = u.input_tokens_details?.cached_tokens ?? 0; if (cached) usage.cacheReadTokens = (usage.cacheReadTokens ?? 0) + cached;
+  return { j, retries: sent.retries };
+}
+const oaInput = (user: string, images?: { mediaType: string; data: string }[]) => [{ role: "user", content: [...(images ?? []).map((i) => ({ type: "input_image", image_url: `data:${i.mediaType};base64,${i.data}` })), { type: "input_text", text: user }] }];
+const oaFn = (tool: { name: string; description: string; input_schema: object }) => ({ type: "function", name: tool.name, description: tool.description, parameters: tool.input_schema, strict: false });
+const oaText = (out: OaItem[] | undefined) => (out ?? []).filter((o) => o.type === "message").flatMap((o) => (o.content ?? []).filter((c) => c.type === "output_text").map((c) => c.text ?? "")).join("");
+const oaCut = (j: { status?: string; incomplete_details?: { reason?: string } }) => j.status === "incomplete" && /max_output_tokens/.test(String(j.incomplete_details?.reason));
+async function oaCallTool<T>(opts: { system: string; user: string; images?: { mediaType: "image/jpeg" | "image/png"; data: string }[]; tool: { name: string; description: string; input_schema: object }; maxTokens?: number; signal?: AbortSignal; meter?: Meter; model?: string; search?: { maxUses: number } | null }): Promise<{ input: T; usage: ModelUsage; searches: number; sources: string[] }> {
+  const usage: ModelUsage = { inputTokens: 0, outputTokens: 0 }, model = opts.model ?? modelName(), t0 = Date.now(), sources: string[] = []; let ok = false, retries = 0, searches = 0;
+  try {
+    const search = !!(opts.search && opts.search.maxUses > 0), tools: object[] = [oaFn(opts.tool), ...(search ? [{ type: "web_search" }] : [])];
+    for (let attempt = 0; attempt < 2; attempt++) {
+      const { j, retries: r } = await oaSend({ model, instructions: `${opts.system}\n\nAnswer only by calling the ${opts.tool.name} function.`, input: oaInput(attempt ? `${opts.user}\n\nCall the ${opts.tool.name} function now.` : opts.user, opts.images), tools, tool_choice: search ? "required" : { type: "function", name: opts.tool.name }, max_output_tokens: oaBudget(opts.maxTokens, 3000), reasoning: { effort: oaEffort() } }, usage, opts.signal); retries += r;
+      const out = j.output ?? []; searches += out.filter((o) => o.type === "web_search_call").length; usage.webSearches = searches || undefined;
+      for (const o of out) for (const c of o.content ?? []) for (const a of c.annotations ?? []) if (a.type === "url_citation" && a.url && !sources.includes(a.url)) sources.push(a.url);
+      const call = out.find((o) => o.type === "function_call" && o.name === opts.tool.name);
+      if (call) { let input: unknown; try { input = JSON.parse(call.arguments ?? "{}"); } catch { throw new Error(oaCut(j) ? "Model ran out of output tokens: the answer was cut off" : "Model returned broken structured output"); } ok = true; return { input: repair(input, opts.tool.input_schema) as T, usage, searches, sources }; }
+      if (oaCut(j)) throw new Error("Model ran out of output tokens before producing structured output");
+    }
+    throw new Error("Model returned no structured output");
+  } finally { record(opts.meter, t0, usage, ok, false, retries, model); }
+}
+async function oaStreamText(opts: { system: string; shared?: string; onFirst?: () => void; user: string; images?: { mediaType: "image/jpeg" | "image/png"; data: string }[]; maxTokens?: number; signal?: AbortSignal; onDelta?: (text: string) => void; meter?: Meter }): Promise<{ text: string; usage: ModelUsage; truncated: boolean }> {
+  const usage: ModelUsage = { inputTokens: 0, outputTokens: 0 }, model = modelName(), t0 = Date.now(); let ok = false, retries = 0;
+  try {
+    const { j, retries: r } = await oaSend({ model, instructions: opts.shared ? `${opts.shared}\n\n${opts.system}` : opts.system, input: oaInput(opts.user, opts.images), max_output_tokens: oaBudget(opts.maxTokens, 12000), reasoning: { effort: oaEffort() } }, usage, opts.signal); retries = r;
+    const text = oaText(j.output); opts.onFirst?.(); if (text) opts.onDelta?.(text); ok = true; return { text, usage, truncated: oaCut(j) };
+  } finally { record(opts.meter, t0, usage, ok, false, retries, model); opts.onFirst?.(); }
+}
 
 /** What a person sees when the model provider fails. The real reason (billing, keys, limits) goes to the server log, never to a user. */
 export const MODEL_DOWN = "Promis could not reach its AI model just now. Try again in a few minutes";
@@ -111,6 +156,7 @@ export function repair(value: unknown, schema: object | undefined): unknown {
 }
 
 export async function callTool<T>(opts: { system: string; user: string; images?: { mediaType: "image/jpeg" | "image/png"; data: string }[]; tool: { name: string; description: string; input_schema: object }; maxTokens?: number; signal?: AbortSignal; meter?: Meter; /** a cheaper model for small, many calls (a person talking) */ model?: string }): Promise<{ input: T; usage: ModelUsage }> {
+  if (isOpenAI(opts.model ?? modelName())) { const r = await oaCallTool<T>(opts); return { input: r.input, usage: r.usage }; }
   const usage: ModelUsage = { inputTokens: 0, outputTokens: 0 };
   const t0 = Date.now(); let ok = false, retries = 0;
   try {
@@ -130,14 +176,15 @@ export async function callTool<T>(opts: { system: string; user: string; images?:
 }
 
 /** Streaming text completion. onDelta receives the accumulated text so far. */
-export async function streamText(opts: { system: string; /** Identical across the files of a build: cached by the provider. */ shared?: string; /** Called when the first bytes arrive, which is when the cached prefix becomes usable by other requests. */ onFirst?: () => void; user: string; maxTokens?: number; signal?: AbortSignal; onDelta?: (text: string) => void; meter?: Meter }): Promise<{ text: string; usage: ModelUsage; truncated: boolean }> {
+export async function streamText(opts: { system: string; /** Identical across the files of a build: cached by the provider. */ shared?: string; /** Called when the first bytes arrive, which is when the cached prefix becomes usable by other requests. */ onFirst?: () => void; user: string; /** pictures sent before the words (free mode: the game as it ran) */ images?: { mediaType: "image/jpeg" | "image/png"; data: string }[]; maxTokens?: number; signal?: AbortSignal; onDelta?: (text: string) => void; meter?: Meter }): Promise<{ text: string; usage: ModelUsage; truncated: boolean }> {
+  if (isOpenAI(modelName())) return oaStreamText(opts);
   const t0 = Date.now(); let ok = false, final = false, text = "", retries = 0;
   const usage: ModelUsage = { inputTokens: 0, outputTokens: 0 };
   try {
   // File writing follows a detailed brief, so extended thinking is switched off: it is faster and the whole token budget goes to the file.
   // Models that do not accept the option get the same request without it.
   const send = async (thinking: boolean, cache: boolean) => {
-    const sent = await post({ model: modelName(), max_tokens: opts.maxTokens ?? 12000, stream: true, ...(thinking ? {} : { thinking: { type: "between_tools" } }), system: sys(opts.system, opts.shared, cache), messages: [{ role: "user", content: opts.user }] }, opts.signal);
+    const sent = await post({ model: modelName(), max_tokens: opts.maxTokens ?? 12000, stream: true, ...(thinking ? {} : { thinking: { type: "between_tools" } }), system: sys(opts.system, opts.shared, cache), messages: [{ role: "user", content: opts.images?.length ? [...opts.images.map((i) => ({ type: "image", source: { type: "base64", media_type: i.mediaType, data: i.data } })), { type: "text", text: opts.user }] : opts.user }] }, opts.signal);
     retries += sent.retries; return sent.res;
   };
   let res = await send(false, true);
@@ -177,6 +224,7 @@ export async function streamText(opts: { system: string; /** Identical across th
     With thinking off the same brief gives the tool answer in about 50 s. Streaming keeps a long answer alive (no idle cut) and lets the
     caller see how far it got. A model that does not take the option gets the same request without it. */
 export async function callToolStream<T>(opts: { system: string; user: string; tool: { name: string; description: string; input_schema: object }; maxTokens?: number; signal?: AbortSignal; meter?: Meter; model?: string; onProgress?: (chars: number) => void }): Promise<{ input: T; usage: ModelUsage; truncated: boolean; ms: number; firstMs: number }> {
+  if (isOpenAI(opts.model ?? modelName())) { const t1 = Date.now(), r = await oaCallTool<T>(opts); opts.onProgress?.(1); return { input: r.input, usage: r.usage, truncated: false, ms: Date.now() - t1, firstMs: Date.now() - t1 }; }
   const usage: ModelUsage = { inputTokens: 0, outputTokens: 0 }; const t0 = Date.now(); let ok = false, final = false, retries = 0, json = "", firstMs = 0, truncated = false, inTool = false;
   try {
     const system = `${opts.system}\n\nRespond only by calling the ${opts.tool.name} tool. Do not answer in prose.`;
@@ -206,6 +254,7 @@ export const stripFences = (s: string) => s.replace(/^\s*```[a-zA-Z]*\s*\n/, "")
  * search results are passed back exactly as they came (their encrypted parts must not be altered). Web fetch is never offered.
  */
 export async function callToolSearch<T>(opts: { system: string; user: string; tool: { name: string; description: string; input_schema: object }; maxTokens?: number; signal?: AbortSignal; meter?: Meter; model?: string; search?: { maxUses: number } | null }): Promise<{ input: T; usage: ModelUsage; searches: number; sources: string[] }> {
+  if (isOpenAI(opts.model ?? modelName())) return oaCallTool<T>(opts);
   const usage: ModelUsage = { inputTokens: 0, outputTokens: 0 }, sources: string[] = [];
   const t0 = Date.now(); let ok = false, retries = 0, searches = 0;
   const tools: object[] = [opts.tool]; if (opts.search && opts.search.maxUses > 0) tools.push({ type: "web_search_20250305", name: "web_search", max_uses: opts.search.maxUses });
