@@ -1,0 +1,38 @@
+// @ts-nocheck: the engine half is plain JS read from its source
+/* Shared by the free-rules tests: the engine's rules core, the sixty wild requests, and a scripted player that knows no game. */
+import fs from "node:fs";
+const src = fs.readFileSync("engine/src/99999g-rules.js", "utf8");
+export const E = new Function("THREE", `${src}; return { pkRulesCore, PKR_TRIGGERS, PKR_CONDS, PKR_ACTIONS };`)({});
+/* sixty requests no ready game was written for */
+export const WILD = [
+  "a cooking contest judged by a dragon", "hide and seek with ghosts", "a courier game where the bridge is failing", "a rhythm duel against a rival drummer", "a detective who questions five suspects", "sheep herding in a storm",
+  "a bank heist with guards at night", "a garden that must survive winter", "a trading caravan that must earn 40 gold", "a tower built from thrown blocks", "escort the princess safely home through an ambush", "light every lantern before midnight",
+  "answer the sphinx's riddles and then find the hidden keys", "catch the runaway chickens before the storm arrives", "fish for seven fish and present them to the king", "turn the mirrors so the beams wake the crystal", "carry the boulders onto the pressure plates to open the way", "brew a potion and deliver the letters to the villagers",
+  "ett detektivspel där jag förhör fyra misstänkta", "kurragömma med sex spöken i dimma", "valla fem får in i fållan innan natten", "laga mat åt en jätte som ska bedöma soppan", "en karavan där jag handlar siden med vinst", "tänd alla lyktor innan mörkret",
+  "defend the egg from three waves of crows", "survive 60 seconds while wolves prowl", "explore the five ruins and photograph them against the clock", "plant pumpkins, harvest them and impress the queen", "a dance where I play the drums in time with the song", "steal the crown from the museum and escape with three lives",
+  "find all the lost kittens in the rain", "forge a sword and present it to the emperor", "round up the goats then repair the windmills", "a pilgrim journey to visit four shrines in the snow", "feed all the statues, I mean wake the robots, before the sun rises", "chase the thieves and catch four of them at night",
+  "build a wall by stacking six stones with a time limit", "trade spice between two stalls while bandits prowl", "guide the child home in the fog", "ring the bells in the village and then answer a riddle", "smuggle the plans past the sentries", "bake a cake for a contest and score points",
+  "ett spel där jag fiskar fem fiskar i regn", "bygg ett torn genom att kasta block", "leverera brev till fyra personer mot klockan", "försvara trädet mot vargar i tre vågor", "eskortera mormor hem genom skogen", "plantera och vattna rosor innan vintern",
+  "question the witnesses, then catch the culprit's runaway rabbits", "herd the ducklings into the pen and light the beacons", "a heist where I steal the diamond during a storm with a rival crew", "clean the statues and deliver parcels to five houses", "find the hidden eggs, then cook a feast", "push the crates on the plates while a sentry patrols",
+  "a chess match with living pieces", "a card game against the innkeeper", "a platformer where gravity flips", "a kart race with banana peels", "a snowball fight between two teams", "a spelling bee with the village owl",
+];
+export const MISSING = { "a chess match with living pieces": "a board whose pieces each have their own legal moves, and an opponent that chooses among them (turns at a table exist: see the card game)", "a platformer where gravity flips": "a change of gravity: the controller has one direction of down (front P: play modes)" };
+
+/** A scripted player that knows no game: it walks to what stands in the world, presses E there, answers questions (another answer after a wrong one), strikes foes it reaches, waits out a guard's glance, and lingers where it has led followers. */
+export function play(script, limit = 900, at = { x: 0, z: 0 }) {
+  let seed = 11; const tries = {}, h = { pos: { x: at.x, z: at.z }, asking: null, hero: () => h.pos, heard: "", yaw: 0, say: (t) => { const m = /"([^"]{2,40})"/.exec(String(t)); if (m) h.heard = m[1]; }, over: () => {}, teleport: (x, z) => { h.pos = { x, z }; }, ask: (q, opts, cb, more) => { h.asking = { q, opts, cb, typed: !!(more && more.typed) }; }, facing: () => h.yaw, random: () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; } };
+  const c = E.pkRulesCore(script, h); c.start(); let t = 0; const sight = (script.rules || []).filter((r) => r.on.t === "seen").map((r) => ({ by: String(r.on.by), r: +r.on.r || 9, half: (+r.on.cone || 1.1) / 2 }));
+  const seenAt = (x, z) => sight.some((s) => c.entities().some((g) => g.alive !== false && g.tags.includes(s.by) && (() => { const dx = x - g.x, dz = z - g.z, d = Math.hypot(dx, dz); if (d > s.r + 1) return false; if (d < 1.6) return true; let a = Math.atan2(dx, dz) - (g.yaw || 0); a = Math.atan2(Math.sin(a), Math.cos(a)); return Math.abs(a) < s.half + 0.25; })()));
+  const tick = (dt) => { c.update(dt); t += dt; if (h.asking) { const q = h.asking; h.asking = null; if (q.typed) q.cb(h.heard); /* it types what it last heard said in quotes */ else { const k = (tries[q.q] = (tries[q.q] ?? -1) + 1); q.cb(k % q.opts.length); } } for (const e of c.entities().slice()) if (e.alive !== false && e.kind === "foe" && Math.hypot(e.x - h.pos.x, e.z - h.pos.z) < 2.6) { const tags = e.tags.slice(), x = e.x, z = e.z; e.alive = false; c.entities().splice(c.entities().indexOf(e), 1); c.emit("defeat", { tags, x, z }); } };
+  const walk = (get) => { let waited = 0; for (let n = 0; n < 900 && !c.over && t < limit; n++) { const p = get(); if (!p) return; const dx = p.x - h.pos.x, dz = p.z - h.pos.z, d = Math.hypot(dx, dz); if (d < 0.6) return; const st = Math.min(d, 0.8), nx = h.pos.x + (dx / d) * st, nz = h.pos.z + (dz / d) * st; if (seenAt(nx, nz) && waited < 300) { waited++; tick(0.1); continue; } h.yaw = Math.atan2(dx, dz); /* it faces the way it walks */ h.pos = { x: nx, z: nz }; tick(0.1); } };
+  const settle = () => { for (let k = 0; k < 120 && !c.over; k++) { const before = c.entities().map((e) => e.x + e.z).join(); tick(0.1); if (k > 4 && before === c.entities().map((e) => e.x + e.z).join()) break; } };
+  for (let round = 0; round < 400 && !c.over && t < limit; round++) { const t0 = t;
+    const foes = () => c.entities().filter((e) => e.alive !== false && e.kind === "foe"); for (let k = 0; k < 12 && foes().length && !c.over; k++) { const f = foes().sort((a, b) => Math.hypot(a.x - h.pos.x, a.z - h.pos.z) - Math.hypot(b.x - h.pos.x, b.z - h.pos.z))[0]; walk(() => (f.alive === false ? null : { x: f.x, z: f.z })); }
+    const left = c.entities().filter((e) => e.alive !== false && !e.carried && e.kind !== "foe" && e.kind !== "guard").map((e) => ({ e }));
+    while (left.length && !c.over && t < limit) { left.sort((a, b) => Math.hypot(a.e.x - h.pos.x, a.e.z - h.pos.z) - Math.hypot(b.e.x - h.pos.x, b.e.z - h.pos.z)); const { e } = left.shift(); if (e.alive === false || e.carried || e.follow) continue; walk(() => (e.alive === false ? null : { x: e.x, z: e.z + 0.9 })); for (let k = 0; k < 3 && !c.over; k++) { c.interact(); tick(0.4); } if (c.carried) break; }
+    const zs = [...c.zones.values()].filter((z) => !/^(g[a-d]|p[ab]|run\d+[ab]|ambush|breach)$/.test(z.id)).sort((a, b) => Math.hypot(a.x - h.pos.x, a.z - h.pos.z) - Math.hypot(b.x - h.pos.x, b.z - h.pos.z));
+    for (const z of zs) { if (c.over || t >= limit) break; walk(() => ({ x: z.x, z: z.z })); settle(); c.interact(); tick(0.3); }
+    tick(0.5); if (t - t0 < 2) for (let k = 0; k < 50 && !c.over; k++) tick(0.1); /* nothing to do: wait */ }
+  return { over: c.over, t: Math.round(t), stage: c.state.stage };
+}
+

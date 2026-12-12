@@ -1,0 +1,7 @@
+Promis library.
+
+The free model library that came with the first engine (Quaternius kits: outfits, fantasy races, dungeon monsters, props, nature,
+city, village, sci-fi, the Universal Animation Library; Kenney starter kits; the expressive robot; the festive set) was retired on
+2026-11-24 and is no longer served or used by any game. Games use their own models, made by Promis.
+
+What remains here is sound only: see sound/CREDITS.txt.

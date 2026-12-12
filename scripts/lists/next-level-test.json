@@ -1,0 +1,35 @@
+[
+ {
+  "id": "tide",
+  "out": "public/games/nextlevel/tide.glb",
+  "kind": "character",
+  "engine": "tripo",
+  "budget": 30000,
+  "tex": 2048,
+  "image": "node_modules/_to_delete/hq/refs/tide.png",
+  "tripo": {
+   "model": "P2-20260801",
+   "face_limit": 40000,
+   "texture_quality": "detailed"
+  },
+  "turn": 3,
+  "flat": true
+ },
+ {
+  "id": "tide-h",
+  "out": "public/games/nextlevel/tide-h.glb",
+  "kind": "character",
+  "engine": "tripo",
+  "budget": 30000,
+  "tex": 2048,
+  "image": "node_modules/_to_delete/hq/refs/tide.png",
+  "tripo": {
+   "model": "v3.1-20260211",
+   "face_limit": 80000,
+   "texture_quality": "detailed",
+   "geometry_quality": "detailed"
+  },
+  "turn": 3,
+  "flat": true
+ }
+]

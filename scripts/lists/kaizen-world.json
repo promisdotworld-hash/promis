@@ -1,0 +1,122 @@
+[
+ {
+  "id": "dojo",
+  "out": "public/games/kaizen/dojo.glb",
+  "kind": "building",
+  "styleRef": "node_modules/_to_delete/hq/refs/kaito.png",
+  "styleNote": "Keep exactly the art style and rendering of the reference image (a polished cel shaded anime 3D game asset with crisp clean shapes, bold saturated colours and soft even studio lighting), but draw a completely different subject, NOT a person:",
+  "prompt": "An original anime fantasy martial arts training hall, the heart of a mountain village: a wide two tiered wooden hall on a raised stone base with broad stone steps, deep teal tiled roofs with upturned eaves and a gold storm emblem on the gable, red lacquered pillars, paper sliding doors glowing warm, hanging lanterns, a big drum by the door One single object only, the whole object visible and centred, seen from a three quarter view from slightly above, standing on nothing, on a plain light grey background, no ground, no people, no text.",
+  "tex": 1024,
+  "budget": 40000
+ },
+ {
+  "id": "house",
+  "out": "public/games/kaizen/house.glb",
+  "kind": "building",
+  "styleRef": "node_modules/_to_delete/hq/refs/kaito.png",
+  "styleNote": "Keep exactly the art style and rendering of the reference image (a polished cel shaded anime 3D game asset with crisp clean shapes, bold saturated colours and soft even studio lighting), but draw a completely different subject, NOT a person:",
+  "prompt": "An original anime fantasy village house: a cosy one storey timber house on a stone footing, steep teal tiled roof with upturned eaves, cream plaster walls with dark wooden beams, a round window, a small porch with a hanging lantern, flower boxes One single object only, the whole object visible and centred, seen from a three quarter view from slightly above, standing on nothing, on a plain light grey background, no ground, no people, no text.",
+  "tex": 1024,
+  "budget": 26000
+ },
+ {
+  "id": "shop",
+  "out": "public/games/kaizen/shop.glb",
+  "kind": "building",
+  "styleRef": "node_modules/_to_delete/hq/refs/kaito.png",
+  "styleNote": "Keep exactly the art style and rendering of the reference image (a polished cel shaded anime 3D game asset with crisp clean shapes, bold saturated colours and soft even studio lighting), but draw a completely different subject, NOT a person:",
+  "prompt": "An original anime fantasy village shop: a narrow two storey timber building, the ground floor open as a noodle and tea shop with a cloth awning in orange and stools at a counter, painted signboards without letters, teal tiled roof with upturned eaves, a paper lantern string One single object only, the whole object visible and centred, seen from a three quarter view from slightly above, standing on nothing, on a plain light grey background, no ground, no people, no text.",
+  "tex": 1024,
+  "budget": 26000
+ },
+ {
+  "id": "gate",
+  "out": "public/games/kaizen/gate.glb",
+  "kind": "building",
+  "styleRef": "node_modules/_to_delete/hq/refs/kaito.png",
+  "styleNote": "Keep exactly the art style and rendering of the reference image (a polished cel shaded anime 3D game asset with crisp clean shapes, bold saturated colours and soft even studio lighting), but draw a completely different subject, NOT a person:",
+  "prompt": "An original anime fantasy village gate: a tall wooden gateway of two thick red lacquered posts joined by two curved cross beams with a small teal tiled roof on top, a hanging bronze bell, prayer ribbons, stone bases One single object only, the whole object visible and centred, seen from a three quarter view from slightly above, standing on nothing, on a plain light grey background, no ground, no people, no text.",
+  "tex": 1024,
+  "budget": 20000
+ },
+ {
+  "id": "lookout",
+  "out": "public/games/kaizen/lookout.glb",
+  "kind": "building",
+  "styleRef": "node_modules/_to_delete/hq/refs/kaito.png",
+  "styleNote": "Keep exactly the art style and rendering of the reference image (a polished cel shaded anime 3D game asset with crisp clean shapes, bold saturated colours and soft even studio lighting), but draw a completely different subject, NOT a person:",
+  "prompt": "An original anime fantasy wooden lookout tower: a tall slim tower of lashed timber on four legs with cross braces, a ladder up one side, a square platform at the top with a railing and a small teal roof, a signal gong hanging under the roof One single object only, the whole object visible and centred, seen from a three quarter view from slightly above, standing on nothing, on a plain light grey background, no ground, no people, no text.",
+  "tex": 1024,
+  "budget": 24000
+ },
+ {
+  "id": "bloomtree",
+  "out": "public/games/kaizen/bloomtree.glb",
+  "kind": "prop",
+  "styleRef": "node_modules/_to_delete/hq/refs/kaito.png",
+  "styleNote": "Keep exactly the art style and rendering of the reference image (a polished cel shaded anime 3D game asset with crisp clean shapes, bold saturated colours and soft even studio lighting), but draw a completely different subject, NOT a person:",
+  "prompt": "An original anime fantasy blossom tree: a gnarled twisting trunk and a huge soft rounded canopy of pink and white blossom clusters, a few petals drifting One single object only, the whole object visible and centred, seen from a three quarter view from slightly above, standing on nothing, on a plain light grey background, no ground, no people, no text.",
+  "tex": 1024,
+  "budget": 22000
+ },
+ {
+  "id": "lantern",
+  "out": "public/games/kaizen/lantern.glb",
+  "kind": "prop",
+  "styleRef": "node_modules/_to_delete/hq/refs/kaito.png",
+  "styleNote": "Keep exactly the art style and rendering of the reference image (a polished cel shaded anime 3D game asset with crisp clean shapes, bold saturated colours and soft even studio lighting), but draw a completely different subject, NOT a person:",
+  "prompt": "An original stone garden lantern: a stacked carved granite lantern with a little roof cap and a warm glowing light window, moss at the base One single object only, the whole object visible and centred, seen from a three quarter view from slightly above, standing on nothing, on a plain light grey background, no ground, no people, no text.",
+  "tex": 1024,
+  "engine": "cheap"
+ },
+ {
+  "id": "stall",
+  "out": "public/games/kaizen/stall.glb",
+  "kind": "prop",
+  "styleRef": "node_modules/_to_delete/hq/refs/kaito.png",
+  "styleNote": "Keep exactly the art style and rendering of the reference image (a polished cel shaded anime 3D game asset with crisp clean shapes, bold saturated colours and soft even studio lighting), but draw a completely different subject, NOT a person:",
+  "prompt": "An original market stall: a small wooden stall with a striped orange and cream cloth awning, baskets of fruit and vegetables and clay jars on the counter One single object only, the whole object visible and centred, seen from a three quarter view from slightly above, standing on nothing, on a plain light grey background, no ground, no people, no text.",
+  "tex": 1024,
+  "engine": "cheap"
+ },
+ {
+  "id": "dummy",
+  "out": "public/games/kaizen/dummy.glb",
+  "kind": "prop",
+  "styleRef": "node_modules/_to_delete/hq/refs/kaito.png",
+  "styleNote": "Keep exactly the art style and rendering of the reference image (a polished cel shaded anime 3D game asset with crisp clean shapes, bold saturated colours and soft even studio lighting), but draw a completely different subject, NOT a person:",
+  "prompt": "An original wooden training dummy for martial arts: a thick wooden post on a stone base with three short wooden arms sticking out and a straw rope wrapped round the middle One single object only, the whole object visible and centred, seen from a three quarter view from slightly above, standing on nothing, on a plain light grey background, no ground, no people, no text.",
+  "tex": 1024,
+  "engine": "cheap"
+ },
+ {
+  "id": "tent",
+  "out": "public/games/kaizen/tent.glb",
+  "kind": "building",
+  "styleRef": "node_modules/_to_delete/hq/refs/kaito.png",
+  "styleNote": "Keep exactly the art style and rendering of the reference image (a polished cel shaded anime 3D game asset with crisp clean shapes, bold saturated colours and soft even studio lighting), but draw a completely different subject, NOT a person:",
+  "prompt": "An original raider war tent: a rough pointed tent of dark patched hide and purple cloth on crooked poles, a crescent moon emblem painted on the flap, bones and ropes One single object only, the whole object visible and centred, seen from a three quarter view from slightly above, standing on nothing, on a plain light grey background, no ground, no people, no text.",
+  "tex": 1024,
+  "engine": "cheap"
+ },
+ {
+  "id": "totem",
+  "out": "public/games/kaizen/totem.glb",
+  "kind": "prop",
+  "styleRef": "node_modules/_to_delete/hq/refs/kaito.png",
+  "styleNote": "Keep exactly the art style and rendering of the reference image (a polished cel shaded anime 3D game asset with crisp clean shapes, bold saturated colours and soft even studio lighting), but draw a completely different subject, NOT a person:",
+  "prompt": "An original raider war banner pole: a tall dark pole with a tattered dark purple banner bearing a white crescent moon, a horned skull at the top, red ribbons One single object only, the whole object visible and centred, seen from a three quarter view from slightly above, standing on nothing, on a plain light grey background, no ground, no people, no text.",
+  "tex": 1024,
+  "engine": "cheap"
+ },
+ {
+  "id": "bridge",
+  "out": "public/games/kaizen/bridge.glb",
+  "kind": "prop",
+  "styleRef": "node_modules/_to_delete/hq/refs/kaito.png",
+  "styleNote": "Keep exactly the art style and rendering of the reference image (a polished cel shaded anime 3D game asset with crisp clean shapes, bold saturated colours and soft even studio lighting), but draw a completely different subject, NOT a person:",
+  "prompt": "An original arched wooden footbridge: a short red lacquered wooden bridge with a gentle arch and railings with round posts One single object only, the whole object visible and centred, seen from a three quarter view from slightly above, standing on nothing, on a plain light grey background, no ground, no people, no text.",
+  "tex": 1024,
+  "engine": "cheap"
+ }
+]

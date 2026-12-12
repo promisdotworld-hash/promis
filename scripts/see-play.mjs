@@ -1,0 +1,13 @@
+#!/usr/bin/env node
+/* How alike the first games of the eyes' ideas are (npx vitest run tests/see-play.test.ts must have run). Reads
+   node_modules/.promis-harness/see/play.json and writes docs/loop/play-similarity.md: for every idea its game (shape, twist, goal, foes)
+   and the idea whose game is most like it. No network, no provider. The measure is in tests/see-play.test.ts: shape 0.25, verbs 0.15,
+   named things 0.15, foes 0.15, goal words 0.15, twist 0.10, ending line 0.05. An optional second file is the measure before a change. */
+import fs from "node:fs";
+const read = (f) => (fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, "utf8")) : null), now = read("node_modules/.promis-harness/see/play.json"), was = read(process.argv[2] || "node_modules/.promis-harness/g6/play-before.json");
+if (!now) { console.error("run: npx vitest run tests/see-play.test.ts"); process.exit(1); }
+const line = (s) => `max ${s.max.toFixed(2)}, median ${s.median.toFixed(2)}, pairs at 0.60 or over: ${s.over06} of ${s.pairs}, most used shape: ${Math.round(s.topShare * 100)}% of the ideas, shapes in use: ${Object.keys(s.shapes).length}, twists in use: ${Object.keys(s.twists).filter((t) => t !== "none").length}`;
+const near = Object.fromEntries(now.nearest.map((n) => [n[0], n])), out = [`# How alike the first games of the ${now.sum.n} ideas are`, "", `Written by scripts/see-play.mjs at ${new Date().toISOString().slice(0, 16)}. 1.00 is the same game, under 0.50 is clearly another game. Shape 0.25, verbs 0.15, named things 0.15, foes 0.15, goal words 0.15, twist 0.10, ending line 0.05 (tests/see-play.test.ts).`, "", `Now: ${line(now.sum)}.`, ...(was ? [`Before (round 5): ${line(was.sum)}.`] : []), "", `Shapes: ${Object.entries(now.sum.shapes).sort((a, b) => b[1] - a[1]).map(([k, v]) => `${k} ${v}`).join(", ")}.`, `Twists: ${Object.entries(now.sum.twists).sort((a, b) => b[1] - a[1]).map(([k, v]) => `${k} ${v}`).join(", ")}.`, "", "| idea | shape | twist | the goal as told | foes | most like | alike |", "|---|---|---|---|---|---|---|"];
+for (const r of now.rows) { const n = near[r.words]; out.push(`| ${r.words} | ${r.shape} | ${r.twist} | ${String(r.text).replace(/\|/g, "/")} | ${r.foes.join(", ")} | ${n ? n[1] : ""} | ${n ? Number(n[2]).toFixed(2) : ""} |`); }
+out.push("", "Most alike pairs:", ...now.top.slice(0, 12).map((t) => `- ${Number(t[0]).toFixed(2)}: ${t[1]} / ${t[2]}`), "");
+fs.mkdirSync("docs/loop", { recursive: true }); fs.writeFileSync("docs/loop/play-similarity.md", out.join("\n")); console.log(`Now: ${line(now.sum)}`); if (was) console.log(`Before: ${line(was.sum)}`);

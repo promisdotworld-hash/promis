@@ -1,0 +1,382 @@
+{
+ "contract": "PromisAirdrop",
+ "compiler": "0.8.28+commit.7893614a.Emscripten.clang",
+ "settings": {
+  "optimizer": 200,
+  "evmVersion": "paris"
+ },
+ "sourceSha256": "70e36b3120ca1b572f0d298617bf521794f9aeb96c2cb79e1efaf2fbfc982dbb",
+ "abi": [
+  {
+   "inputs": [
+    {
+     "internalType": "address",
+     "name": "token_",
+     "type": "address"
+    },
+    {
+     "internalType": "bytes32",
+     "name": "merkleRoot_",
+     "type": "bytes32"
+    },
+    {
+     "internalType": "uint256",
+     "name": "deadline_",
+     "type": "uint256"
+    },
+    {
+     "internalType": "address",
+     "name": "owner_",
+     "type": "address"
+    }
+   ],
+   "stateMutability": "nonpayable",
+   "type": "constructor"
+  },
+  {
+   "inputs": [],
+   "name": "AlreadyClaimed",
+   "type": "error"
+  },
+  {
+   "inputs": [],
+   "name": "BadDeadline",
+   "type": "error"
+  },
+  {
+   "inputs": [],
+   "name": "BadRoot",
+   "type": "error"
+  },
+  {
+   "inputs": [],
+   "name": "Ended",
+   "type": "error"
+  },
+  {
+   "inputs": [],
+   "name": "NotEnded",
+   "type": "error"
+  },
+  {
+   "inputs": [],
+   "name": "NotInList",
+   "type": "error"
+  },
+  {
+   "inputs": [],
+   "name": "NotOwner",
+   "type": "error"
+  },
+  {
+   "inputs": [],
+   "name": "TransferFailed",
+   "type": "error"
+  },
+  {
+   "inputs": [],
+   "name": "ZeroAddress",
+   "type": "error"
+  },
+  {
+   "anonymous": false,
+   "inputs": [
+    {
+     "indexed": true,
+     "internalType": "address",
+     "name": "account",
+     "type": "address"
+    },
+    {
+     "indexed": false,
+     "internalType": "uint256",
+     "name": "amount",
+     "type": "uint256"
+    }
+   ],
+   "name": "Claimed",
+   "type": "event"
+  },
+  {
+   "anonymous": false,
+   "inputs": [
+    {
+     "indexed": true,
+     "internalType": "address",
+     "name": "from",
+     "type": "address"
+    },
+    {
+     "indexed": true,
+     "internalType": "address",
+     "name": "to",
+     "type": "address"
+    }
+   ],
+   "name": "OwnershipTransferStarted",
+   "type": "event"
+  },
+  {
+   "anonymous": false,
+   "inputs": [
+    {
+     "indexed": true,
+     "internalType": "address",
+     "name": "from",
+     "type": "address"
+    },
+    {
+     "indexed": true,
+     "internalType": "address",
+     "name": "to",
+     "type": "address"
+    }
+   ],
+   "name": "OwnershipTransferred",
+   "type": "event"
+  },
+  {
+   "anonymous": false,
+   "inputs": [
+    {
+     "indexed": true,
+     "internalType": "address",
+     "name": "to",
+     "type": "address"
+    },
+    {
+     "indexed": false,
+     "internalType": "uint256",
+     "name": "amount",
+     "type": "uint256"
+    }
+   ],
+   "name": "Swept",
+   "type": "event"
+  },
+  {
+   "inputs": [],
+   "name": "MAX_WINDOW",
+   "outputs": [
+    {
+     "internalType": "uint256",
+     "name": "",
+     "type": "uint256"
+    }
+   ],
+   "stateMutability": "view",
+   "type": "function"
+  },
+  {
+   "inputs": [],
+   "name": "MIN_WINDOW",
+   "outputs": [
+    {
+     "internalType": "uint256",
+     "name": "",
+     "type": "uint256"
+    }
+   ],
+   "stateMutability": "view",
+   "type": "function"
+  },
+  {
+   "inputs": [],
+   "name": "acceptOwnership",
+   "outputs": [],
+   "stateMutability": "nonpayable",
+   "type": "function"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "address",
+     "name": "account",
+     "type": "address"
+    },
+    {
+     "internalType": "uint256",
+     "name": "amount",
+     "type": "uint256"
+    },
+    {
+     "internalType": "bytes32[]",
+     "name": "proof",
+     "type": "bytes32[]"
+    }
+   ],
+   "name": "canClaim",
+   "outputs": [
+    {
+     "internalType": "bool",
+     "name": "",
+     "type": "bool"
+    }
+   ],
+   "stateMutability": "view",
+   "type": "function"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "address",
+     "name": "account",
+     "type": "address"
+    },
+    {
+     "internalType": "uint256",
+     "name": "amount",
+     "type": "uint256"
+    },
+    {
+     "internalType": "bytes32[]",
+     "name": "proof",
+     "type": "bytes32[]"
+    }
+   ],
+   "name": "claim",
+   "outputs": [],
+   "stateMutability": "nonpayable",
+   "type": "function"
+  },
+  {
+   "inputs": [],
+   "name": "claimCount",
+   "outputs": [
+    {
+     "internalType": "uint256",
+     "name": "",
+     "type": "uint256"
+    }
+   ],
+   "stateMutability": "view",
+   "type": "function"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "address",
+     "name": "",
+     "type": "address"
+    }
+   ],
+   "name": "claimed",
+   "outputs": [
+    {
+     "internalType": "bool",
+     "name": "",
+     "type": "bool"
+    }
+   ],
+   "stateMutability": "view",
+   "type": "function"
+  },
+  {
+   "inputs": [],
+   "name": "deadline",
+   "outputs": [
+    {
+     "internalType": "uint256",
+     "name": "",
+     "type": "uint256"
+    }
+   ],
+   "stateMutability": "view",
+   "type": "function"
+  },
+  {
+   "inputs": [],
+   "name": "merkleRoot",
+   "outputs": [
+    {
+     "internalType": "bytes32",
+     "name": "",
+     "type": "bytes32"
+    }
+   ],
+   "stateMutability": "view",
+   "type": "function"
+  },
+  {
+   "inputs": [],
+   "name": "owner",
+   "outputs": [
+    {
+     "internalType": "address",
+     "name": "",
+     "type": "address"
+    }
+   ],
+   "stateMutability": "view",
+   "type": "function"
+  },
+  {
+   "inputs": [],
+   "name": "pendingOwner",
+   "outputs": [
+    {
+     "internalType": "address",
+     "name": "",
+     "type": "address"
+    }
+   ],
+   "stateMutability": "view",
+   "type": "function"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "address",
+     "name": "to",
+     "type": "address"
+    }
+   ],
+   "name": "sweep",
+   "outputs": [],
+   "stateMutability": "nonpayable",
+   "type": "function"
+  },
+  {
+   "inputs": [],
+   "name": "token",
+   "outputs": [
+    {
+     "internalType": "address",
+     "name": "",
+     "type": "address"
+    }
+   ],
+   "stateMutability": "view",
+   "type": "function"
+  },
+  {
+   "inputs": [],
+   "name": "totalClaimed",
+   "outputs": [
+    {
+     "internalType": "uint256",
+     "name": "",
+     "type": "uint256"
+    }
+   ],
+   "stateMutability": "view",
+   "type": "function"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "address",
+     "name": "newOwner",
+     "type": "address"
+    }
+   ],
+   "name": "transferOwnership",
+   "outputs": [],
+   "stateMutability": "nonpayable",
+   "type": "function"
+  }
+ ],
+ "bytecode": "0x608060405234801561001057600080fd5b50604051610b91380380610b9183398101604081905261002f9161017c565b6001600160a01b038416158061004c57506001600160a01b038116155b1561006a5760405163d92e233d60e01b815260040160405180910390fd5b836001600160a01b03163b6000036100955760405163d92e233d60e01b815260040160405180910390fd5b826100b357604051632d69855760e01b815260040160405180910390fd5b6100c062015180426101c2565b8210806100d957506100d66303c26700426101c2565b82115b156100f75760405163710e1ce560e01b815260040160405180910390fd5b600280546001600160a01b038087166001600160a01b031992831617909255600385905560048490556000805492841692909116821781556040517f8be0079c531659141344cd1fd0a4f28419497f9722a3daafe3b4186f6b6457e0908290a3505050506101e9565b80516001600160a01b038116811461017757600080fd5b919050565b6000806000806080858703121561019257600080fd5b61019b85610160565b935060208501519250604085015191506101b760608601610160565b905092959194509250565b808201808211156101e357634e487b7160e01b600052601160045260246000fd5b92915050565b610999806101f86000396000f3fe608060405234801561001057600080fd5b50600436106100f55760003560e01c80638da5cb5b11610097578063deb9663411610066578063deb96634146101dc578063e30c3978146101e7578063f2fde38b146101fa578063fc0c546a1461020d57600080fd5b80638da5cb5b14610162578063c884ef831461018d578063d54ad2a1146101c0578063dc38bdb5146101c957600080fd5b80633d13f874116100d35780633d13f8741461013457806352b65c4b1461014757806379ba5097146101515780638da4d3c91461015957600080fd5b806301681a62146100fa57806329dcb0cf1461010f5780632eb4a7ab1461012b575b600080fd5b61010d610108366004610836565b610220565b005b61011860045481565b6040519081526020015b60405180910390f35b61011860035481565b61010d610142366004610858565b6103c9565b6101186201518081565b61010d6104e9565b61011860065481565b600054610175906001600160a01b031681565b6040516001600160a01b039091168152602001610122565b6101b061019b366004610836565b60076020526000908152604090205460ff1681565b6040519015158152602001610122565b61011860055481565b6101b06101d7366004610858565b61056c565b6101186303c2670081565b600154610175906001600160a01b031681565b61010d610208366004610836565b6105b5565b600254610175906001600160a01b031681565b6000546001600160a01b0316331461024b576040516330cd747160e01b815260040160405180910390fd5b600454421161026d57604051631a6031a360e31b815260040160405180910390fd5b6001600160a01b0381166102945760405163d92e233d60e01b815260040160405180910390fd5b600254604080513060248083019190915282518083039091018152604490910182526020810180516001600160e01b03166370a0823160e01b179052905160009283926001600160a01b03909116916102ed91906108e5565b600060405180830381855afa9150503d8060008114610328576040519150601f19603f3d011682016040523d82523d6000602084013e61032d565b606091505b5091509150811580610340575060208151105b1561035e576040516312171d8360e31b815260040160405180910390fd5b6000818060200190518101906103749190610914565b90506103808482610631565b836001600160a01b03167fc36b5179cb9c303b200074996eab2b3473eac370fdd7eba3bec636fe35109696826040516103bb91815260200190565b60405180910390a250505050565b6004544211156103ec5760405163477383f360e01b815260040160405180910390fd5b6001600160a01b03841660009081526007602052604090205460ff161561042657604051630c8d9eab60e31b815260040160405180910390fd5b61043284848484610721565b61044f5760405163c748627360e01b815260040160405180910390fd5b6001600160a01b0384166000908152600760205260408120805460ff191660011790556005805485929061048490849061092d565b9250508190555060016006600082825461049e919061092d565b909155506104ae90508484610631565b836001600160a01b03167fd8138f8a3f377c5259ca548e70e4c2de94f129f5a11036a15b69513cba2b426a846040516103bb91815260200190565b6001546001600160a01b03163314610514576040516330cd747160e01b815260040160405180910390fd5b6000805460405133926001600160a01b03909216917f8be0079c531659141344cd1fd0a4f28419497f9722a3daafe3b4186f6b6457e091a3600080546001600160a01b03199081163317909155600180549091169055565b6000600454421115801561059957506001600160a01b03851660009081526007602052604090205460ff16155b80156105ac57506105ac85858585610721565b95945050505050565b6000546001600160a01b031633146105e0576040516330cd747160e01b815260040160405180910390fd5b600180546001600160a01b0319166001600160a01b0383811691821790925560008054604051929316917f38d16b8cac22d99fc7c124b9cd0de2d3fa1faef420bfe791d8c362d765e227009190a350565b600254604080516001600160a01b038581166024830152604480830186905283518084039091018152606490920183526020820180516001600160e01b031663a9059cbb60e01b17905291516000938493169161068d916108e5565b6000604051808303816000865af19150503d80600081146106ca576040519150601f19603f3d011682016040523d82523d6000602084013e6106cf565b606091505b50915091508115806106fd57508051158015906106fd5750808060200190518101906106fb9190610954565b155b1561071b576040516312171d8360e31b815260040160405180910390fd5b50505050565b604080516001600160a01b0386166020820152908101849052600090819060600160408051601f198184030181528282528051602091820120908301520160405160208183030381529060405280519060200120905060005b8381101561080c57600085858381811061079657610796610976565b905060200201359050808311156107d657604080516020810183905290810184905260600160405160208183030381529060405280519060200120610801565b6040805160208101859052908101829052606001604051602081830303815290604052805190602001205b92505060010161077a565b506003541495945050505050565b80356001600160a01b038116811461083157600080fd5b919050565b60006020828403121561084857600080fd5b6108518261081a565b9392505050565b6000806000806060858703121561086e57600080fd5b6108778561081a565b935060208501359250604085013567ffffffffffffffff81111561089a57600080fd5b8501601f810187136108ab57600080fd5b803567ffffffffffffffff8111156108c257600080fd5b8760208260051b84010111156108d757600080fd5b949793965060200194505050565b6000825160005b8181101561090657602081860181015185830152016108ec565b506000920191825250919050565b60006020828403121561092657600080fd5b5051919050565b8082018082111561094e57634e487b7160e01b600052601160045260246000fd5b92915050565b60006020828403121561096657600080fd5b8151801515811461085157600080fd5b634e487b7160e01b600052603260045260246000fdfea164736f6c634300081c000a",
+ "deployedBytecode": "0x608060405234801561001057600080fd5b50600436106100f55760003560e01c80638da5cb5b11610097578063deb9663411610066578063deb96634146101dc578063e30c3978146101e7578063f2fde38b146101fa578063fc0c546a1461020d57600080fd5b80638da5cb5b14610162578063c884ef831461018d578063d54ad2a1146101c0578063dc38bdb5146101c957600080fd5b80633d13f874116100d35780633d13f8741461013457806352b65c4b1461014757806379ba5097146101515780638da4d3c91461015957600080fd5b806301681a62146100fa57806329dcb0cf1461010f5780632eb4a7ab1461012b575b600080fd5b61010d610108366004610836565b610220565b005b61011860045481565b6040519081526020015b60405180910390f35b61011860035481565b61010d610142366004610858565b6103c9565b6101186201518081565b61010d6104e9565b61011860065481565b600054610175906001600160a01b031681565b6040516001600160a01b039091168152602001610122565b6101b061019b366004610836565b60076020526000908152604090205460ff1681565b6040519015158152602001610122565b61011860055481565b6101b06101d7366004610858565b61056c565b6101186303c2670081565b600154610175906001600160a01b031681565b61010d610208366004610836565b6105b5565b600254610175906001600160a01b031681565b6000546001600160a01b0316331461024b576040516330cd747160e01b815260040160405180910390fd5b600454421161026d57604051631a6031a360e31b815260040160405180910390fd5b6001600160a01b0381166102945760405163d92e233d60e01b815260040160405180910390fd5b600254604080513060248083019190915282518083039091018152604490910182526020810180516001600160e01b03166370a0823160e01b179052905160009283926001600160a01b03909116916102ed91906108e5565b600060405180830381855afa9150503d8060008114610328576040519150601f19603f3d011682016040523d82523d6000602084013e61032d565b606091505b5091509150811580610340575060208151105b1561035e576040516312171d8360e31b815260040160405180910390fd5b6000818060200190518101906103749190610914565b90506103808482610631565b836001600160a01b03167fc36b5179cb9c303b200074996eab2b3473eac370fdd7eba3bec636fe35109696826040516103bb91815260200190565b60405180910390a250505050565b6004544211156103ec5760405163477383f360e01b815260040160405180910390fd5b6001600160a01b03841660009081526007602052604090205460ff161561042657604051630c8d9eab60e31b815260040160405180910390fd5b61043284848484610721565b61044f5760405163c748627360e01b815260040160405180910390fd5b6001600160a01b0384166000908152600760205260408120805460ff191660011790556005805485929061048490849061092d565b9250508190555060016006600082825461049e919061092d565b909155506104ae90508484610631565b836001600160a01b03167fd8138f8a3f377c5259ca548e70e4c2de94f129f5a11036a15b69513cba2b426a846040516103bb91815260200190565b6001546001600160a01b03163314610514576040516330cd747160e01b815260040160405180910390fd5b6000805460405133926001600160a01b03909216917f8be0079c531659141344cd1fd0a4f28419497f9722a3daafe3b4186f6b6457e091a3600080546001600160a01b03199081163317909155600180549091169055565b6000600454421115801561059957506001600160a01b03851660009081526007602052604090205460ff16155b80156105ac57506105ac85858585610721565b95945050505050565b6000546001600160a01b031633146105e0576040516330cd747160e01b815260040160405180910390fd5b600180546001600160a01b0319166001600160a01b0383811691821790925560008054604051929316917f38d16b8cac22d99fc7c124b9cd0de2d3fa1faef420bfe791d8c362d765e227009190a350565b600254604080516001600160a01b038581166024830152604480830186905283518084039091018152606490920183526020820180516001600160e01b031663a9059cbb60e01b17905291516000938493169161068d916108e5565b6000604051808303816000865af19150503d80600081146106ca576040519150601f19603f3d011682016040523d82523d6000602084013e6106cf565b606091505b50915091508115806106fd57508051158015906106fd5750808060200190518101906106fb9190610954565b155b1561071b576040516312171d8360e31b815260040160405180910390fd5b50505050565b604080516001600160a01b0386166020820152908101849052600090819060600160408051601f198184030181528282528051602091820120908301520160405160208183030381529060405280519060200120905060005b8381101561080c57600085858381811061079657610796610976565b905060200201359050808311156107d657604080516020810183905290810184905260600160405160208183030381529060405280519060200120610801565b6040805160208101859052908101829052606001604051602081830303815290604052805190602001205b92505060010161077a565b506003541495945050505050565b80356001600160a01b038116811461083157600080fd5b919050565b60006020828403121561084857600080fd5b6108518261081a565b9392505050565b6000806000806060858703121561086e57600080fd5b6108778561081a565b935060208501359250604085013567ffffffffffffffff81111561089a57600080fd5b8501601f810187136108ab57600080fd5b803567ffffffffffffffff8111156108c257600080fd5b8760208260051b84010111156108d757600080fd5b949793965060200194505050565b6000825160005b8181101561090657602081860181015185830152016108ec565b506000920191825250919050565b60006020828403121561092657600080fd5b5051919050565b8082018082111561094e57634e487b7160e01b600052601160045260246000fd5b92915050565b60006020828403121561096657600080fd5b8151801515811461085157600080fd5b634e487b7160e01b600052603260045260246000fdfea164736f6c634300081c000a",
+ "source": "// SPDX-License-Identifier: MIT\npragma solidity 0.8.28;\n\n/// @title PromisAirdrop\n/// @notice Hands out a token to a fixed list of wallets. The list is committed as a Merkle root, and each wallet claims its own amount once.\n/// @dev Design rules, each covered by tests:\n///  - The list (root), the token and the deadline are fixed at deployment. Nobody can add, remove or change an entry.\n///  - Anyone may submit a claim for a listed wallet. The tokens always go to that wallet.\n///  - Until the deadline the owner cannot take anything out. After it, the owner can sweep what was not claimed.\n///  - Leaves are hashed twice (the OpenZeppelin standard tree), so an inner node can never pass as a leaf.\n///  - No immutables: the runtime bytecode is identical for every deployment and can be verified byte for byte.\ncontract PromisAirdrop {\n    address public owner;\n    address public pendingOwner;\n    address public token;\n    bytes32 public merkleRoot;\n    uint256 public deadline; // last second a claim is accepted\n    uint256 public totalClaimed;\n    uint256 public claimCount;\n    mapping(address => bool) public claimed;\n\n    uint256 public constant MIN_WINDOW = 1 days;\n    uint256 public constant MAX_WINDOW = 730 days;\n\n    event Claimed(address indexed account, uint256 amount);\n    event Swept(address indexed to, uint256 amount);\n    event OwnershipTransferStarted(address indexed from, address indexed to);\n    event OwnershipTransferred(address indexed from, address indexed to);\n\n    error NotOwner();\n    error ZeroAddress();\n    error BadRoot();\n    error BadDeadline();\n    error Ended();\n    error NotEnded();\n    error AlreadyClaimed();\n    error NotInList();\n    error TransferFailed();\n\n    modifier onlyOwner() {\n        if (msg.sender != owner) revert NotOwner();\n        _;\n    }\n\n    constructor(address token_, bytes32 merkleRoot_, uint256 deadline_, address owner_) {\n        if (token_ == address(0) || owner_ == address(0)) revert ZeroAddress();\n        if (token_.code.length == 0) revert ZeroAddress();\n        if (merkleRoot_ == bytes32(0)) revert BadRoot();\n        if (deadline_ < block.timestamp + MIN_WINDOW || deadline_ > block.timestamp + MAX_WINDOW) revert BadDeadline();\n        token = token_;\n        merkleRoot = merkleRoot_;\n        deadline = deadline_;\n        owner = owner_;\n        emit OwnershipTransferred(address(0), owner_);\n    }\n\n    /// @notice Would this claim be accepted right now (ignoring whether the contract holds enough tokens)?\n    function canClaim(address account, uint256 amount, bytes32[] calldata proof) external view returns (bool) {\n        return block.timestamp <= deadline && !claimed[account] && _verify(account, amount, proof);\n    }\n\n    /// @notice Claim `amount` for `account`. Works once per listed wallet, until the deadline.\n    function claim(address account, uint256 amount, bytes32[] calldata proof) external {\n        if (block.timestamp > deadline) revert Ended();\n        if (claimed[account]) revert AlreadyClaimed();\n        if (!_verify(account, amount, proof)) revert NotInList();\n        claimed[account] = true;\n        totalClaimed += amount;\n        claimCount += 1;\n        _send(account, amount);\n        emit Claimed(account, amount);\n    }\n\n    /// @notice After the deadline, the owner takes back what nobody claimed.\n    function sweep(address to) external onlyOwner {\n        if (block.timestamp <= deadline) revert NotEnded();\n        if (to == address(0)) revert ZeroAddress();\n        (bool ok, bytes memory data) = token.staticcall(abi.encodeWithSelector(0x70a08231, address(this)));\n        if (!ok || data.length < 32) revert TransferFailed();\n        uint256 amount = abi.decode(data, (uint256));\n        _send(to, amount);\n        emit Swept(to, amount);\n    }\n\n    function transferOwnership(address newOwner) external onlyOwner {\n        pendingOwner = newOwner;\n        emit OwnershipTransferStarted(owner, newOwner);\n    }\n\n    function acceptOwnership() external {\n        if (msg.sender != pendingOwner) revert NotOwner();\n        emit OwnershipTransferred(owner, msg.sender);\n        owner = msg.sender;\n        pendingOwner = address(0);\n    }\n\n    function _verify(address account, uint256 amount, bytes32[] calldata proof) private view returns (bool) {\n        bytes32 node = keccak256(bytes.concat(keccak256(abi.encode(account, amount))));\n        for (uint256 i = 0; i < proof.length; ++i) {\n            bytes32 p = proof[i];\n            node = node <= p ? keccak256(abi.encodePacked(node, p)) : keccak256(abi.encodePacked(p, node));\n        }\n        return node == merkleRoot;\n    }\n\n    function _send(address to, uint256 amount) private {\n        (bool ok, bytes memory data) = token.call(abi.encodeWithSelector(0xa9059cbb, to, amount));\n        if (!ok || (data.length != 0 && !abi.decode(data, (bool)))) revert TransferFailed();\n    }\n}\n"
+}

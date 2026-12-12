@@ -1,0 +1,11 @@
+// Never stuck, and a new game really is new.
+export default async ({ p, sleep, shot }) => { await sleep(Number(process.env.W || 24000));
+  const a = await p.evaluate(() => { localStorage.clear(); document.querySelector(".pg-over button")?.click(); const g = game, P = g.player, w = g.world, c = g.config, run = (n) => { for (let i = 0; i < n; i++) g.step(0.05); }; run(6); P.invuln = 1e9; for (const m of g.monsters) m.def.aggro = 0;
+    const tree = c.world.scenery.find((v) => /tree/.test(v.model) && v.solid !== false), l = w.landmarks.find((q) => q.id === tree.at) || w.spawn, tx = l.x + 0.5 + tree.x, tz = l.z + 0.5 + tree.z; P.x = tx; P.z = tz; P.y = w.H(tx, tz); const inside = w.solid(P.x, P.y + 0.9, P.z); window.dispatchEvent(new KeyboardEvent("keydown", { code: "KeyW" })); run(60); window.dispatchEvent(new KeyboardEvent("keyup", { code: "KeyW" })); const out = { startedInsideTree: inside, walkedOut: +Math.hypot(P.x - tx, P.z - tz).toFixed(1), freeNow: !w.solid(P.x, P.y + 0.9, P.z) };
+    P.gold = 777; P.level = 6; g.save(); out.saved = !!Object.keys(localStorage).length; return out; });
+  await p.evaluate(() => { [...document.querySelectorAll("button")].find((b) => /menu/i.test(b.textContent))?.click(); }); await sleep(600);
+  await p.evaluate(() => { const b = [...document.querySelectorAll("button")].find((x) => /new game/i.test(x.textContent)); b?.click(); }); await sleep(300);
+  const nav = p.waitForNavigation({ waitUntil: "load", timeout: 60000 }).catch(() => null); await p.evaluate(() => { const b = [...document.querySelectorAll("button")].find((x) => /erase/i.test(x.textContent)); b?.click(); }); await nav; await sleep(20000);
+  const b = await p.evaluate(() => { document.querySelector(".pg-over button")?.click(); const g = game, P = g.player; for (let i = 0; i < 6; i++) g.step(0.05); return { gold: P.gold, level: P.level, atSpawn: Math.hypot(P.x - g.world.spawn.x, P.z - g.world.spawn.z) < 6 }; });
+  console.log("UNSTICK " + JSON.stringify(a) + " NEWGAME " + JSON.stringify(b));
+  await p.evaluate(() => { const g = game, w = g.world, a = w.landmarks[0], b = w.landmarks[1]; g.teleport(a.x + (b.x - a.x) * 0.3, a.z + (b.z - a.z) * 0.3 + 4); g.cam.yaw = 0.3; g.cam.dist = 13; g.cam.pitch = 0.5; for (let i = 0; i < 20; i++) g.step(0.05); }); await sleep(1500); await shot("road"); };

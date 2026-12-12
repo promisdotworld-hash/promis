@@ -1,0 +1,4 @@
+/** The change request that fixes what the check found. */
+export function fixInstruction(problems: string[]): string {
+  return `Quality check: I opened the project in a real browser, scrolled every page at desktop and phone width, played the game if there is one, and looked at the result. Fix exactly these problems and change nothing else:\n${problems.slice(0, 14).map((p) => `- ${p}`).join("\n")}\nKeep the design, the content and everything that already works. Never fix legibility or overlap by removing, shrinking, boxing or flattening the signature visual, and never by calming the page down: keep the full screen show and give the text a shadow, an outline or a soft scrim right behind the letters instead. Likely causes of invisible text: the script and the stylesheet disagree on a class name, or an entrance animation whose end state is never applied.`;
+}

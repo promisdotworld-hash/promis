@@ -1,0 +1,9 @@
+// @ts-nocheck
+/* The land of the owner's live world prj_f52cb059f35621a5b2 ("a village inside a giant hollow tree", 27 Nov 2026), read from the page:
+   three plateaus 6, 12 and 18 m high inside the trunk, three ramps cut by rampUp, two ring lanes and four main lanes that cross the risers. */
+export const LIVE_TREE = { ops: [{ op: "crater", x: 0, z: 0, r: 72, depth: 0, rim: 70, rimW: 14.4 }, { op: "plateau", x: 27.6, z: -11.8, r: 19.2, h: 6 }, { op: "plateau", x: -11.6, z: 33.7, r: 16.8, h: 12 }, { op: "plateau", x: -25.2, z: -28.4, r: 14.4, h: 18 }, { op: "noise", scale: 18, amp: 0.8 },
+    { op: "ramp", w: 7, min: 0.32, max: 0.2, pts: [[1.39, -9.57], [-37.39, -35.43]] }, { op: "ramp", w: 7, min: -0.12, max: 12.37, pts: [[13.69, 22.37], [-13.69, 40.63]] }, { op: "ramp", w: 7, min: -0.37, max: 5.95, pts: [[28.5, -34.5], [28.5, -13.5]] }],
+  masses: [{ shape: "blob", x: 0, z: 0, r: 84, rot: 5.88, y: 0, rough: 0.1 }], seed: 1693556568,
+  paths: [{ width: 5, kind: "lane", points: [[12, 5.1], [4.9, 12.1], [-5.1, 12], [-12, 4.9], [-12, -5.1], [-4.9, -12], [5.1, -12], [12.1, -4.9], [12, 5.1]] }, { width: 5, kind: "lane", points: [[18.8, 19.4], [8.5, 25.6], [-3.4, 26.8], [-14.7, 22.7], [-23.1, 14], [-26.9, 2.6], [-25.3, -9.3], [-18.8, -19.4], [-8.5, -25.6], [3.4, -26.8], [14.7, -22.6], [23.1, -14], [26.9, -2.6], [25.4, 9.3], [18.8, 19.4]] },
+    { width: 5, kind: "main", points: [[0, 0], [34.4, 10.6]] }, { width: 5, kind: "main", points: [[0, 0], [-10.6, 34.4]] }, { width: 5, kind: "main", points: [[0, 0], [-34.4, -10.6]] }, { width: 5, kind: "main", points: [[0, 0], [10.7, -34.4]] }], spawn: { x: -1.5, z: -1.5, yaw: 2.95 } };
+export function liveTree(bp) { const s = bp.terrain.format.script; s.ops = LIVE_TREE.ops; s.masses = LIVE_TREE.masses; s.seed = LIVE_TREE.seed; s.links = []; bp.paths = LIVE_TREE.paths.map((p, i) => ({ id: "path" + i, ...p })); bp.spawn = { ...LIVE_TREE.spawn }; s.spawn = [LIVE_TREE.spawn.x, LIVE_TREE.spawn.z]; return bp; }

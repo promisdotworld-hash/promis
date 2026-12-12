@@ -1,0 +1,59 @@
+{
+ "project": "prj_b2bc819918290e0b8d",
+ "message": "a desert canyon with a river",
+ "vision": {
+  "by": "model",
+  "title": "Desert",
+  "logline": "You are Tamsin, a water-runner who must follow a failing river through the canyon and learn why it is dying.",
+  "world": "A deep red desert canyon, cut in half by a thin green river. The sun is hard and the walls are silent. The river drops a little each day, and the people who live along it are afraid.",
+  "places": [
+   {
+    "name": "Low Bend",
+    "what": "A wide sandy shore where the river is still strong. Reeds, palms and a small village of clay houses."
+   },
+   {
+    "name": "The Rope Bridges",
+    "what": "Old plank and rope bridges that cross the gorge high above the water. They sway in the wind."
+   },
+   {
+    "name": "Echo Wall",
+    "what": "A tall cliff face full of ledges, caves and old carved steps. Every call comes back twice."
+   },
+   {
+    "name": "Salt Flats",
+    "what": "A cracked white plain where the river once spread wide. Bones and dry boats lie half buried."
+   },
+   {
+    "name": "The Spring Gate",
+    "what": "A narrow stone mouth high in the canyon where the river begins. A rock fall blocks it."
+   }
+  ],
+  "hero": {
+   "name": "Tamsin",
+   "who": "A young water-runner in a sand-colored cloak, with a leather water skin and a short curved blade. She is quick on her feet and good at climbing."
+  },
+  "play": [
+   "You wake at Low Bend with an almost empty water skin.",
+   "You walk or run along the river bank and read where the water is low.",
+   "You jump between rocks and climb ledges to reach the next bend.",
+   "You cross the swaying rope bridges and keep your balance.",
+   "You fight off sand lizards and scavengers that guard the pools.",
+   "You refill your skin at the river and carry water to the villagers."
+  ],
+  "look": "Warm red and orange cliffs with deep blue shadows. The river is bright green and clear. Soft, low-poly shapes, long shadows and a pale gold haze.",
+  "sound": "Wind in the rock, running water, the creak of rope, distant bird calls. A slow guitar and hand drum play under it.",
+  "first": [
+   "A long red canyon with steep layered walls, a flat sandy floor and a few high ledges.",
+   "A winding green river that runs the whole length, with shallow fords and one deep pool.",
+   "A dirt path along the bank that climbs into rocky steps.",
+   "Two rope and plank bridges over the gorge.",
+   "A small village of clay houses with flat roofs at Low Bend, with a well and a drying rack.",
+   "Palm trees and reeds by the water, dry shrubs and cactus on the sand.",
+   "A hot sun low in the sky with a pale gold haze and long shadows.",
+   "Tamsin, who walks, runs, jumps, climbs and swings her blade.",
+   "Villagers carrying jugs, a goat herder, and a few goats."
+  ],
+  "chapters": []
+ },
+ "note": "read from the owner's live project on 2026-11-28; chapters left out; v1 was laid as the floating recipe (void, moss, bridges), v2 after the review as canyon"
+}

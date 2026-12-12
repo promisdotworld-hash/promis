@@ -1,0 +1,585 @@
+{
+ "project": "prj_b2bc819918290e0b8d",
+ "version": 2,
+ "sentence": "a desert canyon with a river",
+ "note": "read 2026-11-28 from the live project (fixer F4): the owner swam over dry sand, saw a flat chapel, a palm card, a 30 m rope ladder, a bridge under water",
+ "water": {
+  "kind": "river",
+  "level": -7.3,
+  "x": 0,
+  "z": 0,
+  "r": 7,
+  "color": "#2b3f7a",
+  "points": [
+   [
+    18.2,
+    -172.5
+   ],
+   [
+    50.3,
+    -111.5
+   ],
+   [
+    -5.9,
+    -58.6
+   ],
+   [
+    8.6,
+    0.8
+   ],
+   [
+    -13,
+    56.9
+   ],
+   [
+    -42,
+    112.3
+   ],
+   [
+    23.4,
+    176.2
+   ]
+  ]
+ },
+ "script": {
+  "v": 1,
+  "size": 377,
+  "seed": 2930356025,
+  "name": "canyon",
+  "ground": 34,
+  "masses": [],
+  "ops": [
+   {
+    "op": "noise",
+    "scale": 90,
+    "amp": 5
+   },
+   {
+    "op": "cut",
+    "w": 46,
+    "depth": 32,
+    "pts": [
+     [
+      18.2,
+      -172.5
+     ],
+     [
+      50.3,
+      -111.5
+     ],
+     [
+      -5.9,
+      -58.6
+     ],
+     [
+      8.6,
+      0.8
+     ],
+     [
+      -13,
+      56.9
+     ],
+     [
+      -42,
+      112.3
+     ],
+     [
+      23.4,
+      176.2
+     ]
+    ]
+   },
+   {
+    "op": "basin",
+    "x": 8.6,
+    "z": 0.8,
+    "r": 70,
+    "depth": 10
+   },
+   {
+    "op": "terrace",
+    "step": 8
+   },
+   {
+    "op": "plateau",
+    "x": -5.2,
+    "z": 74.9,
+    "r": 60,
+    "h": 14
+   },
+   {
+    "op": "flat",
+    "x": 48.5,
+    "z": 3.3,
+    "r": 40,
+    "h": -12
+   },
+   {
+    "op": "flat",
+    "x": 50.7,
+    "z": -32.6,
+    "r": 38,
+    "h": -12
+   },
+   {
+    "op": "flat",
+    "x": 46.3,
+    "z": 39.2,
+    "r": 38,
+    "h": -12
+   },
+   {
+    "op": "flat",
+    "x": 17.3,
+    "z": -27.9,
+    "r": 9,
+    "h": -12
+   },
+   {
+    "op": "flat",
+    "x": -14.6,
+    "z": -29.9,
+    "r": 9,
+    "h": -12
+   },
+   {
+    "op": "flat",
+    "x": -96.2,
+    "z": -5.6,
+    "r": 34,
+    "h": 32
+   },
+   {
+    "op": "ramp",
+    "w": 7,
+    "min": -6.69,
+    "max": 32,
+    "pts": [
+     [
+      -50.77,
+      107
+     ],
+     [
+      -149.02,
+      107
+     ]
+    ]
+   },
+   {
+    "op": "ramp",
+    "w": 7,
+    "min": 0,
+    "max": 32,
+    "pts": [
+     [
+      14,
+      139
+     ],
+     [
+      19,
+      144
+     ],
+     [
+      24,
+      144
+     ],
+     [
+      44,
+      164
+     ],
+     [
+      44,
+      169
+     ],
+     [
+      49,
+      174
+     ],
+     [
+      54,
+      174
+     ],
+     [
+      59,
+      169
+     ],
+     [
+      59,
+      164
+     ],
+     [
+      54,
+      159
+     ],
+     [
+      54,
+      154
+     ],
+     [
+      49,
+      149
+     ],
+     [
+      39,
+      139
+     ],
+     [
+      34,
+      134
+     ],
+     [
+      34,
+      129
+     ],
+     [
+      44,
+      119
+     ],
+     [
+      64,
+      99
+     ],
+     [
+      74,
+      99
+     ],
+     [
+      77,
+      98
+     ]
+    ],
+    "hs": [
+     0,
+     2,
+     3,
+     11,
+     12,
+     14,
+     15,
+     17,
+     18,
+     20,
+     21,
+     23,
+     25,
+     27,
+     28.12,
+     32,
+     32,
+     32,
+     32
+    ]
+   }
+  ],
+  "water": [
+   {
+    "kind": "river",
+    "w": 7,
+    "level": -7.3,
+    "pts": [
+     [
+      18.2,
+      -172.5
+     ],
+     [
+      50.3,
+      -111.5
+     ],
+     [
+      -5.9,
+      -58.6
+     ],
+     [
+      8.6,
+      0.8
+     ],
+     [
+      -13,
+      56.9
+     ],
+     [
+      -42,
+      112.3
+     ],
+     [
+      23.4,
+      176.2
+     ]
+    ]
+   }
+  ],
+  "links": [
+   {
+    "a": [
+     17.3,
+     -27.9
+    ],
+    "b": [
+     -14.6,
+     -29.9
+    ],
+    "kind": "bridge"
+   },
+   {
+    "a": [
+     -28,
+     113
+    ],
+    "b": [
+     -49,
+     119
+    ],
+    "kind": "bridge"
+   }
+  ],
+  "settle": [
+   {
+    "kind": "ribbon",
+    "x": 48.5,
+    "z": 3.3,
+    "r": 60,
+    "along": [
+     [
+      51.7,
+      -48.6
+     ],
+     [
+      48.5,
+      3.3
+     ],
+     [
+      45.3,
+      55.2
+     ]
+    ]
+   },
+   {
+    "kind": "farms",
+    "x": -98.5,
+    "z": -98.5,
+    "r": 36
+   },
+   {
+    "kind": "farms",
+    "x": -107.1,
+    "z": 90,
+    "r": 36
+   },
+   {
+    "kind": "radial",
+    "x": 107.1,
+    "z": 107.1,
+    "r": 34
+   }
+  ],
+  "zones": [
+   {
+    "id": "floor",
+    "name": "the canyon floor",
+    "x": 8.6,
+    "z": 0.8,
+    "r": 30
+   },
+   {
+    "id": "bend",
+    "name": "the river bend",
+    "x": -42,
+    "z": 112.3,
+    "r": 26
+   },
+   {
+    "id": "mesa",
+    "name": "the mesa top",
+    "x": -5.2,
+    "z": 74.9,
+    "r": 30
+   },
+   {
+    "id": "rim",
+    "name": "the far rim",
+    "x": -96.2,
+    "z": -5.6,
+    "r": 26
+   },
+   {
+    "id": "out1",
+    "name": "the corn terraces",
+    "x": -98.5,
+    "z": -98.5,
+    "r": 24
+   },
+   {
+    "id": "out2",
+    "name": "the potters' yard",
+    "x": -107.1,
+    "z": 90,
+    "r": 24
+   },
+   {
+    "id": "out3",
+    "name": "the sun diggings",
+    "x": 107.1,
+    "z": 107.1,
+    "r": 24
+   },
+   {
+    "id": "lm1",
+    "name": "the caravanserai",
+    "x": 141.4,
+    "z": 38.6,
+    "r": 14
+   }
+  ],
+  "spawn": {
+   "x": 37.31,
+   "z": 1.96
+  },
+  "theme": [
+   "now",
+   "desert"
+  ],
+  "sights": [
+   {
+    "kind": "camp",
+    "x": 124.2,
+    "z": -107.1,
+    "r": 10
+   },
+   {
+    "kind": "stones",
+    "x": 132.8,
+    "z": -38.6,
+    "r": 10
+   },
+   {
+    "kind": "camp",
+    "x": -124.2,
+    "z": -141.4,
+    "r": 10
+   },
+   {
+    "kind": "stones",
+    "x": -124.2,
+    "z": 149.9,
+    "r": 10
+   }
+  ],
+  "marks": [
+   {
+    "id": "lm1",
+    "name": "the caravanserai",
+    "kind": "hall",
+    "x": 141.4,
+    "z": 38.6
+   }
+  ],
+  "look": {
+   "ground": "dirt",
+   "street": "dirt",
+   "plants": "cacti",
+   "density": 0.2,
+   "grade": "sunny"
+  }
+ },
+ "bridges": [
+  {
+   "id": "fb12-r",
+   "kind": "bridge",
+   "family": "bridge",
+   "x": 1.35,
+   "z": -28.9,
+   "yaw": 3.079,
+   "size": 20,
+   "span": 32
+  },
+  {
+   "id": "fb13-r",
+   "kind": "bridge",
+   "family": "bridge",
+   "x": -38.5,
+   "z": 116,
+   "yaw": -2.863,
+   "size": 13.63,
+   "span": 21.8
+  }
+ ],
+ "props": [
+  {
+   "id": "f-spring-gate-1",
+   "kind": "landmark",
+   "family": "spring-gate",
+   "x": 30.98,
+   "z": -26.86,
+   "size": 30,
+   "note": "rope ladder",
+   "kit": "rope-ladder"
+  },
+  {
+   "id": "f-drying-rack-1",
+   "kind": "prop",
+   "family": "drying-rack",
+   "x": 24.75,
+   "z": 13.24,
+   "size": 3,
+   "kit": "half-buried-dry-boat"
+  },
+  {
+   "id": "f-goat-2",
+   "kind": "creature",
+   "family": "goat",
+   "x": 46.2,
+   "z": -20.58,
+   "size": 1,
+   "kit": "water-skin"
+  }
+ ],
+ "models": {
+  "w-kit-date-palm.glb": {
+   "box": [
+    0.11,
+    1.0,
+    1.23
+   ],
+   "thin": 0.09,
+   "card": 0.99
+  },
+  "w-kit-role-chapel.glb": {
+   "box": [
+    0.64,
+    1.0,
+    0.18
+   ],
+   "thin": 0.28,
+   "card": 0.53
+  },
+  "w-fartrees.glb": {
+   "box": [
+    1,
+    1,
+    1
+   ],
+   "thin": 1.0,
+   "card": 0.59
+  },
+  "w-kit-role-cottage.glb": {
+   "box": [
+    0.98,
+    0.99,
+    1.09
+   ],
+   "thin": 0.9,
+   "card": 0.44
+  }
+ },
+ "vegetation": [
+  {
+   "family": "kit-date-palm",
+   "kind": "round",
+   "height": 9,
+   "model": {
+    "prompt": "a single date palm",
+    "ref": "assets/3d/w-kit-date-palm.glb"
+   }
+  }
+ ]
+}

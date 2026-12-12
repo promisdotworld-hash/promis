@@ -1,0 +1,36 @@
+[
+ {
+  "id": "ember",
+  "out": "public/games/duel/ember.glb",
+  "kind": "character",
+  "engine": "tripo",
+  "budget": 30000,
+  "tex": 2048,
+  "tripo": {
+   "model": "P2-20260801",
+   "face_limit": 40000,
+   "texture_quality": "detailed"
+  },
+  "styleRef": "scripts/lists/style-wanderer.png",
+  "styleNote": "Keep the proportions, the charm and the colourful fantasy style of the character in the reference image, but render it at a much higher level of detail: a polished high-end stylized 3D game character with sculpted forms, clean readable materials, fine stitching, trims and buckles, soft even studio lighting with no harsh shadows. Draw a NEW, different character, not the one in the reference:",
+  "prompt": "an original stylized fantasy hero for a video game: a young ember duelist, a fire mage. Big expressive head and compact chibi body like the reference, short swept back spiky hair that glows like hot coals from deep red at the roots to bright orange at the tips, a high collared short jacket in charcoal black with molten orange trim and a pattern of glowing lava cracks, one shoulder guard of dark iron shaped like a small flame, both arms fully visible with wrapped forearms and glowing ember runes on the wraps, fingerless leather gloves, baggy dark trousers tucked into heavy boots with brass toe caps, a small brass lantern holding a living flame at the belt. Confident fearless grin. Standing straight facing the camera in a relaxed A-pose with the arms held well away from the body and the legs apart, empty open hands, full body from head to boots",
+  "turn": 3
+ },
+ {
+  "id": "rime",
+  "out": "public/games/duel/rime.glb",
+  "kind": "character",
+  "engine": "tripo",
+  "budget": 30000,
+  "tex": 2048,
+  "tripo": {
+   "model": "P2-20260801",
+   "face_limit": 40000,
+   "texture_quality": "detailed"
+  },
+  "styleRef": "scripts/lists/style-wanderer.png",
+  "styleNote": "Keep the proportions, the charm and the colourful fantasy style of the character in the reference image, but render it at a much higher level of detail: a polished high-end stylized 3D game character with sculpted forms, clean readable materials, fine stitching, trims and buckles, soft even studio lighting with no harsh shadows. Draw a NEW, different character, not the one in the reference:",
+  "prompt": "an original stylized fantasy hero for a video game: a young frost duelist, an ice mage. Big expressive head and compact chibi body like the reference, long pale silver blue hair tied in a high ponytail with frosted tips, a small crown of clear ice shards, a short fitted coat in white and glacier blue with a soft fur collar and silver snowflake clasps, shoulder guards of clear faceted ice, both arms fully visible with translucent ice bracers on the forearms, pale gloves, loose trousers and tall fur lined boots, a small crystal flask of glowing blue frost at the belt. Calm focused face with a slight smile. Standing straight facing the camera in a relaxed A-pose with the arms held well away from the body and the legs apart, empty open hands, full body from head to boots",
+  "turn": 3
+ }
+]

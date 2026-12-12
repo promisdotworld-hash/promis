@@ -1,0 +1,72 @@
+[
+ {
+  "id": "kz-shrine",
+  "out": "public/games/kaizen/shrine.glb",
+  "kind": "prop",
+  "styleRef": "node_modules/_to_delete/hq/refs/kaito.png",
+  "styleNote": "Keep exactly the art style and rendering of the reference image (a polished cel shaded anime 3D game asset with crisp clean shapes, bold saturated colours and soft even studio lighting), but draw a completely different subject, NOT a person:",
+  "prompt": "An original anime fantasy storm shrine: a small roofed stone shrine on a low stone plinth, a teal tiled roof with upturned corners, a thick braided rope with white paper streamers, a stone bowl with a soft blue glowing flame, small offerings of fruit, a gold storm emblem. One single object only, the whole object visible and centred, seen from a three quarter view from slightly above, standing on nothing, on a plain light grey background, no ground, no people, no text.",
+  "tex": 1024,
+  "budget": 20000
+ },
+ {
+  "id": "kz-noticeboard",
+  "out": "public/games/kaizen/noticeboard.glb",
+  "kind": "prop",
+  "styleRef": "node_modules/_to_delete/hq/refs/kaito.png",
+  "styleNote": "Keep exactly the art style and rendering of the reference image (a polished cel shaded anime 3D game asset with crisp clean shapes, bold saturated colours and soft even studio lighting), but draw a completely different subject, NOT a person:",
+  "prompt": "An original anime fantasy village notice board: a sturdy wooden frame with a small teal tiled roof, pinned paper notices and a wanted poster with a drawn sketch, a little lantern hanging on one side. One single object only, the whole object visible and centred, seen from a three quarter view from slightly above, standing on nothing, on a plain light grey background, no ground, no people, no text.",
+  "tex": 1024,
+  "budget": 20000
+ },
+ {
+  "id": "kz-bell",
+  "out": "public/games/kaizen/bell.glb",
+  "kind": "prop",
+  "styleRef": "node_modules/_to_delete/hq/refs/kaito.png",
+  "styleNote": "Keep exactly the art style and rendering of the reference image (a polished cel shaded anime 3D game asset with crisp clean shapes, bold saturated colours and soft even studio lighting), but draw a completely different subject, NOT a person:",
+  "prompt": "An original anime fantasy dojo trial bell: a big bronze bell hanging in a red lacquered wooden frame with a small teal roof, a thick striker log on ropes, a stone base. One single object only, the whole object visible and centred, seen from a three quarter view from slightly above, standing on nothing, on a plain light grey background, no ground, no people, no text.",
+  "tex": 1024,
+  "budget": 20000
+ },
+ {
+  "id": "kz-chest",
+  "out": "public/games/kaizen/chest.glb",
+  "kind": "prop",
+  "styleRef": "node_modules/_to_delete/hq/refs/kaito.png",
+  "styleNote": "Keep exactly the art style and rendering of the reference image (a polished cel shaded anime 3D game asset with crisp clean shapes, bold saturated colours and soft even studio lighting), but draw a completely different subject, NOT a person:",
+  "prompt": "An original anime fantasy treasure cache: a small lacquered red wooden chest with gold corner fittings and a gold storm emblem, a rope tie, slightly weathered. One single object only, the whole object visible and centred, seen from a three quarter view from slightly above, standing on nothing, on a plain light grey background, no ground, no people, no text.",
+  "tex": 1024,
+  "budget": 20000
+ },
+ {
+  "id": "kz-rocks",
+  "out": "public/games/kaizen/rocks.glb",
+  "kind": "nature",
+  "styleRef": "node_modules/_to_delete/hq/refs/kaito.png",
+  "styleNote": "Keep exactly the art style and rendering of the reference image (a polished cel shaded anime 3D game asset with crisp clean shapes, bold saturated colours and soft even studio lighting), but draw a completely different subject, NOT a person:",
+  "prompt": "An original anime style boulder cluster: three rounded grey stone boulders of different sizes with soft moss on top and small tufts of grass at the base, clean painted shapes. One single object only, the whole object visible and centred, seen from a three quarter view from slightly above, standing on nothing, on a plain light grey background, no ground, no people, no text.",
+  "tex": 1024,
+  "budget": 20000
+ },
+ {
+  "id": "kz-bush",
+  "out": "public/games/kaizen/bush.glb",
+  "kind": "nature",
+  "styleRef": "node_modules/_to_delete/hq/refs/kaito.png",
+  "styleNote": "Keep exactly the art style and rendering of the reference image (a polished cel shaded anime 3D game asset with crisp clean shapes, bold saturated colours and soft even studio lighting), but draw a completely different subject, NOT a person:",
+  "prompt": "An original anime style flowering bush: a round lush green bush with clusters of small pink and white blossoms, clean stylised leaf clumps. One single object only, the whole object visible and centred, seen from a three quarter view from slightly above, standing on nothing, on a plain light grey background, no ground, no people, no text.",
+  "tex": 1024,
+  "budget": 20000
+ },
+ {
+  "id": "kz-fence",
+  "out": "public/games/kaizen/fence.glb",
+  "kind": "prop",
+  "styleRef": "node_modules/_to_delete/hq/refs/kaito.png",
+  "styleNote": "Keep exactly the art style and rendering of the reference image (a polished cel shaded anime 3D game asset with crisp clean shapes, bold saturated colours and soft even studio lighting), but draw a completely different subject, NOT a person:",
+  "prompt": "An original anime fantasy village fence segment: three wooden posts with two horizontal rails, rope bindings at the joints, a small paper charm hanging from the middle. One single object only, the whole object visible and centred, seen from a three quarter view from slightly above, standing on nothing, on a plain light grey background, no ground, no people, no text.",
+  "tex": 1024,
+  "budget": 20000
+ }
+]

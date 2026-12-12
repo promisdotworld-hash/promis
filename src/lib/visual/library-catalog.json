@@ -1,0 +1,6068 @@
+{
+ "version": 1,
+ "models": [
+  {
+   "id": "games/casino/world/bigdice",
+   "url": "/games/casino/world/bigdice.glb",
+   "name": "bigdice",
+   "kind": "casino",
+   "look": "neon",
+   "lite": false,
+   "size": [
+    0.95,
+    0.89,
+    0.92
+   ],
+   "tris": 1906,
+   "colors": [
+    {
+     "group": "orange",
+     "share": 0.53,
+     "hex": "#dea15a"
+    },
+    {
+     "group": "red",
+     "share": 0.21,
+     "hex": "#8b534d"
+    },
+    {
+     "group": "grey",
+     "share": 0.06,
+     "hex": "#786065"
+    },
+    {
+     "group": "yellow",
+     "share": 0.06,
+     "hex": "#f2d973"
+    },
+    {
+     "group": "pink",
+     "share": 0.05,
+     "hex": "#651b3f"
+    }
+   ]
+  },
+  {
+   "id": "games/casino/world/cardtable",
+   "url": "/games/casino/world/cardtable.glb",
+   "name": "cardtable",
+   "kind": "casino",
+   "look": "neon",
+   "lite": false,
+   "size": [
+    0.92,
+    0.77,
+    0.89
+   ],
+   "tris": 3646,
+   "colors": [
+    {
+     "group": "orange",
+     "share": 0.67,
+     "hex": "#ae6524"
+    },
+    {
+     "group": "red",
+     "share": 0.13,
+     "hex": "#711c16"
+    },
+    {
+     "group": "dark",
+     "share": 0.06,
+     "hex": "#1f1310"
+    }
+   ]
+  },
+  {
+   "id": "games/casino/world/cardtower",
+   "url": "/games/casino/world/cardtower.glb",
+   "name": "cardtower",
+   "kind": "casino",
+   "look": "neon",
+   "lite": false,
+   "size": [
+    0.7,
+    0.84,
+    0.64
+   ],
+   "tris": 6582,
+   "colors": [
+    {
+     "group": "orange",
+     "share": 0.49,
+     "hex": "#b46928"
+    },
+    {
+     "group": "red",
+     "share": 0.19,
+     "hex": "#852115"
+    },
+    {
+     "group": "yellow",
+     "share": 0.08,
+     "hex": "#ada257"
+    },
+    {
+     "group": "grey",
+     "share": 0.07,
+     "hex": "#979b88"
+    },
+    {
+     "group": "dark",
+     "share": 0.06,
+     "hex": "#1c1909"
+    }
+   ]
+  },
+  {
+   "id": "games/casino/world/casino",
+   "url": "/games/casino/world/casino.glb",
+   "name": "casino",
+   "kind": "building",
+   "look": "neon",
+   "lite": false,
+   "size": [
+    0.92,
+    0.83,
+    0.81
+   ],
+   "tris": 6280,
+   "colors": [
+    {
+     "group": "orange",
+     "share": 0.68,
+     "hex": "#c37d3a"
+    },
+    {
+     "group": "red",
+     "share": 0.2,
+     "hex": "#8f3f34"
+    }
+   ]
+  },
+  {
+   "id": "games/casino/world/chest",
+   "url": "/games/casino/world/chest.glb",
+   "name": "chest",
+   "kind": "prop",
+   "look": "neon",
+   "lite": false,
+   "size": [
+    0.81,
+    0.87,
+    0.74
+   ],
+   "tris": 2290,
+   "colors": [
+    {
+     "group": "orange",
+     "share": 0.46,
+     "hex": "#d68b32"
+    },
+    {
+     "group": "red",
+     "share": 0.36,
+     "hex": "#883835"
+    },
+    {
+     "group": "dark",
+     "share": 0.07,
+     "hex": "#1c0811"
+    },
+    {
+     "group": "yellow",
+     "share": 0.05,
+     "hex": "#f8d12e"
+    }
+   ]
+  },
+  {
+   "id": "games/casino/world/chips",
+   "url": "/games/casino/world/chips.glb",
+   "name": "chips",
+   "kind": "casino",
+   "look": "neon",
+   "lite": false,
+   "size": [
+    0.88,
+    0.88,
+    0.87
+   ],
+   "tris": 2304,
+   "colors": [
+    {
+     "group": "orange",
+     "share": 0.34,
+     "hex": "#cb8232"
+    },
+    {
+     "group": "red",
+     "share": 0.18,
+     "hex": "#9b362e"
+    },
+    {
+     "group": "yellow",
+     "share": 0.09,
+     "hex": "#e2c018"
+    },
+    {
+     "group": "grey",
+     "share": 0.08,
+     "hex": "#736d7f"
+    },
+    {
+     "group": "blue",
+     "share": 0.08,
+     "hex": "#4c75b5"
+    }
+   ]
+  },
+  {
+   "id": "games/casino/world/coins",
+   "url": "/games/casino/world/coins.glb",
+   "name": "coins",
+   "kind": "casino",
+   "look": "neon",
+   "lite": false,
+   "size": [
+    0.9,
+    0.82,
+    0.78
+   ],
+   "tris": 2330,
+   "colors": [
+    {
+     "group": "orange",
+     "share": 0.57,
+     "hex": "#d17f2d"
+    },
+    {
+     "group": "red",
+     "share": 0.23,
+     "hex": "#73211b"
+    },
+    {
+     "group": "yellow",
+     "share": 0.11,
+     "hex": "#eacb25"
+    }
+   ]
+  },
+  {
+   "id": "games/casino/world/dicetable",
+   "url": "/games/casino/world/dicetable.glb",
+   "name": "dicetable",
+   "kind": "casino",
+   "look": "neon",
+   "lite": false,
+   "size": [
+    0.9,
+    0.59,
+    0.64
+   ],
+   "tris": 3658,
+   "colors": [
+    {
+     "group": "orange",
+     "share": 0.39,
+     "hex": "#db8543"
+    },
+    {
+     "group": "red",
+     "share": 0.36,
+     "hex": "#862722"
+    },
+    {
+     "group": "dark",
+     "share": 0.07,
+     "hex": "#0e1f12"
+    },
+    {
+     "group": "teal",
+     "share": 0.07,
+     "hex": "#176e3d"
+    }
+   ]
+  },
+  {
+   "id": "games/casino/world/palm",
+   "url": "/games/casino/world/palm.glb",
+   "name": "palm",
+   "kind": "tree",
+   "look": "neon",
+   "lite": false,
+   "size": [
+    0.66,
+    0.93,
+    0.52
+   ],
+   "tris": 3150,
+   "colors": [
+    {
+     "group": "teal",
+     "share": 0.38,
+     "hex": "#189545"
+    },
+    {
+     "group": "orange",
+     "share": 0.24,
+     "hex": "#e19925"
+    },
+    {
+     "group": "green",
+     "share": 0.15,
+     "hex": "#25742d"
+    },
+    {
+     "group": "yellow",
+     "share": 0.1,
+     "hex": "#ab9921"
+    },
+    {
+     "group": "lime",
+     "share": 0.05,
+     "hex": "#496b26"
+    }
+   ]
+  },
+  {
+   "id": "games/casino/world/prizewheel",
+   "url": "/games/casino/world/prizewheel.glb",
+   "name": "prizewheel",
+   "kind": "casino",
+   "look": "neon",
+   "lite": false,
+   "size": [
+    0.65,
+    0.86,
+    0.51
+   ],
+   "tris": 4750,
+   "colors": [
+    {
+     "group": "orange",
+     "share": 0.7,
+     "hex": "#ba6d21"
+    },
+    {
+     "group": "red",
+     "share": 0.14,
+     "hex": "#99211e"
+    },
+    {
+     "group": "pink",
+     "share": 0.04,
+     "hex": "#922055"
+    }
+   ]
+  },
+  {
+   "id": "games/casino/world/rope",
+   "url": "/games/casino/world/rope.glb",
+   "name": "rope",
+   "kind": "prop",
+   "look": "neon",
+   "lite": false,
+   "size": [
+    0.99,
+    0.56,
+    0.35
+   ],
+   "tris": 1810,
+   "colors": [
+    {
+     "group": "orange",
+     "share": 0.62,
+     "hex": "#c48527"
+    },
+    {
+     "group": "red",
+     "share": 0.21,
+     "hex": "#860f13"
+    },
+    {
+     "group": "yellow",
+     "share": 0.09,
+     "hex": "#a49023"
+    }
+   ]
+  },
+  {
+   "id": "games/casino/world/roulette",
+   "url": "/games/casino/world/roulette.glb",
+   "name": "roulette",
+   "kind": "casino",
+   "look": "neon",
+   "lite": false,
+   "size": [
+    0.91,
+    0.74,
+    0.68
+   ],
+   "tris": 3668,
+   "colors": [
+    {
+     "group": "orange",
+     "share": 0.5,
+     "hex": "#d37e32"
+    },
+    {
+     "group": "red",
+     "share": 0.35,
+     "hex": "#8b2b22"
+    }
+   ]
+  },
+  {
+   "id": "games/casino/world/sign",
+   "url": "/games/casino/world/sign.glb",
+   "name": "sign",
+   "kind": "prop",
+   "look": "neon",
+   "lite": false,
+   "size": [
+    0.41,
+    0.9,
+    0.4
+   ],
+   "tris": 4348,
+   "colors": [
+    {
+     "group": "orange",
+     "share": 0.57,
+     "hex": "#bb7122"
+    },
+    {
+     "group": "red",
+     "share": 0.2,
+     "hex": "#8b1f16"
+    },
+    {
+     "group": "yellow",
+     "share": 0.09,
+     "hex": "#afa139"
+    }
+   ]
+  },
+  {
+   "id": "games/casino/world/slots",
+   "url": "/games/casino/world/slots.glb",
+   "name": "slots",
+   "kind": "casino",
+   "look": "neon",
+   "lite": false,
+   "size": [
+    0.65,
+    0.85,
+    0.55
+   ],
+   "tris": 3672,
+   "colors": [
+    {
+     "group": "orange",
+     "share": 0.49,
+     "hex": "#e59a50"
+    },
+    {
+     "group": "red",
+     "share": 0.41,
+     "hex": "#b52d2b"
+    }
+   ]
+  },
+  {
+   "id": "games/casino/world/vault",
+   "url": "/games/casino/world/vault.glb",
+   "name": "vault",
+   "kind": "building",
+   "look": "neon",
+   "lite": false,
+   "size": [
+    0.94,
+    0.68,
+    0.87
+   ],
+   "tris": 6568,
+   "colors": [
+    {
+     "group": "orange",
+     "share": 0.56,
+     "hex": "#c0884c"
+    },
+    {
+     "group": "red",
+     "share": 0.21,
+     "hex": "#924141"
+    },
+    {
+     "group": "pink",
+     "share": 0.07,
+     "hex": "#6e2b48"
+    },
+    {
+     "group": "yellow",
+     "share": 0.04,
+     "hex": "#a89a3a"
+    }
+   ]
+  },
+  {
+   "id": "games/duel/ember",
+   "url": "/games/duel/ember.glb",
+   "name": "ember",
+   "kind": "prop",
+   "look": "arena",
+   "lite": false,
+   "size": [
+    0.57,
+    1,
+    0.39
+   ],
+   "tris": 29846,
+   "colors": [
+    {
+     "group": "orange",
+     "share": 0.47,
+     "hex": "#815537"
+    },
+    {
+     "group": "red",
+     "share": 0.36,
+     "hex": "#802e23"
+    },
+    {
+     "group": "grey",
+     "share": 0.11,
+     "hex": "#504843"
+    },
+    {
+     "group": "dark",
+     "share": 0.06,
+     "hex": "#1a1411"
+    }
+   ]
+  },
+  {
+   "id": "games/kaizen/bell",
+   "url": "/games/kaizen/bell.glb",
+   "name": "bell",
+   "kind": "landmark",
+   "look": "anime",
+   "lite": false,
+   "size": [
+    0.68,
+    1,
+    0.89
+   ],
+   "tris": 41716,
+   "colors": [
+    {
+     "group": "orange",
+     "share": 0.56,
+     "hex": "#765437"
+    },
+    {
+     "group": "grey",
+     "share": 0.27,
+     "hex": "#5b6055"
+    },
+    {
+     "group": "red",
+     "share": 0.12,
+     "hex": "#723426"
+    },
+    {
+     "group": "cyan",
+     "share": 0.04,
+     "hex": "#4d7773"
+    }
+   ]
+  },
+  {
+   "id": "games/kaizen/bloomtree",
+   "url": "/games/kaizen/bloomtree.glb",
+   "name": "bloomtree",
+   "kind": "tree",
+   "look": "anime",
+   "lite": false,
+   "size": [
+    0.82,
+    1,
+    0.87
+   ],
+   "tris": 22000,
+   "colors": [
+    {
+     "group": "pink",
+     "share": 0.41,
+     "hex": "#a85f7a"
+    },
+    {
+     "group": "red",
+     "share": 0.24,
+     "hex": "#5e2a2b"
+    },
+    {
+     "group": "orange",
+     "share": 0.22,
+     "hex": "#4a2816"
+    },
+    {
+     "group": "dark",
+     "share": 0.12,
+     "hex": "#250d06"
+    }
+   ]
+  },
+  {
+   "id": "games/kaizen/bridge",
+   "url": "/games/kaizen/bridge.glb",
+   "name": "bridge",
+   "kind": "bridge",
+   "look": "anime",
+   "lite": false,
+   "size": [
+    2.46,
+    0.99,
+    0.83
+   ],
+   "tris": 3270,
+   "colors": [
+    {
+     "group": "grey",
+     "share": 0.47,
+     "hex": "#ae9c9c"
+    },
+    {
+     "group": "red",
+     "share": 0.44,
+     "hex": "#b98f8c"
+    },
+    {
+     "group": "cyan",
+     "share": 0.07,
+     "hex": "#caf0f1"
+    }
+   ]
+  },
+  {
+   "id": "games/kaizen/bush",
+   "url": "/games/kaizen/bush.glb",
+   "name": "bush",
+   "kind": "bush",
+   "look": "anime",
+   "lite": false,
+   "size": [
+    1.09,
+    1,
+    1.16
+   ],
+   "tris": 2399,
+   "colors": [
+    {
+     "group": "green",
+     "share": 0.9,
+     "hex": "#204d16"
+    },
+    {
+     "group": "lime",
+     "share": 0.06,
+     "hex": "#416032"
+    },
+    {
+     "group": "grey",
+     "share": 0.04,
+     "hex": "#787c69"
+    }
+   ]
+  },
+  {
+   "id": "games/kaizen/chest",
+   "url": "/games/kaizen/chest.glb",
+   "name": "chest",
+   "kind": "prop",
+   "look": "anime",
+   "lite": false,
+   "size": [
+    1.28,
+    1,
+    0.91
+   ],
+   "tris": 2999,
+   "colors": [
+    {
+     "group": "orange",
+     "share": 0.5,
+     "hex": "#a37a50"
+    },
+    {
+     "group": "red",
+     "share": 0.49,
+     "hex": "#882e2c"
+    }
+   ]
+  },
+  {
+   "id": "games/kaizen/cliff-sand",
+   "url": "/games/kaizen/cliff-sand.glb",
+   "name": "cliff-sand",
+   "kind": "cliff",
+   "look": "anime",
+   "lite": false,
+   "size": [
+    1.79,
+    1,
+    0.74
+   ],
+   "tris": 15998,
+   "colors": [
+    {
+     "group": "orange",
+     "share": 0.65,
+     "hex": "#aa7545"
+    },
+    {
+     "group": "lime",
+     "share": 0.17,
+     "hex": "#629b16"
+    },
+    {
+     "group": "grey",
+     "share": 0.12,
+     "hex": "#a7abac"
+    },
+    {
+     "group": "yellow",
+     "share": 0.06,
+     "hex": "#8f9138"
+    }
+   ]
+  },
+  {
+   "id": "games/kaizen/cliff",
+   "url": "/games/kaizen/cliff.glb",
+   "name": "cliff",
+   "kind": "cliff",
+   "look": "anime",
+   "lite": false,
+   "size": [
+    0.66,
+    1,
+    0.33
+   ],
+   "tris": 13999,
+   "colors": [
+    {
+     "group": "blue",
+     "share": 0.76,
+     "hex": "#254560"
+    },
+    {
+     "group": "lime",
+     "share": 0.1,
+     "hex": "#449113"
+    },
+    {
+     "group": "dark",
+     "share": 0.05,
+     "hex": "#061a2c"
+    }
+   ]
+  },
+  {
+   "id": "games/kaizen/dojo",
+   "url": "/games/kaizen/dojo.glb",
+   "name": "dojo",
+   "kind": "building",
+   "look": "anime",
+   "lite": false,
+   "size": [
+    1.17,
+    1,
+    1.22
+   ],
+   "tris": 69206,
+   "colors": [
+    {
+     "group": "orange",
+     "share": 0.58,
+     "hex": "#794e33"
+    },
+    {
+     "group": "grey",
+     "share": 0.22,
+     "hex": "#5d574c"
+    },
+    {
+     "group": "red",
+     "share": 0.15,
+     "hex": "#702c19"
+    }
+   ]
+  },
+  {
+   "id": "games/kaizen/dummy",
+   "url": "/games/kaizen/dummy.glb",
+   "name": "dummy",
+   "kind": "prop",
+   "look": "anime",
+   "lite": false,
+   "size": [
+    0.47,
+    1,
+    0.42
+   ],
+   "tris": 3000,
+   "colors": [
+    {
+     "group": "grey",
+     "share": 0.65,
+     "hex": "#736c6e"
+    },
+    {
+     "group": "yellow",
+     "share": 0.15,
+     "hex": "#ced0a4"
+    },
+    {
+     "group": "blue",
+     "share": 0.13,
+     "hex": "#b8cae0"
+    },
+    {
+     "group": "orange",
+     "share": 0.04,
+     "hex": "#bda595"
+    }
+   ]
+  },
+  {
+   "id": "games/kaizen/fence",
+   "url": "/games/kaizen/fence.glb",
+   "name": "fence",
+   "kind": "prop",
+   "look": "anime",
+   "lite": false,
+   "size": [
+    1.36,
+    1,
+    0.23
+   ],
+   "tris": 1400,
+   "colors": [
+    {
+     "group": "orange",
+     "share": 0.83,
+     "hex": "#9c6e4a"
+    },
+    {
+     "group": "grey",
+     "share": 0.15,
+     "hex": "#b1a796"
+    }
+   ]
+  },
+  {
+   "id": "games/kaizen/gate",
+   "url": "/games/kaizen/gate.glb",
+   "name": "gate",
+   "kind": "building",
+   "look": "anime",
+   "lite": false,
+   "size": [
+    0.78,
+    1,
+    0.3
+   ],
+   "tris": 39058,
+   "colors": [
+    {
+     "group": "red",
+     "share": 0.51,
+     "hex": "#863a37"
+    },
+    {
+     "group": "grey",
+     "share": 0.26,
+     "hex": "#6b6865"
+    },
+    {
+     "group": "orange",
+     "share": 0.13,
+     "hex": "#8c6342"
+    },
+    {
+     "group": "cyan",
+     "share": 0.09,
+     "hex": "#407373"
+    }
+   ]
+  },
+  {
+   "id": "games/kaizen/house",
+   "url": "/games/kaizen/house.glb",
+   "name": "house",
+   "kind": "building",
+   "look": "anime",
+   "lite": false,
+   "size": [
+    0.89,
+    1,
+    0.74
+   ],
+   "tris": 50702,
+   "colors": [
+    {
+     "group": "orange",
+     "share": 0.4,
+     "hex": "#553622"
+    },
+    {
+     "group": "grey",
+     "share": 0.37,
+     "hex": "#43423b"
+    },
+    {
+     "group": "cyan",
+     "share": 0.09,
+     "hex": "#357472"
+    },
+    {
+     "group": "red",
+     "share": 0.08,
+     "hex": "#702f29"
+    },
+    {
+     "group": "dark",
+     "share": 0.04,
+     "hex": "#1f1913"
+    }
+   ]
+  },
+  {
+   "id": "games/kaizen/lantern",
+   "url": "/games/kaizen/lantern.glb",
+   "name": "lantern",
+   "kind": "prop",
+   "look": "anime",
+   "lite": false,
+   "size": [
+    0.44,
+    1,
+    0.43
+   ],
+   "tris": 3000,
+   "colors": [
+    {
+     "group": "grey",
+     "share": 0.65,
+     "hex": "#8e8d8e"
+    },
+    {
+     "group": "lime",
+     "share": 0.13,
+     "hex": "#78a554"
+    },
+    {
+     "group": "orange",
+     "share": 0.09,
+     "hex": "#d6bdac"
+    },
+    {
+     "group": "blue",
+     "share": 0.05,
+     "hex": "#d5dee9"
+    }
+   ]
+  },
+  {
+   "id": "games/kaizen/lookout",
+   "url": "/games/kaizen/lookout.glb",
+   "name": "lookout",
+   "kind": "building",
+   "look": "anime",
+   "lite": false,
+   "size": [
+    0.37,
+    1,
+    0.41
+   ],
+   "tris": 29938,
+   "colors": [
+    {
+     "group": "orange",
+     "share": 0.79,
+     "hex": "#805637"
+    },
+    {
+     "group": "grey",
+     "share": 0.12,
+     "hex": "#626f59"
+    },
+    {
+     "group": "cyan",
+     "share": 0.06,
+     "hex": "#3b887e"
+    }
+   ]
+  },
+  {
+   "id": "games/kaizen/mesa",
+   "url": "/games/kaizen/mesa.glb",
+   "name": "mesa",
+   "kind": "cliff",
+   "look": "anime",
+   "lite": false,
+   "size": [
+    0.86,
+    1,
+    0.84
+   ],
+   "tris": 12000,
+   "colors": [
+    {
+     "group": "orange",
+     "share": 0.7,
+     "hex": "#8b5b37"
+    },
+    {
+     "group": "lime",
+     "share": 0.19,
+     "hex": "#71a33a"
+    },
+    {
+     "group": "yellow",
+     "share": 0.11,
+     "hex": "#7d7d3a"
+    }
+   ]
+  },
+  {
+   "id": "games/kaizen/noticeboard",
+   "url": "/games/kaizen/noticeboard.glb",
+   "name": "noticeboard",
+   "kind": "prop",
+   "look": "anime",
+   "lite": false,
+   "size": [
+    0.35,
+    1,
+    0.79
+   ],
+   "tris": 21316,
+   "colors": [
+    {
+     "group": "orange",
+     "share": 0.46,
+     "hex": "#573724"
+    },
+    {
+     "group": "cyan",
+     "share": 0.19,
+     "hex": "#266d69"
+    },
+    {
+     "group": "grey",
+     "share": 0.18,
+     "hex": "#3d4037"
+    },
+    {
+     "group": "dark",
+     "share": 0.11,
+     "hex": "#1f1a13"
+    }
+   ]
+  },
+  {
+   "id": "games/kaizen/rocks",
+   "url": "/games/kaizen/rocks.glb",
+   "name": "rocks",
+   "kind": "rock",
+   "look": "anime",
+   "lite": false,
+   "size": [
+    1.72,
+    0.97,
+    1.97
+   ],
+   "tris": 2400,
+   "colors": [
+    {
+     "group": "grey",
+     "share": 0.51,
+     "hex": "#5e615d"
+    },
+    {
+     "group": "lime",
+     "share": 0.46,
+     "hex": "#546a2c"
+    }
+   ]
+  },
+  {
+   "id": "games/kaizen/shop",
+   "url": "/games/kaizen/shop.glb",
+   "name": "shop",
+   "kind": "building",
+   "look": "anime",
+   "lite": false,
+   "size": [
+    0.64,
+    1,
+    0.7
+   ],
+   "tris": 37440,
+   "colors": [
+    {
+     "group": "orange",
+     "share": 0.69,
+     "hex": "#5d331c"
+    },
+    {
+     "group": "grey",
+     "share": 0.08,
+     "hex": "#454c41"
+    },
+    {
+     "group": "red",
+     "share": 0.08,
+     "hex": "#803229"
+    },
+    {
+     "group": "cyan",
+     "share": 0.07,
+     "hex": "#2e6d6d"
+    },
+    {
+     "group": "dark",
+     "share": 0.05,
+     "hex": "#2a1106"
+    }
+   ]
+  },
+  {
+   "id": "games/kaizen/shrine",
+   "url": "/games/kaizen/shrine.glb",
+   "name": "shrine",
+   "kind": "landmark",
+   "look": "anime",
+   "lite": false,
+   "size": [
+    1.12,
+    1,
+    1.13
+   ],
+   "tris": 36606,
+   "colors": [
+    {
+     "group": "grey",
+     "share": 0.82,
+     "hex": "#6a6962"
+    },
+    {
+     "group": "cyan",
+     "share": 0.12,
+     "hex": "#356965"
+    }
+   ]
+  },
+  {
+   "id": "games/kaizen/spire",
+   "url": "/games/kaizen/spire.glb",
+   "name": "spire",
+   "kind": "cliff",
+   "look": "anime",
+   "lite": false,
+   "size": [
+    0.31,
+    1,
+    0.27
+   ],
+   "tris": 11999,
+   "colors": [
+    {
+     "group": "orange",
+     "share": 0.53,
+     "hex": "#aa8048"
+    },
+    {
+     "group": "lime",
+     "share": 0.33,
+     "hex": "#5fa60c"
+    },
+    {
+     "group": "yellow",
+     "share": 0.14,
+     "hex": "#8a8b2b"
+    }
+   ]
+  },
+  {
+   "id": "games/kaizen/stall",
+   "url": "/games/kaizen/stall.glb",
+   "name": "stall",
+   "kind": "building",
+   "look": "anime",
+   "lite": false,
+   "size": [
+    0.46,
+    1,
+    0.76
+   ],
+   "tris": 5961,
+   "colors": [
+    {
+     "group": "grey",
+     "share": 0.53,
+     "hex": "#a1968b"
+    },
+    {
+     "group": "orange",
+     "share": 0.3,
+     "hex": "#ab927b"
+    },
+    {
+     "group": "yellow",
+     "share": 0.07,
+     "hex": "#bcbc7b"
+    },
+    {
+     "group": "red",
+     "share": 0.04,
+     "hex": "#bb857d"
+    }
+   ]
+  },
+  {
+   "id": "games/kaizen/tent",
+   "url": "/games/kaizen/tent.glb",
+   "name": "tent",
+   "kind": "building",
+   "look": "anime",
+   "lite": false,
+   "size": [
+    1.01,
+    1,
+    1.11
+   ],
+   "tris": 7000,
+   "colors": [
+    {
+     "group": "grey",
+     "share": 0.66,
+     "hex": "#686467"
+    },
+    {
+     "group": "violet",
+     "share": 0.15,
+     "hex": "#564367"
+    },
+    {
+     "group": "yellow",
+     "share": 0.1,
+     "hex": "#b5b97c"
+    },
+    {
+     "group": "lime",
+     "share": 0.04,
+     "hex": "#b2c990"
+    }
+   ]
+  },
+  {
+   "id": "games/kaizen/totem",
+   "url": "/games/kaizen/totem.glb",
+   "name": "totem",
+   "kind": "landmark",
+   "look": "anime",
+   "lite": false,
+   "size": [
+    0.43,
+    1,
+    0.23
+   ],
+   "tris": 3000,
+   "colors": [
+    {
+     "group": "grey",
+     "share": 0.72,
+     "hex": "#9a9894"
+    },
+    {
+     "group": "red",
+     "share": 0.12,
+     "hex": "#c18c87"
+    },
+    {
+     "group": "lime",
+     "share": 0.04,
+     "hex": "#e2e9d9"
+    }
+   ]
+  },
+  {
+   "id": "games/kaizen/tree-ancient",
+   "url": "/games/kaizen/tree-ancient.glb",
+   "name": "tree-ancient",
+   "kind": "tree",
+   "look": "anime",
+   "lite": false,
+   "size": [
+    1.07,
+    1,
+    1.07
+   ],
+   "tris": 40000,
+   "colors": [
+    {
+     "group": "dark",
+     "share": 0.34,
+     "hex": "#0b2007"
+    },
+    {
+     "group": "lime",
+     "share": 0.28,
+     "hex": "#456b1b"
+    },
+    {
+     "group": "yellow",
+     "share": 0.22,
+     "hex": "#3a3e22"
+    },
+    {
+     "group": "grey",
+     "share": 0.1,
+     "hex": "#6f6a5a"
+    },
+    {
+     "group": "green",
+     "share": 0.06,
+     "hex": "#14490e"
+    }
+   ]
+  },
+  {
+   "id": "games/kaizen/tree-round",
+   "url": "/games/kaizen/tree-round.glb",
+   "name": "tree-round",
+   "kind": "tree",
+   "look": "anime",
+   "lite": false,
+   "size": [
+    0.82,
+    1,
+    0.86
+   ],
+   "tris": 3200,
+   "colors": [
+    {
+     "group": "dark",
+     "share": 0.38,
+     "hex": "#022e1d"
+    },
+    {
+     "group": "teal",
+     "share": 0.22,
+     "hex": "#07532a"
+    },
+    {
+     "group": "lime",
+     "share": 0.2,
+     "hex": "#83bd56"
+    },
+    {
+     "group": "green",
+     "share": 0.13,
+     "hex": "#2f8534"
+    },
+    {
+     "group": "orange",
+     "share": 0.07,
+     "hex": "#532814"
+    }
+   ]
+  },
+  {
+   "id": "games/kaizen/tree-tall",
+   "url": "/games/kaizen/tree-tall.glb",
+   "name": "tree-tall",
+   "kind": "tree",
+   "look": "anime",
+   "lite": false,
+   "size": [
+    0.52,
+    1,
+    0.35
+   ],
+   "tris": 3000,
+   "colors": [
+    {
+     "group": "teal",
+     "share": 0.61,
+     "hex": "#165a3d"
+    },
+    {
+     "group": "green",
+     "share": 0.26,
+     "hex": "#3a7d3c"
+    },
+    {
+     "group": "cyan",
+     "share": 0.04,
+     "hex": "#0c5443"
+    },
+    {
+     "group": "orange",
+     "share": 0.04,
+     "hex": "#40271a"
+    }
+   ]
+  },
+  {
+   "id": "games/nextlevel/cog",
+   "url": "/games/nextlevel/cog.glb",
+   "name": "cog",
+   "kind": "prop",
+   "look": "anime",
+   "lite": false,
+   "size": [
+    0.7,
+    1,
+    0.45
+   ],
+   "tris": 30000,
+   "colors": [
+    {
+     "group": "orange",
+     "share": 0.75,
+     "hex": "#825f40"
+    },
+    {
+     "group": "grey",
+     "share": 0.17,
+     "hex": "#5b5756"
+    },
+    {
+     "group": "red",
+     "share": 0.04,
+     "hex": "#64392d"
+    }
+   ]
+  },
+  {
+   "id": "games/nextlevel/thorn",
+   "url": "/games/nextlevel/thorn.glb",
+   "name": "thorn",
+   "kind": "bush",
+   "look": "anime",
+   "lite": false,
+   "size": [
+    0.73,
+    1,
+    0.41
+   ],
+   "tris": 29450,
+   "colors": [
+    {
+     "group": "orange",
+     "share": 0.65,
+     "hex": "#8a6544"
+    },
+    {
+     "group": "yellow",
+     "share": 0.15,
+     "hex": "#636037"
+    },
+    {
+     "group": "red",
+     "share": 0.12,
+     "hex": "#613328"
+    },
+    {
+     "group": "grey",
+     "share": 0.06,
+     "hex": "#6a5a51"
+    }
+   ]
+  },
+  {
+   "id": "games/shattermoon/barrels",
+   "url": "/games/shattermoon/barrels.glb",
+   "name": "barrels",
+   "kind": "prop",
+   "look": "fantasy",
+   "lite": false,
+   "size": [
+    0.82,
+    0.8,
+    0.68
+   ],
+   "tris": 5640,
+   "colors": [
+    {
+     "group": "orange",
+     "share": 0.82,
+     "hex": "#9d6021"
+    },
+    {
+     "group": "violet",
+     "share": 0.07,
+     "hex": "#421b77"
+    },
+    {
+     "group": "red",
+     "share": 0.04,
+     "hex": "#643029"
+    }
+   ]
+  },
+  {
+   "id": "games/shattermoon/bell-frame",
+   "url": "/games/shattermoon/bell-frame.glb",
+   "name": "bell-frame",
+   "kind": "landmark",
+   "look": "fantasy",
+   "lite": false,
+   "size": [
+    0.65,
+    0.85,
+    0.65
+   ],
+   "tris": 7000,
+   "colors": [
+    {
+     "group": "orange",
+     "share": 0.4,
+     "hex": "#a6652b"
+    },
+    {
+     "group": "grey",
+     "share": 0.23,
+     "hex": "#8e7b8b"
+    },
+    {
+     "group": "violet",
+     "share": 0.14,
+     "hex": "#8c5ab4"
+    },
+    {
+     "group": "red",
+     "share": 0.08,
+     "hex": "#85504d"
+    },
+    {
+     "group": "magenta",
+     "share": 0.05,
+     "hex": "#804b84"
+    }
+   ]
+  },
+  {
+   "id": "games/shattermoon/blacksmith",
+   "url": "/games/shattermoon/blacksmith.glb",
+   "name": "blacksmith",
+   "kind": "building",
+   "look": "fantasy",
+   "lite": false,
+   "size": [
+    0.95,
+    0.77,
+    0.87
+   ],
+   "tris": 7000,
+   "colors": [
+    {
+     "group": "orange",
+     "share": 0.42,
+     "hex": "#8e592f"
+    },
+    {
+     "group": "violet",
+     "share": 0.24,
+     "hex": "#6f37a5"
+    },
+    {
+     "group": "grey",
+     "share": 0.14,
+     "hex": "#8f7c7f"
+    },
+    {
+     "group": "red",
+     "share": 0.09,
+     "hex": "#825853"
+    }
+   ]
+  },
+  {
+   "id": "games/shattermoon/bush",
+   "url": "/games/shattermoon/bush.glb",
+   "name": "bush",
+   "kind": "bush",
+   "look": "fantasy",
+   "lite": false,
+   "size": [
+    0.86,
+    0.84,
+    0.87
+   ],
+   "tris": 1818,
+   "colors": [
+    {
+     "group": "violet",
+     "share": 0.75,
+     "hex": "#7246a3"
+    },
+    {
+     "group": "orange",
+     "share": 0.07,
+     "hex": "#c99157"
+    },
+    {
+     "group": "red",
+     "share": 0.06,
+     "hex": "#784a46"
+    },
+    {
+     "group": "magenta",
+     "share": 0.05,
+     "hex": "#945f9c"
+    }
+   ]
+  },
+  {
+   "id": "games/shattermoon/chest",
+   "url": "/games/shattermoon/chest.glb",
+   "name": "chest",
+   "kind": "prop",
+   "look": "fantasy",
+   "lite": false,
+   "size": [
+    0.86,
+    0.81,
+    0.69
+   ],
+   "tris": 5576,
+   "colors": [
+    {
+     "group": "orange",
+     "share": 0.42,
+     "hex": "#c88444"
+    },
+    {
+     "group": "violet",
+     "share": 0.21,
+     "hex": "#704f95"
+    },
+    {
+     "group": "red",
+     "share": 0.12,
+     "hex": "#99605a"
+    },
+    {
+     "group": "grey",
+     "share": 0.07,
+     "hex": "#7b6378"
+    },
+    {
+     "group": "indigo",
+     "share": 0.06,
+     "hex": "#8e87c0"
+    }
+   ]
+  },
+  {
+   "id": "games/shattermoon/clock-gate",
+   "url": "/games/shattermoon/clock-gate.glb",
+   "name": "clock-gate",
+   "kind": "landmark",
+   "look": "fantasy",
+   "lite": false,
+   "size": [
+    0.55,
+    0.88,
+    0.45
+   ],
+   "tris": 7000,
+   "colors": [
+    {
+     "group": "orange",
+     "share": 0.51,
+     "hex": "#a1754a"
+    },
+    {
+     "group": "grey",
+     "share": 0.13,
+     "hex": "#897a78"
+    },
+    {
+     "group": "violet",
+     "share": 0.12,
+     "hex": "#5a2a7a"
+    },
+    {
+     "group": "yellow",
+     "share": 0.06,
+     "hex": "#707022"
+    },
+    {
+     "group": "magenta",
+     "share": 0.06,
+     "hex": "#5f2e63"
+    }
+   ]
+  },
+  {
+   "id": "games/shattermoon/cottage",
+   "url": "/games/shattermoon/cottage.glb",
+   "name": "cottage",
+   "kind": "building",
+   "look": "fantasy",
+   "lite": false,
+   "size": [
+    0.81,
+    0.9,
+    0.66
+   ],
+   "tris": 7000,
+   "colors": [
+    {
+     "group": "violet",
+     "share": 0.4,
+     "hex": "#6c3b98"
+    },
+    {
+     "group": "orange",
+     "share": 0.18,
+     "hex": "#b97340"
+    },
+    {
+     "group": "grey",
+     "share": 0.15,
+     "hex": "#8f788f"
+    },
+    {
+     "group": "magenta",
+     "share": 0.12,
+     "hex": "#a168a6"
+    },
+    {
+     "group": "red",
+     "share": 0.07,
+     "hex": "#8f534c"
+    }
+   ]
+  },
+  {
+   "id": "games/shattermoon/crystals-lite",
+   "url": "/games/shattermoon/crystals-lite.glb",
+   "name": "crystals",
+   "kind": "rock",
+   "look": "fantasy",
+   "lite": true,
+   "size": [
+    0.57,
+    0.87,
+    0.53
+   ],
+   "tris": 1810,
+   "colors": [
+    {
+     "group": "cyan",
+     "share": 0.32,
+     "hex": "#3edcf3"
+    },
+    {
+     "group": "grey",
+     "share": 0.3,
+     "hex": "#7c7d92"
+    },
+    {
+     "group": "blue",
+     "share": 0.15,
+     "hex": "#3ba3d4"
+    },
+    {
+     "group": "violet",
+     "share": 0.14,
+     "hex": "#beaccf"
+    },
+    {
+     "group": "lime",
+     "share": 0.04,
+     "hex": "#89bb52"
+    }
+   ]
+  },
+  {
+   "id": "games/shattermoon/crystals",
+   "url": "/games/shattermoon/crystals.glb",
+   "name": "crystals",
+   "kind": "rock",
+   "look": "fantasy",
+   "lite": false,
+   "size": [
+    0.6,
+    0.88,
+    0.53
+   ],
+   "tris": 7000,
+   "colors": [
+    {
+     "group": "cyan",
+     "share": 0.28,
+     "hex": "#3cddf6"
+    },
+    {
+     "group": "grey",
+     "share": 0.27,
+     "hex": "#7b7d92"
+    },
+    {
+     "group": "blue",
+     "share": 0.18,
+     "hex": "#37a2d4"
+    },
+    {
+     "group": "violet",
+     "share": 0.14,
+     "hex": "#beaccf"
+    },
+    {
+     "group": "lime",
+     "share": 0.06,
+     "hex": "#8abe56"
+    }
+   ]
+  },
+  {
+   "id": "games/shattermoon/fence",
+   "url": "/games/shattermoon/fence.glb",
+   "name": "fence",
+   "kind": "prop",
+   "look": "fantasy",
+   "lite": false,
+   "size": [
+    0.92,
+    0.58,
+    0.46
+   ],
+   "tris": 5280,
+   "colors": [
+    {
+     "group": "orange",
+     "share": 0.44,
+     "hex": "#bc8856"
+    },
+    {
+     "group": "violet",
+     "share": 0.23,
+     "hex": "#64399b"
+    },
+    {
+     "group": "grey",
+     "share": 0.18,
+     "hex": "#7b6b83"
+    },
+    {
+     "group": "red",
+     "share": 0.07,
+     "hex": "#7c4d45"
+    }
+   ]
+  },
+  {
+   "id": "games/shattermoon/flowers",
+   "url": "/games/shattermoon/flowers.glb",
+   "name": "flowers",
+   "kind": "bush",
+   "look": "fantasy",
+   "lite": false,
+   "size": [
+    0.61,
+    0.9,
+    0.32
+   ],
+   "tris": 1758,
+   "colors": [
+    {
+     "group": "lime",
+     "share": 0.42,
+     "hex": "#477a1e"
+    },
+    {
+     "group": "orange",
+     "share": 0.16,
+     "hex": "#e6ccb0"
+    },
+    {
+     "group": "violet",
+     "share": 0.13,
+     "hex": "#7a57a9"
+    },
+    {
+     "group": "grey",
+     "share": 0.08,
+     "hex": "#918d8d"
+    },
+    {
+     "group": "indigo",
+     "share": 0.05,
+     "hex": "#7672a6"
+    }
+   ]
+  },
+  {
+   "id": "games/shattermoon/fountain",
+   "url": "/games/shattermoon/fountain.glb",
+   "name": "fountain",
+   "kind": "landmark",
+   "look": "fantasy",
+   "lite": false,
+   "size": [
+    0.98,
+    0.84,
+    0.87
+   ],
+   "tris": 5374,
+   "colors": [
+    {
+     "group": "grey",
+     "share": 0.28,
+     "hex": "#7d6c75"
+    },
+    {
+     "group": "orange",
+     "share": 0.27,
+     "hex": "#c88d46"
+    },
+    {
+     "group": "blue",
+     "share": 0.11,
+     "hex": "#2c719e"
+    },
+    {
+     "group": "yellow",
+     "share": 0.07,
+     "hex": "#b0a838"
+    },
+    {
+     "group": "violet",
+     "share": 0.07,
+     "hex": "#885ba9"
+    }
+   ]
+  },
+  {
+   "id": "games/shattermoon/general-store",
+   "url": "/games/shattermoon/general-store.glb",
+   "name": "general-store",
+   "kind": "building",
+   "look": "fantasy",
+   "lite": false,
+   "size": [
+    0.89,
+    0.83,
+    0.83
+   ],
+   "tris": 7000,
+   "colors": [
+    {
+     "group": "orange",
+     "share": 0.35,
+     "hex": "#a56a3f"
+    },
+    {
+     "group": "violet",
+     "share": 0.24,
+     "hex": "#602e87"
+    },
+    {
+     "group": "red",
+     "share": 0.16,
+     "hex": "#936864"
+    },
+    {
+     "group": "grey",
+     "share": 0.08,
+     "hex": "#ad98a0"
+    },
+    {
+     "group": "magenta",
+     "share": 0.08,
+     "hex": "#68376c"
+    }
+   ]
+  },
+  {
+   "id": "games/shattermoon/goblin-hut",
+   "url": "/games/shattermoon/goblin-hut.glb",
+   "name": "goblin-hut",
+   "kind": "building",
+   "look": "fantasy",
+   "lite": false,
+   "size": [
+    0.69,
+    0.86,
+    0.66
+   ],
+   "tris": 7000,
+   "colors": [
+    {
+     "group": "orange",
+     "share": 0.37,
+     "hex": "#99592b"
+    },
+    {
+     "group": "violet",
+     "share": 0.3,
+     "hex": "#622b89"
+    },
+    {
+     "group": "grey",
+     "share": 0.13,
+     "hex": "#8f8b89"
+    },
+    {
+     "group": "magenta",
+     "share": 0.06,
+     "hex": "#6c2d75"
+    },
+    {
+     "group": "red",
+     "share": 0.06,
+     "hex": "#7e453f"
+    }
+   ]
+  },
+  {
+   "id": "games/shattermoon/island",
+   "url": "/games/shattermoon/island.glb",
+   "name": "island",
+   "kind": "cliff",
+   "look": "fantasy",
+   "lite": false,
+   "size": [
+    0.84,
+    0.92,
+    0.79
+   ],
+   "tris": 7000,
+   "colors": [
+    {
+     "group": "violet",
+     "share": 0.36,
+     "hex": "#6d4989"
+    },
+    {
+     "group": "lime",
+     "share": 0.13,
+     "hex": "#82aa39"
+    },
+    {
+     "group": "magenta",
+     "share": 0.11,
+     "hex": "#a373a6"
+    },
+    {
+     "group": "grey",
+     "share": 0.11,
+     "hex": "#75616b"
+    },
+    {
+     "group": "yellow",
+     "share": 0.1,
+     "hex": "#abb84d"
+    }
+   ]
+  },
+  {
+   "id": "games/shattermoon/lantern",
+   "url": "/games/shattermoon/lantern.glb",
+   "name": "lantern",
+   "kind": "prop",
+   "look": "fantasy",
+   "lite": false,
+   "size": [
+    0.39,
+    0.93,
+    0.28
+   ],
+   "tris": 5066,
+   "colors": [
+    {
+     "group": "orange",
+     "share": 0.43,
+     "hex": "#ae6a32"
+    },
+    {
+     "group": "violet",
+     "share": 0.16,
+     "hex": "#583477"
+    },
+    {
+     "group": "grey",
+     "share": 0.15,
+     "hex": "#746578"
+    },
+    {
+     "group": "red",
+     "share": 0.1,
+     "hex": "#a1645b"
+    },
+    {
+     "group": "yellow",
+     "share": 0.05,
+     "hex": "#767a20"
+    }
+   ]
+  },
+  {
+   "id": "games/shattermoon/lighthouse",
+   "url": "/games/shattermoon/lighthouse.glb",
+   "name": "lighthouse",
+   "kind": "building",
+   "look": "fantasy",
+   "lite": false,
+   "size": [
+    0.35,
+    0.92,
+    0.38
+   ],
+   "tris": 7000,
+   "colors": [
+    {
+     "group": "grey",
+     "share": 0.29,
+     "hex": "#73646a"
+    },
+    {
+     "group": "orange",
+     "share": 0.25,
+     "hex": "#b8885e"
+    },
+    {
+     "group": "violet",
+     "share": 0.15,
+     "hex": "#6b4a93"
+    },
+    {
+     "group": "red",
+     "share": 0.08,
+     "hex": "#b2837f"
+    },
+    {
+     "group": "yellow",
+     "share": 0.05,
+     "hex": "#8b8d46"
+    }
+   ]
+  },
+  {
+   "id": "games/shattermoon/market-stall",
+   "url": "/games/shattermoon/market-stall.glb",
+   "name": "market-stall",
+   "kind": "building",
+   "look": "fantasy",
+   "lite": false,
+   "size": [
+    0.7,
+    0.87,
+    0.63
+   ],
+   "tris": 5634,
+   "colors": [
+    {
+     "group": "orange",
+     "share": 0.5,
+     "hex": "#985c2f"
+    },
+    {
+     "group": "violet",
+     "share": 0.11,
+     "hex": "#5f337b"
+    },
+    {
+     "group": "red",
+     "share": 0.11,
+     "hex": "#95504a"
+    },
+    {
+     "group": "grey",
+     "share": 0.1,
+     "hex": "#a59da7"
+    },
+    {
+     "group": "magenta",
+     "share": 0.05,
+     "hex": "#6b3a6e"
+    }
+   ]
+  },
+  {
+   "id": "games/shattermoon/moon-shrine",
+   "url": "/games/shattermoon/moon-shrine.glb",
+   "name": "moon-shrine",
+   "kind": "landmark",
+   "look": "fantasy",
+   "lite": false,
+   "size": [
+    0.66,
+    0.81,
+    0.63
+   ],
+   "tris": 7000,
+   "colors": [
+    {
+     "group": "grey",
+     "share": 0.33,
+     "hex": "#87757c"
+    },
+    {
+     "group": "orange",
+     "share": 0.24,
+     "hex": "#ac7e4e"
+    },
+    {
+     "group": "violet",
+     "share": 0.09,
+     "hex": "#7f5e97"
+    },
+    {
+     "group": "magenta",
+     "share": 0.09,
+     "hex": "#a981aa"
+    },
+    {
+     "group": "pink",
+     "share": 0.08,
+     "hex": "#bb8ea5"
+    }
+   ]
+  },
+  {
+   "id": "games/shattermoon/moonshard-weapon",
+   "url": "/games/shattermoon/moonshard-weapon.glb",
+   "name": "moonshard-weapon",
+   "kind": "other",
+   "look": "fantasy",
+   "lite": false,
+   "size": [
+    0.54,
+    0.97,
+    0.12
+   ],
+   "tris": 5120,
+   "colors": [
+    {
+     "group": "cyan",
+     "share": 0.3,
+     "hex": "#7df2f7"
+    },
+    {
+     "group": "orange",
+     "share": 0.28,
+     "hex": "#c79339"
+    },
+    {
+     "group": "violet",
+     "share": 0.2,
+     "hex": "#6c3e98"
+    },
+    {
+     "group": "blue",
+     "share": 0.07,
+     "hex": "#63b4ed"
+    },
+    {
+     "group": "yellow",
+     "share": 0.04,
+     "hex": "#e7ca50"
+    }
+   ]
+  },
+  {
+   "id": "games/shattermoon/moonshard",
+   "url": "/games/shattermoon/moonshard.glb",
+   "name": "moonshard",
+   "kind": "rock",
+   "look": "fantasy",
+   "lite": false,
+   "size": [
+    0.74,
+    0.98,
+    0.36
+   ],
+   "tris": 5258,
+   "colors": [
+    {
+     "group": "indigo",
+     "share": 0.25,
+     "hex": "#4c51eb"
+    },
+    {
+     "group": "blue",
+     "share": 0.23,
+     "hex": "#3b9bf9"
+    },
+    {
+     "group": "violet",
+     "share": 0.22,
+     "hex": "#8841f1"
+    },
+    {
+     "group": "cyan",
+     "share": 0.15,
+     "hex": "#4de3fa"
+    },
+    {
+     "group": "orange",
+     "share": 0.12,
+     "hex": "#d38e49"
+    }
+   ]
+  },
+  {
+   "id": "games/shattermoon/mushrooms",
+   "url": "/games/shattermoon/mushrooms.glb",
+   "name": "mushrooms",
+   "kind": "bush",
+   "look": "fantasy",
+   "lite": false,
+   "size": [
+    0.78,
+    0.91,
+    0.5
+   ],
+   "tris": 1812,
+   "colors": [
+    {
+     "group": "orange",
+     "share": 0.34,
+     "hex": "#c98d56"
+    },
+    {
+     "group": "violet",
+     "share": 0.32,
+     "hex": "#642893"
+    },
+    {
+     "group": "pink",
+     "share": 0.08,
+     "hex": "#7a425e"
+    },
+    {
+     "group": "red",
+     "share": 0.07,
+     "hex": "#884c46"
+    },
+    {
+     "group": "grey",
+     "share": 0.06,
+     "hex": "#a39a9d"
+    }
+   ]
+  },
+  {
+   "id": "games/shattermoon/potion-shop",
+   "url": "/games/shattermoon/potion-shop.glb",
+   "name": "potion-shop",
+   "kind": "building",
+   "look": "fantasy",
+   "lite": false,
+   "size": [
+    0.68,
+    0.87,
+    0.72
+   ],
+   "tris": 7000,
+   "colors": [
+    {
+     "group": "violet",
+     "share": 0.31,
+     "hex": "#6423a4"
+    },
+    {
+     "group": "orange",
+     "share": 0.29,
+     "hex": "#bd855c"
+    },
+    {
+     "group": "grey",
+     "share": 0.17,
+     "hex": "#8b7e90"
+    },
+    {
+     "group": "red",
+     "share": 0.08,
+     "hex": "#915653"
+    },
+    {
+     "group": "magenta",
+     "share": 0.07,
+     "hex": "#733079"
+    }
+   ]
+  },
+  {
+   "id": "games/shattermoon/rock",
+   "url": "/games/shattermoon/rock.glb",
+   "name": "rock",
+   "kind": "rock",
+   "look": "fantasy",
+   "lite": false,
+   "size": [
+    0.73,
+    0.83,
+    0.74
+   ],
+   "tris": 1840,
+   "colors": [
+    {
+     "group": "grey",
+     "share": 0.57,
+     "hex": "#867990"
+    },
+    {
+     "group": "violet",
+     "share": 0.11,
+     "hex": "#9982b0"
+    },
+    {
+     "group": "lime",
+     "share": 0.09,
+     "hex": "#96c51f"
+    },
+    {
+     "group": "yellow",
+     "share": 0.09,
+     "hex": "#a7ca2b"
+    },
+    {
+     "group": "orange",
+     "share": 0.05,
+     "hex": "#ca8b43"
+    }
+   ]
+  },
+  {
+   "id": "games/shattermoon/room/bartable",
+   "url": "/games/shattermoon/room/bartable.glb",
+   "name": "bartable",
+   "kind": "interior",
+   "look": "fantasy",
+   "lite": false,
+   "size": [
+    0.97,
+    0.4,
+    0.89
+   ],
+   "tris": 7208,
+   "colors": [
+    {
+     "group": "orange",
+     "share": 0.53,
+     "hex": "#ab6f43"
+    },
+    {
+     "group": "red",
+     "share": 0.17,
+     "hex": "#80524e"
+    },
+    {
+     "group": "violet",
+     "share": 0.11,
+     "hex": "#6c478f"
+    },
+    {
+     "group": "pink",
+     "share": 0.07,
+     "hex": "#764b60"
+    },
+    {
+     "group": "magenta",
+     "share": 0.04,
+     "hex": "#7a4d7d"
+    }
+   ]
+  },
+  {
+   "id": "games/shattermoon/room/bed",
+   "url": "/games/shattermoon/room/bed.glb",
+   "name": "bed",
+   "kind": "interior",
+   "look": "fantasy",
+   "lite": false,
+   "size": [
+    0.74,
+    0.74,
+    0.77
+   ],
+   "tris": 7122,
+   "colors": [
+    {
+     "group": "orange",
+     "share": 0.64,
+     "hex": "#a26e48"
+    },
+    {
+     "group": "violet",
+     "share": 0.13,
+     "hex": "#592d7e"
+    },
+    {
+     "group": "red",
+     "share": 0.09,
+     "hex": "#905c56"
+    },
+    {
+     "group": "magenta",
+     "share": 0.04,
+     "hex": "#734375"
+    }
+   ]
+  },
+  {
+   "id": "games/shattermoon/room/bookshelf",
+   "url": "/games/shattermoon/room/bookshelf.glb",
+   "name": "bookshelf",
+   "kind": "interior",
+   "look": "fantasy",
+   "lite": false,
+   "size": [
+    0.48,
+    0.93,
+    0.33
+   ],
+   "tris": 6852,
+   "colors": [
+    {
+     "group": "orange",
+     "share": 0.35,
+     "hex": "#a86e4a"
+    },
+    {
+     "group": "violet",
+     "share": 0.23,
+     "hex": "#57357a"
+    },
+    {
+     "group": "red",
+     "share": 0.19,
+     "hex": "#84534b"
+    },
+    {
+     "group": "grey",
+     "share": 0.08,
+     "hex": "#766371"
+    },
+    {
+     "group": "magenta",
+     "share": 0.04,
+     "hex": "#664066"
+    }
+   ]
+  },
+  {
+   "id": "games/shattermoon/room/cauldron",
+   "url": "/games/shattermoon/room/cauldron.glb",
+   "name": "cauldron",
+   "kind": "prop",
+   "look": "fantasy",
+   "lite": false,
+   "size": [
+    0.87,
+    0.71,
+    0.77
+   ],
+   "tris": 7000,
+   "colors": [
+    {
+     "group": "grey",
+     "share": 0.32,
+     "hex": "#514152"
+    },
+    {
+     "group": "orange",
+     "share": 0.31,
+     "hex": "#c88236"
+    },
+    {
+     "group": "violet",
+     "share": 0.1,
+     "hex": "#68507c"
+    },
+    {
+     "group": "cyan",
+     "share": 0.07,
+     "hex": "#10d4e2"
+    },
+    {
+     "group": "magenta",
+     "share": 0.06,
+     "hex": "#58395a"
+    }
+   ]
+  },
+  {
+   "id": "games/shattermoon/room/counter",
+   "url": "/games/shattermoon/room/counter.glb",
+   "name": "counter",
+   "kind": "interior",
+   "look": "fantasy",
+   "lite": false,
+   "size": [
+    0.69,
+    0.85,
+    0.55
+   ],
+   "tris": 7342,
+   "colors": [
+    {
+     "group": "orange",
+     "share": 0.33,
+     "hex": "#845230"
+    },
+    {
+     "group": "violet",
+     "share": 0.21,
+     "hex": "#804ba8"
+    },
+    {
+     "group": "red",
+     "share": 0.17,
+     "hex": "#774640"
+    },
+    {
+     "group": "grey",
+     "share": 0.11,
+     "hex": "#908293"
+    },
+    {
+     "group": "magenta",
+     "share": 0.05,
+     "hex": "#844988"
+    }
+   ]
+  },
+  {
+   "id": "games/shattermoon/room/hearth",
+   "url": "/games/shattermoon/room/hearth.glb",
+   "name": "hearth",
+   "kind": "prop",
+   "look": "fantasy",
+   "lite": false,
+   "size": [
+    0.62,
+    0.89,
+    0.48
+   ],
+   "tris": 6940,
+   "colors": [
+    {
+     "group": "orange",
+     "share": 0.42,
+     "hex": "#9f673f"
+    },
+    {
+     "group": "violet",
+     "share": 0.18,
+     "hex": "#582886"
+    },
+    {
+     "group": "grey",
+     "share": 0.17,
+     "hex": "#897584"
+    },
+    {
+     "group": "red",
+     "share": 0.11,
+     "hex": "#875650"
+    },
+    {
+     "group": "magenta",
+     "share": 0.04,
+     "hex": "#7f5282"
+    }
+   ]
+  },
+  {
+   "id": "games/shattermoon/room/table",
+   "url": "/games/shattermoon/room/table.glb",
+   "name": "table",
+   "kind": "interior",
+   "look": "fantasy",
+   "lite": false,
+   "size": [
+    0.91,
+    0.69,
+    0.72
+   ],
+   "tris": 7438,
+   "colors": [
+    {
+     "group": "orange",
+     "share": 0.72,
+     "hex": "#90592d"
+    },
+    {
+     "group": "grey",
+     "share": 0.08,
+     "hex": "#9d8c98"
+    },
+    {
+     "group": "violet",
+     "share": 0.07,
+     "hex": "#573773"
+    },
+    {
+     "group": "red",
+     "share": 0.06,
+     "hex": "#804f48"
+    }
+   ]
+  },
+  {
+   "id": "games/shattermoon/signpost",
+   "url": "/games/shattermoon/signpost.glb",
+   "name": "signpost",
+   "kind": "prop",
+   "look": "fantasy",
+   "lite": false,
+   "size": [
+    0.3,
+    0.97,
+    0.27
+   ],
+   "tris": 5158,
+   "colors": [
+    {
+     "group": "orange",
+     "share": 0.35,
+     "hex": "#a65a1d"
+    },
+    {
+     "group": "violet",
+     "share": 0.18,
+     "hex": "#5f3a91"
+    },
+    {
+     "group": "red",
+     "share": 0.13,
+     "hex": "#793a35"
+    },
+    {
+     "group": "lime",
+     "share": 0.08,
+     "hex": "#5e8a1a"
+    },
+    {
+     "group": "pink",
+     "share": 0.07,
+     "hex": "#632c46"
+    }
+   ]
+  },
+  {
+   "id": "games/shattermoon/stone-arch",
+   "url": "/games/shattermoon/stone-arch.glb",
+   "name": "stone-arch",
+   "kind": "landmark",
+   "look": "fantasy",
+   "lite": false,
+   "size": [
+    0.91,
+    0.91,
+    0.31
+   ],
+   "tris": 7000,
+   "colors": [
+    {
+     "group": "grey",
+     "share": 0.39,
+     "hex": "#8d7e88"
+    },
+    {
+     "group": "orange",
+     "share": 0.17,
+     "hex": "#aa7a4c"
+    },
+    {
+     "group": "violet",
+     "share": 0.16,
+     "hex": "#814ab1"
+    },
+    {
+     "group": "lime",
+     "share": 0.07,
+     "hex": "#678634"
+    },
+    {
+     "group": "magenta",
+     "share": 0.06,
+     "hex": "#9e78a0"
+    }
+   ]
+  },
+  {
+   "id": "games/shattermoon/tavern",
+   "url": "/games/shattermoon/tavern.glb",
+   "name": "tavern",
+   "kind": "building",
+   "look": "fantasy",
+   "lite": false,
+   "size": [
+    0.69,
+    0.9,
+    0.68
+   ],
+   "tris": 7000,
+   "colors": [
+    {
+     "group": "violet",
+     "share": 0.34,
+     "hex": "#663995"
+    },
+    {
+     "group": "orange",
+     "share": 0.27,
+     "hex": "#9b704f"
+    },
+    {
+     "group": "grey",
+     "share": 0.12,
+     "hex": "#897d83"
+    },
+    {
+     "group": "red",
+     "share": 0.07,
+     "hex": "#7e5451"
+    },
+    {
+     "group": "magenta",
+     "share": 0.05,
+     "hex": "#603862"
+    }
+   ]
+  },
+  {
+   "id": "games/shattermoon/tree-round-lite",
+   "url": "/games/shattermoon/tree-round-lite.glb",
+   "name": "tree-round",
+   "kind": "tree",
+   "look": "fantasy",
+   "lite": true,
+   "size": [
+    0.57,
+    0.94,
+    0.53
+   ],
+   "tris": 2366,
+   "colors": [
+    {
+     "group": "violet",
+     "share": 0.49,
+     "hex": "#6d39bc"
+    },
+    {
+     "group": "indigo",
+     "share": 0.15,
+     "hex": "#533fb4"
+    },
+    {
+     "group": "orange",
+     "share": 0.14,
+     "hex": "#825430"
+    },
+    {
+     "group": "grey",
+     "share": 0.06,
+     "hex": "#8d8094"
+    },
+    {
+     "group": "lime",
+     "share": 0.05,
+     "hex": "#7ca93c"
+    }
+   ]
+  },
+  {
+   "id": "games/shattermoon/tree-round",
+   "url": "/games/shattermoon/tree-round.glb",
+   "name": "tree-round",
+   "kind": "tree",
+   "look": "fantasy",
+   "lite": false,
+   "size": [
+    0.58,
+    0.94,
+    0.54
+   ],
+   "tris": 7000,
+   "colors": [
+    {
+     "group": "violet",
+     "share": 0.49,
+     "hex": "#703ac0"
+    },
+    {
+     "group": "indigo",
+     "share": 0.15,
+     "hex": "#5742bc"
+    },
+    {
+     "group": "orange",
+     "share": 0.13,
+     "hex": "#80522e"
+    },
+    {
+     "group": "grey",
+     "share": 0.06,
+     "hex": "#8c8093"
+    },
+    {
+     "group": "lime",
+     "share": 0.05,
+     "hex": "#78a83b"
+    }
+   ]
+  },
+  {
+   "id": "games/shattermoon/tree-tall-lite",
+   "url": "/games/shattermoon/tree-tall-lite.glb",
+   "name": "tree-tall",
+   "kind": "tree",
+   "look": "fantasy",
+   "lite": true,
+   "size": [
+    0.31,
+    0.96,
+    0.31
+   ],
+   "tris": 2396,
+   "colors": [
+    {
+     "group": "violet",
+     "share": 0.48,
+     "hex": "#a079c7"
+    },
+    {
+     "group": "magenta",
+     "share": 0.13,
+     "hex": "#956a9a"
+    },
+    {
+     "group": "orange",
+     "share": 0.12,
+     "hex": "#875c3a"
+    },
+    {
+     "group": "grey",
+     "share": 0.07,
+     "hex": "#745c6d"
+    },
+    {
+     "group": "pink",
+     "share": 0.06,
+     "hex": "#6a4256"
+    }
+   ]
+  },
+  {
+   "id": "games/shattermoon/tree-tall",
+   "url": "/games/shattermoon/tree-tall.glb",
+   "name": "tree-tall",
+   "kind": "tree",
+   "look": "fantasy",
+   "lite": false,
+   "size": [
+    0.32,
+    0.97,
+    0.31
+   ],
+   "tris": 7000,
+   "colors": [
+    {
+     "group": "violet",
+     "share": 0.48,
+     "hex": "#9e77c3"
+    },
+    {
+     "group": "orange",
+     "share": 0.12,
+     "hex": "#8b603f"
+    },
+    {
+     "group": "magenta",
+     "share": 0.11,
+     "hex": "#885f8c"
+    },
+    {
+     "group": "grey",
+     "share": 0.08,
+     "hex": "#765e6c"
+    },
+    {
+     "group": "red",
+     "share": 0.06,
+     "hex": "#7a4f4d"
+    }
+   ]
+  },
+  {
+   "id": "games/shattermoon/windmill",
+   "url": "/games/shattermoon/windmill.glb",
+   "name": "windmill",
+   "kind": "building",
+   "look": "fantasy",
+   "lite": false,
+   "size": [
+    0.65,
+    0.9,
+    0.49
+   ],
+   "tris": 7000,
+   "colors": [
+    {
+     "group": "orange",
+     "share": 0.4,
+     "hex": "#ab7246"
+    },
+    {
+     "group": "violet",
+     "share": 0.2,
+     "hex": "#5e2992"
+    },
+    {
+     "group": "grey",
+     "share": 0.18,
+     "hex": "#786c79"
+    },
+    {
+     "group": "red",
+     "share": 0.09,
+     "hex": "#7c4742"
+    },
+    {
+     "group": "magenta",
+     "share": 0.06,
+     "hex": "#663469"
+    }
+   ]
+  },
+  {
+   "id": "games/spellshot/room/bunks",
+   "url": "/games/spellshot/room/bunks.glb",
+   "name": "bunks",
+   "kind": "interior",
+   "look": "arena",
+   "lite": false,
+   "size": [
+    0.87,
+    0.79,
+    0.79
+   ],
+   "tris": 3000,
+   "colors": [
+    {
+     "group": "orange",
+     "share": 0.8,
+     "hex": "#885830"
+    },
+    {
+     "group": "red",
+     "share": 0.17,
+     "hex": "#822a1e"
+    }
+   ]
+  },
+  {
+   "id": "games/spellshot/room/lockers",
+   "url": "/games/spellshot/room/lockers.glb",
+   "name": "lockers",
+   "kind": "interior",
+   "look": "arena",
+   "lite": false,
+   "size": [
+    0.87,
+    0.82,
+    0.67
+   ],
+   "tris": 3000,
+   "colors": [
+    {
+     "group": "orange",
+     "share": 0.65,
+     "hex": "#a15c2d"
+    },
+    {
+     "group": "red",
+     "share": 0.22,
+     "hex": "#9b3521"
+    },
+    {
+     "group": "blue",
+     "share": 0.06,
+     "hex": "#18608e"
+    },
+    {
+     "group": "grey",
+     "share": 0.04,
+     "hex": "#514b4c"
+    }
+   ]
+  },
+  {
+   "id": "games/spellshot/room/rack",
+   "url": "/games/spellshot/room/rack.glb",
+   "name": "rack",
+   "kind": "interior",
+   "look": "arena",
+   "lite": false,
+   "size": [
+    0.85,
+    0.85,
+    0.45
+   ],
+   "tris": 3000,
+   "colors": [
+    {
+     "group": "orange",
+     "share": 0.78,
+     "hex": "#93582e"
+    },
+    {
+     "group": "red",
+     "share": 0.09,
+     "hex": "#84382a"
+    },
+    {
+     "group": "yellow",
+     "share": 0.04,
+     "hex": "#beac42"
+    }
+   ]
+  },
+  {
+   "id": "games/spellshot/room/stove",
+   "url": "/games/spellshot/room/stove.glb",
+   "name": "stove",
+   "kind": "interior",
+   "look": "arena",
+   "lite": false,
+   "size": [
+    0.69,
+    0.88,
+    0.48
+   ],
+   "tris": 3000,
+   "colors": [
+    {
+     "group": "orange",
+     "share": 0.79,
+     "hex": "#89612f"
+    },
+    {
+     "group": "grey",
+     "share": 0.05,
+     "hex": "#65645a"
+    },
+    {
+     "group": "blue",
+     "share": 0.05,
+     "hex": "#3081ae"
+    },
+    {
+     "group": "yellow",
+     "share": 0.04,
+     "hex": "#c5ae2c"
+    }
+   ]
+  },
+  {
+   "id": "games/spellshot/room/table",
+   "url": "/games/spellshot/room/table.glb",
+   "name": "table",
+   "kind": "interior",
+   "look": "arena",
+   "lite": false,
+   "size": [
+    0.9,
+    0.5,
+    0.9
+   ],
+   "tris": 3000,
+   "colors": [
+    {
+     "group": "orange",
+     "share": 0.83,
+     "hex": "#9a683f"
+    },
+    {
+     "group": "red",
+     "share": 0.04,
+     "hex": "#774032"
+    },
+    {
+     "group": "yellow",
+     "share": 0.04,
+     "hex": "#dfd170"
+    }
+   ]
+  },
+  {
+   "id": "games/spellshot/room/workbench",
+   "url": "/games/spellshot/room/workbench.glb",
+   "name": "workbench",
+   "kind": "interior",
+   "look": "arena",
+   "lite": false,
+   "size": [
+    0.87,
+    0.77,
+    0.68
+   ],
+   "tris": 3000,
+   "colors": [
+    {
+     "group": "orange",
+     "share": 0.69,
+     "hex": "#8c5328"
+    },
+    {
+     "group": "blue",
+     "share": 0.08,
+     "hex": "#4773ae"
+    },
+    {
+     "group": "grey",
+     "share": 0.07,
+     "hex": "#797073"
+    },
+    {
+     "group": "red",
+     "share": 0.06,
+     "hex": "#78463b"
+    },
+    {
+     "group": "dark",
+     "share": 0.04,
+     "hex": "#231308"
+    }
+   ]
+  },
+  {
+   "id": "games/spellshot/world/bunker",
+   "url": "/games/spellshot/world/bunker.glb",
+   "name": "bunker",
+   "kind": "building",
+   "look": "arena",
+   "lite": false,
+   "size": [
+    1,
+    0.54,
+    0.57
+   ],
+   "tris": 7338,
+   "colors": [
+    {
+     "group": "orange",
+     "share": 0.84,
+     "hex": "#a87b4b"
+    },
+    {
+     "group": "blue",
+     "share": 0.05,
+     "hex": "#2b70a6"
+    },
+    {
+     "group": "red",
+     "share": 0.05,
+     "hex": "#b3321c"
+    }
+   ]
+  },
+  {
+   "id": "games/spellshot/world/crate",
+   "url": "/games/spellshot/world/crate.glb",
+   "name": "crate",
+   "kind": "prop",
+   "look": "arena",
+   "lite": false,
+   "size": [
+    0.94,
+    0.75,
+    0.88
+   ],
+   "tris": 5494,
+   "colors": [
+    {
+     "group": "orange",
+     "share": 0.86,
+     "hex": "#955b2d"
+    },
+    {
+     "group": "red",
+     "share": 0.07,
+     "hex": "#803f2f"
+    }
+   ]
+  },
+  {
+   "id": "games/spellshot/world/dock",
+   "url": "/games/spellshot/world/dock.glb",
+   "name": "dock",
+   "kind": "bridge",
+   "look": "arena",
+   "lite": false,
+   "size": [
+    0.93,
+    0.82,
+    0.86
+   ],
+   "tris": 7000,
+   "colors": [
+    {
+     "group": "orange",
+     "share": 0.71,
+     "hex": "#8f5b2d"
+    },
+    {
+     "group": "blue",
+     "share": 0.17,
+     "hex": "#225da9"
+    },
+    {
+     "group": "grey",
+     "share": 0.06,
+     "hex": "#5e5b5e"
+    }
+   ]
+  },
+  {
+   "id": "games/spellshot/world/flag",
+   "url": "/games/spellshot/world/flag.glb",
+   "name": "flag",
+   "kind": "prop",
+   "look": "arena",
+   "lite": false,
+   "size": [
+    0.39,
+    0.92,
+    0.35
+   ],
+   "tris": 5056,
+   "colors": [
+    {
+     "group": "orange",
+     "share": 0.8,
+     "hex": "#bc956c"
+    },
+    {
+     "group": "grey",
+     "share": 0.11,
+     "hex": "#aea7a0"
+    },
+    {
+     "group": "yellow",
+     "share": 0.07,
+     "hex": "#f0e098"
+    }
+   ]
+  },
+  {
+   "id": "games/spellshot/world/forge",
+   "url": "/games/spellshot/world/forge.glb",
+   "name": "forge",
+   "kind": "building",
+   "look": "arena",
+   "lite": false,
+   "size": [
+    0.94,
+    0.81,
+    0.92
+   ],
+   "tris": 7000,
+   "colors": [
+    {
+     "group": "orange",
+     "share": 0.7,
+     "hex": "#9a6c46"
+    },
+    {
+     "group": "red",
+     "share": 0.21,
+     "hex": "#c13519"
+    },
+    {
+     "group": "grey",
+     "share": 0.04,
+     "hex": "#53534d"
+    }
+   ]
+  },
+  {
+   "id": "games/spellshot/world/gatehouse",
+   "url": "/games/spellshot/world/gatehouse.glb",
+   "name": "gatehouse",
+   "kind": "building",
+   "look": "arena",
+   "lite": false,
+   "size": [
+    0.92,
+    0.78,
+    0.69
+   ],
+   "tris": 7000,
+   "colors": [
+    {
+     "group": "orange",
+     "share": 0.87,
+     "hex": "#a17654"
+    },
+    {
+     "group": "red",
+     "share": 0.1,
+     "hex": "#ad2a17"
+    }
+   ]
+  },
+  {
+   "id": "games/spellshot/world/keep",
+   "url": "/games/spellshot/world/keep.glb",
+   "name": "keep",
+   "kind": "building",
+   "look": "arena",
+   "lite": false,
+   "size": [
+    0.8,
+    0.81,
+    0.67
+   ],
+   "tris": 7000,
+   "colors": [
+    {
+     "group": "orange",
+     "share": 0.74,
+     "hex": "#9f7448"
+    },
+    {
+     "group": "grey",
+     "share": 0.22,
+     "hex": "#897f78"
+    }
+   ]
+  },
+  {
+   "id": "games/spellshot/world/launchpad",
+   "url": "/games/spellshot/world/launchpad.glb",
+   "name": "launchpad",
+   "kind": "landmark",
+   "look": "arena",
+   "lite": false,
+   "size": [
+    0.87,
+    0.76,
+    0.8
+   ],
+   "tris": 5422,
+   "colors": [
+    {
+     "group": "orange",
+     "share": 0.87,
+     "hex": "#9a6832"
+    },
+    {
+     "group": "grey",
+     "share": 0.04,
+     "hex": "#787e78"
+    },
+    {
+     "group": "dark",
+     "share": 0.04,
+     "hex": "#211307"
+    }
+   ]
+  },
+  {
+   "id": "games/spellshot/world/rock",
+   "url": "/games/spellshot/world/rock.glb",
+   "name": "rock",
+   "kind": "rock",
+   "look": "arena",
+   "lite": false,
+   "size": [
+    0.9,
+    0.82,
+    0.72
+   ],
+   "tris": 5574,
+   "colors": [
+    {
+     "group": "grey",
+     "share": 0.9,
+     "hex": "#7a7572"
+    },
+    {
+     "group": "yellow",
+     "share": 0.1,
+     "hex": "#768220"
+    }
+   ]
+  },
+  {
+   "id": "games/spellshot/world/tree",
+   "url": "/games/spellshot/world/tree.glb",
+   "name": "tree",
+   "kind": "tree",
+   "look": "arena",
+   "lite": false,
+   "size": [
+    0.81,
+    0.92,
+    0.61
+   ],
+   "tris": 5588,
+   "colors": [
+    {
+     "group": "lime",
+     "share": 0.71,
+     "hex": "#5e942d"
+    },
+    {
+     "group": "orange",
+     "share": 0.22,
+     "hex": "#6a452b"
+    },
+    {
+     "group": "green",
+     "share": 0.04,
+     "hex": "#346427"
+    }
+   ]
+  },
+  {
+   "id": "games/spellshot/world/treehouse",
+   "url": "/games/spellshot/world/treehouse.glb",
+   "name": "treehouse",
+   "kind": "tree",
+   "look": "arena",
+   "lite": false,
+   "size": [
+    0.73,
+    0.91,
+    0.61
+   ],
+   "tris": 7000,
+   "colors": [
+    {
+     "group": "orange",
+     "share": 0.48,
+     "hex": "#764c26"
+    },
+    {
+     "group": "lime",
+     "share": 0.29,
+     "hex": "#56852a"
+    },
+    {
+     "group": "yellow",
+     "share": 0.13,
+     "hex": "#5b5b28"
+    },
+    {
+     "group": "dark",
+     "share": 0.05,
+     "hex": "#231f08"
+    }
+   ]
+  },
+  {
+   "id": "games/spellshot/world/vault",
+   "url": "/games/spellshot/world/vault.glb",
+   "name": "vault",
+   "kind": "building",
+   "look": "arena",
+   "lite": false,
+   "size": [
+    0.81,
+    0.85,
+    0.74
+   ],
+   "tris": 7000,
+   "colors": [
+    {
+     "group": "orange",
+     "share": 0.89,
+     "hex": "#b38858"
+    },
+    {
+     "group": "yellow",
+     "share": 0.04,
+     "hex": "#ecc120"
+    }
+   ]
+  },
+  {
+   "id": "games/spellshot/world/wall",
+   "url": "/games/spellshot/world/wall.glb",
+   "name": "wall",
+   "kind": "building",
+   "look": "arena",
+   "lite": false,
+   "size": [
+    0.97,
+    0.62,
+    0.71
+   ],
+   "tris": 7456,
+   "colors": [
+    {
+     "group": "orange",
+     "share": 0.81,
+     "hex": "#875933"
+    },
+    {
+     "group": "grey",
+     "share": 0.08,
+     "hex": "#695c57"
+    }
+   ]
+  },
+  {
+   "id": "games/spellshot/world/watchtower",
+   "url": "/games/spellshot/world/watchtower.glb",
+   "name": "watchtower",
+   "kind": "building",
+   "look": "arena",
+   "lite": false,
+   "size": [
+    0.53,
+    0.9,
+    0.5
+   ],
+   "tris": 7000,
+   "colors": [
+    {
+     "group": "orange",
+     "share": 0.74,
+     "hex": "#8d5320"
+    },
+    {
+     "group": "blue",
+     "share": 0.1,
+     "hex": "#285f9a"
+    },
+    {
+     "group": "grey",
+     "share": 0.08,
+     "hex": "#6e6a67"
+    },
+    {
+     "group": "dark",
+     "share": 0.04,
+     "hex": "#291809"
+    }
+   ]
+  },
+  {
+   "id": "games/spirebreak/bramble",
+   "url": "/games/spirebreak/bramble.glb",
+   "name": "bramble",
+   "kind": "bush",
+   "look": "fantasy",
+   "lite": false,
+   "size": [
+    1.07,
+    1,
+    0.9
+   ],
+   "tris": 29002,
+   "colors": [
+    {
+     "group": "lime",
+     "share": 0.33,
+     "hex": "#3a5820"
+    },
+    {
+     "group": "orange",
+     "share": 0.27,
+     "hex": "#51341d"
+    },
+    {
+     "group": "yellow",
+     "share": 0.15,
+     "hex": "#46461d"
+    },
+    {
+     "group": "dark",
+     "share": 0.14,
+     "hex": "#25160b"
+    },
+    {
+     "group": "green",
+     "share": 0.06,
+     "hex": "#2c5526"
+    }
+   ]
+  },
+  {
+   "id": "games/spirebreak/env/altar",
+   "url": "/games/spirebreak/env/altar.glb",
+   "name": "altar",
+   "kind": "landmark",
+   "look": "fantasy",
+   "lite": false,
+   "size": [
+    2.6,
+    0.99,
+    2.5
+   ],
+   "tris": 8514,
+   "colors": [
+    {
+     "group": "grey",
+     "share": 0.58,
+     "hex": "#2d3030"
+    },
+    {
+     "group": "cyan",
+     "share": 0.1,
+     "hex": "#1d3030"
+    },
+    {
+     "group": "orange",
+     "share": 0.08,
+     "hex": "#8d734b"
+    },
+    {
+     "group": "teal",
+     "share": 0.05,
+     "hex": "#244938"
+    },
+    {
+     "group": "lime",
+     "share": 0.05,
+     "hex": "#425428"
+    }
+   ]
+  },
+  {
+   "id": "games/spirebreak/env/banner-blue",
+   "url": "/games/spirebreak/env/banner-blue.glb",
+   "name": "banner-blue",
+   "kind": "prop",
+   "look": "fantasy",
+   "lite": false,
+   "size": [
+    0.33,
+    1,
+    0.36
+   ],
+   "tris": 3000,
+   "colors": [
+    {
+     "group": "grey",
+     "share": 0.64,
+     "hex": "#969a9a"
+    },
+    {
+     "group": "indigo",
+     "share": 0.07,
+     "hex": "#94a2d8"
+    },
+    {
+     "group": "lime",
+     "share": 0.06,
+     "hex": "#cde0b4"
+    },
+    {
+     "group": "orange",
+     "share": 0.06,
+     "hex": "#e7bfa8"
+    },
+    {
+     "group": "light",
+     "share": 0.04,
+     "hex": "#f7f8f6"
+    }
+   ]
+  },
+  {
+   "id": "games/spirebreak/env/banner-red",
+   "url": "/games/spirebreak/env/banner-red.glb",
+   "name": "banner-red",
+   "kind": "prop",
+   "look": "fantasy",
+   "lite": false,
+   "size": [
+    0.37,
+    1,
+    0.23
+   ],
+   "tris": 2999,
+   "colors": [
+    {
+     "group": "orange",
+     "share": 0.35,
+     "hex": "#845825"
+    },
+    {
+     "group": "red",
+     "share": 0.29,
+     "hex": "#643030"
+    },
+    {
+     "group": "grey",
+     "share": 0.13,
+     "hex": "#414b49"
+    },
+    {
+     "group": "pink",
+     "share": 0.06,
+     "hex": "#781d39"
+    },
+    {
+     "group": "dark",
+     "share": 0.06,
+     "hex": "#21150d"
+    }
+   ]
+  },
+  {
+   "id": "games/spirebreak/env/brazier",
+   "url": "/games/spirebreak/env/brazier.glb",
+   "name": "brazier",
+   "kind": "prop",
+   "look": "fantasy",
+   "lite": false,
+   "size": [
+    0.84,
+    1,
+    0.84
+   ],
+   "tris": 7339,
+   "colors": [
+    {
+     "group": "grey",
+     "share": 0.68,
+     "hex": "#4c453f"
+    },
+    {
+     "group": "orange",
+     "share": 0.24,
+     "hex": "#4d3f33"
+    }
+   ]
+  },
+  {
+   "id": "games/spirebreak/env/cliff",
+   "url": "/games/spirebreak/env/cliff.glb",
+   "name": "cliff",
+   "kind": "cliff",
+   "look": "fantasy",
+   "lite": false,
+   "size": [
+    1.37,
+    1,
+    1.43
+   ],
+   "tris": 6718,
+   "colors": [
+    {
+     "group": "grey",
+     "share": 0.48,
+     "hex": "#3f4545"
+    },
+    {
+     "group": "teal",
+     "share": 0.14,
+     "hex": "#273c31"
+    },
+    {
+     "group": "lime",
+     "share": 0.13,
+     "hex": "#658e3c"
+    },
+    {
+     "group": "green",
+     "share": 0.12,
+     "hex": "#355234"
+    },
+    {
+     "group": "cyan",
+     "share": 0.06,
+     "hex": "#263b39"
+    }
+   ]
+  },
+  {
+   "id": "games/spirebreak/env/gate",
+   "url": "/games/spirebreak/env/gate.glb",
+   "name": "gate",
+   "kind": "building",
+   "look": "fantasy",
+   "lite": false,
+   "size": [
+    1.06,
+    1,
+    0.38
+   ],
+   "tris": 8138,
+   "colors": [
+    {
+     "group": "dark",
+     "share": 0.71,
+     "hex": "#141613"
+    },
+    {
+     "group": "grey",
+     "share": 0.16,
+     "hex": "#31322d"
+    },
+    {
+     "group": "lime",
+     "share": 0.07,
+     "hex": "#384d21"
+    }
+   ]
+  },
+  {
+   "id": "games/spirebreak/env/pillar",
+   "url": "/games/spirebreak/env/pillar.glb",
+   "name": "pillar",
+   "kind": "landmark",
+   "look": "fantasy",
+   "lite": false,
+   "size": [
+    0.55,
+    1,
+    0.46
+   ],
+   "tris": 3000,
+   "colors": [
+    {
+     "group": "grey",
+     "share": 0.46,
+     "hex": "#3e3f38"
+    },
+    {
+     "group": "dark",
+     "share": 0.21,
+     "hex": "#1d1e1a"
+    },
+    {
+     "group": "lime",
+     "share": 0.14,
+     "hex": "#3f5d26"
+    },
+    {
+     "group": "teal",
+     "share": 0.06,
+     "hex": "#2a563d"
+    },
+    {
+     "group": "cyan",
+     "share": 0.05,
+     "hex": "#337979"
+    }
+   ]
+  },
+  {
+   "id": "games/spirebreak/env/pine",
+   "url": "/games/spirebreak/env/pine.glb",
+   "name": "pine",
+   "kind": "tree",
+   "look": "fantasy",
+   "lite": false,
+   "size": [
+    0.61,
+    1,
+    0.49
+   ],
+   "tris": 4258,
+   "colors": [
+    {
+     "group": "cyan",
+     "share": 0.21,
+     "hex": "#193839"
+    },
+    {
+     "group": "grey",
+     "share": 0.2,
+     "hex": "#393a3c"
+    },
+    {
+     "group": "teal",
+     "share": 0.16,
+     "hex": "#1e5438"
+    },
+    {
+     "group": "dark",
+     "share": 0.15,
+     "hex": "#212410"
+    },
+    {
+     "group": "blue",
+     "share": 0.08,
+     "hex": "#1f333e"
+    }
+   ]
+  },
+  {
+   "id": "games/spirebreak/env/spire-blue",
+   "url": "/games/spirebreak/env/spire-blue.glb",
+   "name": "spire-blue",
+   "kind": "building",
+   "look": "fantasy",
+   "lite": false,
+   "size": [
+    0.92,
+    1,
+    0.93
+   ],
+   "tris": 12000,
+   "colors": [
+    {
+     "group": "grey",
+     "share": 0.49,
+     "hex": "#5b5b5f"
+    },
+    {
+     "group": "blue",
+     "share": 0.28,
+     "hex": "#365878"
+    },
+    {
+     "group": "indigo",
+     "share": 0.12,
+     "hex": "#242d5b"
+    },
+    {
+     "group": "cyan",
+     "share": 0.06,
+     "hex": "#6bb9c6"
+    }
+   ]
+  },
+  {
+   "id": "games/spirebreak/env/spire-red",
+   "url": "/games/spirebreak/env/spire-red.glb",
+   "name": "spire-red",
+   "kind": "building",
+   "look": "fantasy",
+   "lite": false,
+   "size": [
+    1.25,
+    1,
+    1.25
+   ],
+   "tris": 12000,
+   "colors": [
+    {
+     "group": "dark",
+     "share": 0.41,
+     "hex": "#2d0701"
+    },
+    {
+     "group": "grey",
+     "share": 0.24,
+     "hex": "#58555b"
+    },
+    {
+     "group": "red",
+     "share": 0.2,
+     "hex": "#612d28"
+    },
+    {
+     "group": "orange",
+     "share": 0.06,
+     "hex": "#5c3c2b"
+    },
+    {
+     "group": "blue",
+     "share": 0.05,
+     "hex": "#7595b3"
+    }
+   ]
+  },
+  {
+   "id": "games/spirebreak/env/tower-blue",
+   "url": "/games/spirebreak/env/tower-blue.glb",
+   "name": "tower-blue",
+   "kind": "building",
+   "look": "fantasy",
+   "lite": false,
+   "size": [
+    0.47,
+    1,
+    0.48
+   ],
+   "tris": 9000,
+   "colors": [
+    {
+     "group": "dark",
+     "share": 0.46,
+     "hex": "#101a19"
+    },
+    {
+     "group": "grey",
+     "share": 0.28,
+     "hex": "#4f585c"
+    },
+    {
+     "group": "blue",
+     "share": 0.12,
+     "hex": "#344e63"
+    },
+    {
+     "group": "lime",
+     "share": 0.09,
+     "hex": "#587a25"
+    }
+   ]
+  },
+  {
+   "id": "games/spirebreak/env/tower-red",
+   "url": "/games/spirebreak/env/tower-red.glb",
+   "name": "tower-red",
+   "kind": "building",
+   "look": "fantasy",
+   "lite": false,
+   "size": [
+    0.58,
+    1,
+    0.58
+   ],
+   "tris": 9000,
+   "colors": [
+    {
+     "group": "grey",
+     "share": 0.38,
+     "hex": "#3b3c40"
+    },
+    {
+     "group": "dark",
+     "share": 0.21,
+     "hex": "#1e140f"
+    },
+    {
+     "group": "orange",
+     "share": 0.12,
+     "hex": "#50371a"
+    },
+    {
+     "group": "red",
+     "share": 0.1,
+     "hex": "#803239"
+    },
+    {
+     "group": "yellow",
+     "share": 0.07,
+     "hex": "#6e6b29"
+    }
+   ]
+  },
+  {
+   "id": "games/spirebreak/env/wall",
+   "url": "/games/spirebreak/env/wall.glb",
+   "name": "wall",
+   "kind": "building",
+   "look": "fantasy",
+   "lite": false,
+   "size": [
+    1.36,
+    0.99,
+    4.5
+   ],
+   "tris": 3999,
+   "colors": [
+    {
+     "group": "dark",
+     "share": 0.56,
+     "hex": "#131110"
+    },
+    {
+     "group": "grey",
+     "share": 0.2,
+     "hex": "#3d3934"
+    },
+    {
+     "group": "lime",
+     "share": 0.14,
+     "hex": "#3a4d22"
+    },
+    {
+     "group": "orange",
+     "share": 0.04,
+     "hex": "#907055"
+    }
+   ]
+  },
+  {
+   "id": "games/spirebreak/env/well",
+   "url": "/games/spirebreak/env/well.glb",
+   "name": "well",
+   "kind": "landmark",
+   "look": "fantasy",
+   "lite": false,
+   "size": [
+    2.2,
+    1,
+    2.14
+   ],
+   "tris": 4000,
+   "colors": [
+    {
+     "group": "grey",
+     "share": 0.52,
+     "hex": "#545a4d"
+    },
+    {
+     "group": "lime",
+     "share": 0.16,
+     "hex": "#4f6837"
+    },
+    {
+     "group": "green",
+     "share": 0.14,
+     "hex": "#3b5d36"
+    },
+    {
+     "group": "yellow",
+     "share": 0.06,
+     "hex": "#b0a95a"
+    },
+    {
+     "group": "orange",
+     "share": 0.05,
+     "hex": "#ae8d5b"
+    }
+   ]
+  },
+  {
+   "id": "promis3d/village-sf/cauldron",
+   "url": "/promis3d/village-sf/cauldron.glb",
+   "name": "cauldron",
+   "kind": "prop",
+   "look": "scifi",
+   "lite": false,
+   "size": [
+    0.82,
+    0.92,
+    0.91
+   ],
+   "tris": 7000,
+   "colors": [
+    {
+     "group": "grey",
+     "share": 0.67,
+     "hex": "#3b343d"
+    },
+    {
+     "group": "dark",
+     "share": 0.18,
+     "hex": "#19151b"
+    },
+    {
+     "group": "violet",
+     "share": 0.13,
+     "hex": "#5a269d"
+    }
+   ]
+  },
+  {
+   "id": "promis3d/village-sf/grave",
+   "url": "/promis3d/village-sf/grave.glb",
+   "name": "grave",
+   "kind": "landmark",
+   "look": "scifi",
+   "lite": false,
+   "size": [
+    0.8,
+    0.85,
+    0.68
+   ],
+   "tris": 7000,
+   "colors": [
+    {
+     "group": "grey",
+     "share": 0.74,
+     "hex": "#5a5752"
+    },
+    {
+     "group": "dark",
+     "share": 0.15,
+     "hex": "#1a1713"
+    },
+    {
+     "group": "orange",
+     "share": 0.08,
+     "hex": "#6e6254"
+    }
+   ]
+  },
+  {
+   "id": "promis3d/village-sf/house1",
+   "url": "/promis3d/village-sf/house1.glb",
+   "name": "house1",
+   "kind": "building",
+   "look": "scifi",
+   "lite": false,
+   "size": [
+    0.8,
+    0.84,
+    0.74
+   ],
+   "tris": 7000,
+   "colors": [
+    {
+     "group": "orange",
+     "share": 0.35,
+     "hex": "#785840"
+    },
+    {
+     "group": "grey",
+     "share": 0.33,
+     "hex": "#414043"
+    },
+    {
+     "group": "dark",
+     "share": 0.15,
+     "hex": "#161416"
+    },
+    {
+     "group": "red",
+     "share": 0.05,
+     "hex": "#4c302a"
+    },
+    {
+     "group": "indigo",
+     "share": 0.04,
+     "hex": "#222536"
+    }
+   ]
+  },
+  {
+   "id": "promis3d/village-sf/house2",
+   "url": "/promis3d/village-sf/house2.glb",
+   "name": "house2",
+   "kind": "building",
+   "look": "scifi",
+   "lite": false,
+   "size": [
+    0.44,
+    0.89,
+    0.43
+   ],
+   "tris": 7000,
+   "colors": [
+    {
+     "group": "dark",
+     "share": 0.35,
+     "hex": "#171211"
+    },
+    {
+     "group": "grey",
+     "share": 0.2,
+     "hex": "#454249"
+    },
+    {
+     "group": "orange",
+     "share": 0.17,
+     "hex": "#5c4132"
+    },
+    {
+     "group": "indigo",
+     "share": 0.17,
+     "hex": "#2c2f4e"
+    }
+   ]
+  },
+  {
+   "id": "promis3d/village-sf/lantern",
+   "url": "/promis3d/village-sf/lantern.glb",
+   "name": "lantern",
+   "kind": "prop",
+   "look": "scifi",
+   "lite": false,
+   "size": [
+    0.33,
+    0.97,
+    0.36
+   ],
+   "tris": 7000,
+   "colors": [
+    {
+     "group": "orange",
+     "share": 0.38,
+     "hex": "#603d2c"
+    },
+    {
+     "group": "dark",
+     "share": 0.15,
+     "hex": "#181413"
+    },
+    {
+     "group": "red",
+     "share": 0.14,
+     "hex": "#723d2f"
+    },
+    {
+     "group": "indigo",
+     "share": 0.14,
+     "hex": "#302c6b"
+    },
+    {
+     "group": "grey",
+     "share": 0.07,
+     "hex": "#4b4549"
+    }
+   ]
+  },
+  {
+   "id": "promis3d/village-sf/tower",
+   "url": "/promis3d/village-sf/tower.glb",
+   "name": "tower",
+   "kind": "building",
+   "look": "scifi",
+   "lite": false,
+   "size": [
+    0.35,
+    0.91,
+    0.44
+   ],
+   "tris": 7000,
+   "colors": [
+    {
+     "group": "yellow",
+     "share": 0.33,
+     "hex": "#79794c"
+    },
+    {
+     "group": "dark",
+     "share": 0.17,
+     "hex": "#150f0f"
+    },
+    {
+     "group": "grey",
+     "share": 0.16,
+     "hex": "#605954"
+    },
+    {
+     "group": "violet",
+     "share": 0.14,
+     "hex": "#361f53"
+    },
+    {
+     "group": "orange",
+     "share": 0.11,
+     "hex": "#8e7c65"
+    }
+   ]
+  },
+  {
+   "id": "promis3d/village-sf/tree1",
+   "url": "/promis3d/village-sf/tree1.glb",
+   "name": "tree1",
+   "kind": "tree",
+   "look": "scifi",
+   "lite": false,
+   "size": [
+    0.63,
+    0.91,
+    0.44
+   ],
+   "tris": 7000,
+   "colors": [
+    {
+     "group": "grey",
+     "share": 0.64,
+     "hex": "#47454a"
+    },
+    {
+     "group": "dark",
+     "share": 0.34,
+     "hex": "#141314"
+    }
+   ]
+  },
+  {
+   "id": "promis3d/village-sf/tree2",
+   "url": "/promis3d/village-sf/tree2.glb",
+   "name": "tree2",
+   "kind": "tree",
+   "look": "scifi",
+   "lite": false,
+   "size": [
+    0.71,
+    0.89,
+    0.41
+   ],
+   "tris": 7000,
+   "colors": [
+    {
+     "group": "grey",
+     "share": 0.7,
+     "hex": "#4c4a52"
+    },
+    {
+     "group": "dark",
+     "share": 0.28,
+     "hex": "#161517"
+    }
+   ]
+  },
+  {
+   "id": "promis3d/village-sf/well",
+   "url": "/promis3d/village-sf/well.glb",
+   "name": "well",
+   "kind": "landmark",
+   "look": "scifi",
+   "lite": false,
+   "size": [
+    0.65,
+    0.95,
+    0.75
+   ],
+   "tris": 7000,
+   "colors": [
+    {
+     "group": "dark",
+     "share": 0.4,
+     "hex": "#0e0d09"
+    },
+    {
+     "group": "yellow",
+     "share": 0.29,
+     "hex": "#7c7c49"
+    },
+    {
+     "group": "orange",
+     "share": 0.18,
+     "hex": "#745e41"
+    },
+    {
+     "group": "lime",
+     "share": 0.07,
+     "hex": "#4c5932"
+    },
+    {
+     "group": "grey",
+     "share": 0.06,
+     "hex": "#5b5c4b"
+    }
+   ]
+  },
+  {
+   "id": "promis3d/village/cauldron",
+   "url": "/promis3d/village/cauldron.glb",
+   "name": "cauldron",
+   "kind": "prop",
+   "look": "storybook",
+   "lite": false,
+   "size": [
+    0.96,
+    1.04,
+    1.07
+   ],
+   "tris": 7000,
+   "colors": [
+    {
+     "group": "dark",
+     "share": 0.93,
+     "hex": "#040304"
+    },
+    {
+     "group": "violet",
+     "share": 0.04,
+     "hex": "#360c87"
+    }
+   ]
+  },
+  {
+   "id": "promis3d/village/grave",
+   "url": "/promis3d/village/grave.glb",
+   "name": "grave",
+   "kind": "landmark",
+   "look": "storybook",
+   "lite": false,
+   "size": [
+    0.78,
+    0.83,
+    0.69
+   ],
+   "tris": 7000,
+   "colors": [
+    {
+     "group": "dark",
+     "share": 0.9,
+     "hex": "#080706"
+    },
+    {
+     "group": "grey",
+     "share": 0.08,
+     "hex": "#3a3730"
+    }
+   ]
+  },
+  {
+   "id": "promis3d/village/house1",
+   "url": "/promis3d/village/house1.glb",
+   "name": "house1",
+   "kind": "building",
+   "look": "storybook",
+   "lite": false,
+   "size": [
+    0.94,
+    0.98,
+    0.84
+   ],
+   "tris": 6996,
+   "colors": [
+    {
+     "group": "dark",
+     "share": 0.97,
+     "hex": "#080606"
+    }
+   ]
+  },
+  {
+   "id": "promis3d/village/house2",
+   "url": "/promis3d/village/house2.glb",
+   "name": "house2",
+   "kind": "building",
+   "look": "storybook",
+   "lite": false,
+   "size": [
+    0.54,
+    1.01,
+    0.49
+   ],
+   "tris": 6998,
+   "colors": [
+    {
+     "group": "dark",
+     "share": 1,
+     "hex": "#050505"
+    }
+   ]
+  },
+  {
+   "id": "promis3d/village/lantern",
+   "url": "/promis3d/village/lantern.glb",
+   "name": "lantern",
+   "kind": "prop",
+   "look": "storybook",
+   "lite": false,
+   "size": [
+    0.34,
+    0.96,
+    0.37
+   ],
+   "tris": 7000,
+   "colors": [
+    {
+     "group": "dark",
+     "share": 0.91,
+     "hex": "#090607"
+    }
+   ]
+  },
+  {
+   "id": "promis3d/village/tower",
+   "url": "/promis3d/village/tower.glb",
+   "name": "tower",
+   "kind": "building",
+   "look": "storybook",
+   "lite": false,
+   "size": [
+    0.39,
+    1.03,
+    0.51
+   ],
+   "tris": 6996,
+   "colors": [
+    {
+     "group": "dark",
+     "share": 0.97,
+     "hex": "#080807"
+    }
+   ]
+  },
+  {
+   "id": "promis3d/village/tree1",
+   "url": "/promis3d/village/tree1.glb",
+   "name": "tree1",
+   "kind": "tree",
+   "look": "storybook",
+   "lite": false,
+   "size": [
+    0.76,
+    0.97,
+    0.62
+   ],
+   "tris": 7000,
+   "colors": [
+    {
+     "group": "dark",
+     "share": 1,
+     "hex": "#020303"
+    }
+   ]
+  },
+  {
+   "id": "promis3d/village/tree2",
+   "url": "/promis3d/village/tree2.glb",
+   "name": "tree2",
+   "kind": "tree",
+   "look": "storybook",
+   "lite": false,
+   "size": [
+    0.84,
+    1.01,
+    0.51
+   ],
+   "tris": 7000,
+   "colors": [
+    {
+     "group": "dark",
+     "share": 1,
+     "hex": "#030304"
+    }
+   ]
+  },
+  {
+   "id": "promis3d/village/well",
+   "url": "/promis3d/village/well.glb",
+   "name": "well",
+   "kind": "landmark",
+   "look": "storybook",
+   "lite": false,
+   "size": [
+    0.77,
+    1.08,
+    0.88
+   ],
+   "tris": 6998,
+   "colors": [
+    {
+     "group": "dark",
+     "share": 0.97,
+     "hex": "#080804"
+    }
+   ]
+  },
+  {
+   "id": "promis3d/world/barrels",
+   "url": "/promis3d/world/barrels.glb",
+   "name": "barrels",
+   "kind": "prop",
+   "look": "storybook",
+   "lite": false,
+   "size": [
+    0.8,
+    0.79,
+    0.76
+   ],
+   "tris": 5590,
+   "colors": [
+    {
+     "group": "orange",
+     "share": 0.37,
+     "hex": "#423626"
+    },
+    {
+     "group": "dark",
+     "share": 0.34,
+     "hex": "#1a160f"
+    },
+    {
+     "group": "grey",
+     "share": 0.19,
+     "hex": "#50463e"
+    },
+    {
+     "group": "yellow",
+     "share": 0.08,
+     "hex": "#403a1a"
+    }
+   ]
+  },
+  {
+   "id": "promis3d/world/barrow",
+   "url": "/promis3d/world/barrow.glb",
+   "name": "barrow",
+   "kind": "prop",
+   "look": "storybook",
+   "lite": false,
+   "size": [
+    0.98,
+    0.61,
+    0.84
+   ],
+   "tris": 7000,
+   "colors": [
+    {
+     "group": "orange",
+     "share": 0.36,
+     "hex": "#514530"
+    },
+    {
+     "group": "yellow",
+     "share": 0.34,
+     "hex": "#534b27"
+    },
+    {
+     "group": "dark",
+     "share": 0.16,
+     "hex": "#18140f"
+    },
+    {
+     "group": "grey",
+     "share": 0.13,
+     "hex": "#4f453e"
+    }
+   ]
+  },
+  {
+   "id": "promis3d/world/boulder",
+   "url": "/promis3d/world/boulder.glb",
+   "name": "boulder",
+   "kind": "rock",
+   "look": "storybook",
+   "lite": false,
+   "size": [
+    0.6,
+    0.91,
+    0.44
+   ],
+   "tris": 1842,
+   "colors": [
+    {
+     "group": "grey",
+     "share": 0.59,
+     "hex": "#3a3733"
+    },
+    {
+     "group": "yellow",
+     "share": 0.3,
+     "hex": "#3f3f1b"
+    },
+    {
+     "group": "dark",
+     "share": 0.08,
+     "hex": "#1f1e17"
+    }
+   ]
+  },
+  {
+   "id": "promis3d/world/cart",
+   "url": "/promis3d/world/cart.glb",
+   "name": "cart",
+   "kind": "prop",
+   "look": "storybook",
+   "lite": false,
+   "size": [
+    0.97,
+    0.68,
+    0.96
+   ],
+   "tris": 5528,
+   "colors": [
+    {
+     "group": "grey",
+     "share": 0.42,
+     "hex": "#423a35"
+    },
+    {
+     "group": "orange",
+     "share": 0.27,
+     "hex": "#524533"
+    },
+    {
+     "group": "dark",
+     "share": 0.25,
+     "hex": "#191510"
+    },
+    {
+     "group": "yellow",
+     "share": 0.05,
+     "hex": "#534d2a"
+    }
+   ]
+  },
+  {
+   "id": "promis3d/world/cauldron",
+   "url": "/promis3d/world/cauldron.glb",
+   "name": "cauldron",
+   "kind": "prop",
+   "look": "storybook",
+   "lite": false,
+   "size": [
+    0.78,
+    0.75,
+    0.83
+   ],
+   "tris": 5512,
+   "colors": [
+    {
+     "group": "grey",
+     "share": 0.47,
+     "hex": "#403634"
+    },
+    {
+     "group": "dark",
+     "share": 0.24,
+     "hex": "#191512"
+    },
+    {
+     "group": "orange",
+     "share": 0.17,
+     "hex": "#4a3a2b"
+    },
+    {
+     "group": "violet",
+     "share": 0.04,
+     "hex": "#5d2288"
+    }
+   ]
+  },
+  {
+   "id": "promis3d/world/chapel",
+   "url": "/promis3d/world/chapel.glb",
+   "name": "chapel",
+   "kind": "building",
+   "look": "storybook",
+   "lite": false,
+   "size": [
+    0.6,
+    0.88,
+    0.63
+   ],
+   "tris": 7000,
+   "colors": [
+    {
+     "group": "grey",
+     "share": 0.51,
+     "hex": "#43413b"
+    },
+    {
+     "group": "yellow",
+     "share": 0.19,
+     "hex": "#434022"
+    },
+    {
+     "group": "orange",
+     "share": 0.19,
+     "hex": "#423523"
+    },
+    {
+     "group": "dark",
+     "share": 0.08,
+     "hex": "#201a14"
+    }
+   ]
+  },
+  {
+   "id": "promis3d/world/cottage",
+   "url": "/promis3d/world/cottage.glb",
+   "name": "cottage",
+   "kind": "building",
+   "look": "storybook",
+   "lite": false,
+   "size": [
+    0.76,
+    0.91,
+    0.74
+   ],
+   "tris": 7000,
+   "colors": [
+    {
+     "group": "grey",
+     "share": 0.33,
+     "hex": "#3e3e38"
+    },
+    {
+     "group": "orange",
+     "share": 0.27,
+     "hex": "#433321"
+    },
+    {
+     "group": "dark",
+     "share": 0.24,
+     "hex": "#1c190f"
+    },
+    {
+     "group": "yellow",
+     "share": 0.14,
+     "hex": "#484623"
+    }
+   ]
+  },
+  {
+   "id": "promis3d/world/crystals-lite",
+   "url": "/promis3d/world/crystals-lite.glb",
+   "name": "crystals",
+   "kind": "rock",
+   "look": "storybook",
+   "lite": true,
+   "size": [
+    0.5,
+    0.88,
+    0.5
+   ],
+   "tris": 1808,
+   "colors": [
+    {
+     "group": "dark",
+     "share": 0.32,
+     "hex": "#1a1713"
+    },
+    {
+     "group": "grey",
+     "share": 0.3,
+     "hex": "#433f3e"
+    },
+    {
+     "group": "violet",
+     "share": 0.29,
+     "hex": "#4b1e71"
+    },
+    {
+     "group": "orange",
+     "share": 0.04,
+     "hex": "#382d1f"
+    }
+   ]
+  },
+  {
+   "id": "promis3d/world/crystals",
+   "url": "/promis3d/world/crystals.glb",
+   "name": "crystals",
+   "kind": "rock",
+   "look": "storybook",
+   "lite": false,
+   "size": [
+    0.51,
+    0.9,
+    0.51
+   ],
+   "tris": 7000,
+   "colors": [
+    {
+     "group": "dark",
+     "share": 0.34,
+     "hex": "#1b1812"
+    },
+    {
+     "group": "grey",
+     "share": 0.29,
+     "hex": "#474341"
+    },
+    {
+     "group": "violet",
+     "share": 0.26,
+     "hex": "#4d1d75"
+    },
+    {
+     "group": "orange",
+     "share": 0.06,
+     "hex": "#3a2e1f"
+    }
+   ]
+  },
+  {
+   "id": "promis3d/world/digger-camp",
+   "url": "/promis3d/world/digger-camp.glb",
+   "name": "digger-camp",
+   "kind": "building",
+   "look": "storybook",
+   "lite": false,
+   "size": [
+    0.94,
+    0.61,
+    0.92
+   ],
+   "tris": 7000,
+   "colors": [
+    {
+     "group": "grey",
+     "share": 0.36,
+     "hex": "#3f3732"
+    },
+    {
+     "group": "dark",
+     "share": 0.33,
+     "hex": "#14100f"
+    },
+    {
+     "group": "orange",
+     "share": 0.21,
+     "hex": "#473829"
+    },
+    {
+     "group": "yellow",
+     "share": 0.07,
+     "hex": "#4a4624"
+    }
+   ]
+  },
+  {
+   "id": "promis3d/world/fence",
+   "url": "/promis3d/world/fence.glb",
+   "name": "fence",
+   "kind": "prop",
+   "look": "storybook",
+   "lite": false,
+   "size": [
+    0.92,
+    0.61,
+    0.41
+   ],
+   "tris": 5436,
+   "colors": [
+    {
+     "group": "grey",
+     "share": 0.33,
+     "hex": "#403c37"
+    },
+    {
+     "group": "dark",
+     "share": 0.26,
+     "hex": "#1b1810"
+    },
+    {
+     "group": "yellow",
+     "share": 0.22,
+     "hex": "#484624"
+    },
+    {
+     "group": "orange",
+     "share": 0.17,
+     "hex": "#443826"
+    }
+   ]
+  },
+  {
+   "id": "promis3d/world/forge",
+   "url": "/promis3d/world/forge.glb",
+   "name": "forge",
+   "kind": "building",
+   "look": "storybook",
+   "lite": false,
+   "size": [
+    0.94,
+    0.84,
+    0.82
+   ],
+   "tris": 7000,
+   "colors": [
+    {
+     "group": "grey",
+     "share": 0.43,
+     "hex": "#47413c"
+    },
+    {
+     "group": "orange",
+     "share": 0.23,
+     "hex": "#413324"
+    },
+    {
+     "group": "dark",
+     "share": 0.22,
+     "hex": "#18120f"
+    },
+    {
+     "group": "yellow",
+     "share": 0.09,
+     "hex": "#484622"
+    }
+   ]
+  },
+  {
+   "id": "promis3d/world/grave",
+   "url": "/promis3d/world/grave.glb",
+   "name": "grave",
+   "kind": "landmark",
+   "look": "storybook",
+   "lite": false,
+   "size": [
+    0.6,
+    0.81,
+    0.57
+   ],
+   "tris": 5074,
+   "colors": [
+    {
+     "group": "orange",
+     "share": 0.4,
+     "hex": "#473929"
+    },
+    {
+     "group": "grey",
+     "share": 0.22,
+     "hex": "#443c36"
+    },
+    {
+     "group": "dark",
+     "share": 0.2,
+     "hex": "#1f190f"
+    },
+    {
+     "group": "yellow",
+     "share": 0.15,
+     "hex": "#47411b"
+    }
+   ]
+  },
+  {
+   "id": "promis3d/world/lantern",
+   "url": "/promis3d/world/lantern.glb",
+   "name": "lantern",
+   "kind": "prop",
+   "look": "storybook",
+   "lite": false,
+   "size": [
+    0.33,
+    0.93,
+    0.29
+   ],
+   "tris": 5090,
+   "colors": [
+    {
+     "group": "grey",
+     "share": 0.37,
+     "hex": "#413b3a"
+    },
+    {
+     "group": "dark",
+     "share": 0.27,
+     "hex": "#1e1b10"
+    },
+    {
+     "group": "orange",
+     "share": 0.16,
+     "hex": "#3d3021"
+    },
+    {
+     "group": "yellow",
+     "share": 0.11,
+     "hex": "#3a3919"
+    }
+   ]
+  },
+  {
+   "id": "promis3d/world/moth-shrine",
+   "url": "/promis3d/world/moth-shrine.glb",
+   "name": "moth-shrine",
+   "kind": "landmark",
+   "look": "storybook",
+   "lite": false,
+   "size": [
+    0.59,
+    0.86,
+    0.53
+   ],
+   "tris": 7000,
+   "colors": [
+    {
+     "group": "grey",
+     "share": 0.33,
+     "hex": "#544e46"
+    },
+    {
+     "group": "orange",
+     "share": 0.28,
+     "hex": "#413626"
+    },
+    {
+     "group": "yellow",
+     "share": 0.19,
+     "hex": "#474321"
+    },
+    {
+     "group": "dark",
+     "share": 0.18,
+     "hex": "#1b170e"
+    }
+   ]
+  },
+  {
+   "id": "promis3d/world/mushroom-lite",
+   "url": "/promis3d/world/mushroom-lite.glb",
+   "name": "mushroom",
+   "kind": "bush",
+   "look": "storybook",
+   "lite": true,
+   "size": [
+    0.61,
+    0.95,
+    0.62
+   ],
+   "tris": 1786,
+   "colors": [
+    {
+     "group": "grey",
+     "share": 0.57,
+     "hex": "#464144"
+    },
+    {
+     "group": "indigo",
+     "share": 0.15,
+     "hex": "#292646"
+    },
+    {
+     "group": "dark",
+     "share": 0.08,
+     "hex": "#191617"
+    },
+    {
+     "group": "yellow",
+     "share": 0.06,
+     "hex": "#585531"
+    },
+    {
+     "group": "violet",
+     "share": 0.06,
+     "hex": "#442961"
+    }
+   ]
+  },
+  {
+   "id": "promis3d/world/mushroom",
+   "url": "/promis3d/world/mushroom.glb",
+   "name": "mushroom",
+   "kind": "bush",
+   "look": "storybook",
+   "lite": false,
+   "size": [
+    0.65,
+    0.96,
+    0.64
+   ],
+   "tris": 7000,
+   "colors": [
+    {
+     "group": "grey",
+     "share": 0.56,
+     "hex": "#484245"
+    },
+    {
+     "group": "indigo",
+     "share": 0.16,
+     "hex": "#282647"
+    },
+    {
+     "group": "orange",
+     "share": 0.07,
+     "hex": "#74634e"
+    },
+    {
+     "group": "dark",
+     "share": 0.07,
+     "hex": "#191616"
+    },
+    {
+     "group": "violet",
+     "share": 0.06,
+     "hex": "#41265f"
+    }
+   ]
+  },
+  {
+   "id": "promis3d/world/room/altar",
+   "url": "/promis3d/world/room/altar.glb",
+   "name": "altar",
+   "kind": "landmark",
+   "look": "stylized",
+   "lite": false,
+   "size": [
+    0.93,
+    0.79,
+    0.77
+   ],
+   "tris": 7458,
+   "colors": [
+    {
+     "group": "grey",
+     "share": 0.39,
+     "hex": "#3e3831"
+    },
+    {
+     "group": "dark",
+     "share": 0.24,
+     "hex": "#1b1912"
+    },
+    {
+     "group": "orange",
+     "share": 0.21,
+     "hex": "#564836"
+    },
+    {
+     "group": "yellow",
+     "share": 0.13,
+     "hex": "#3e3c20"
+    }
+   ]
+  },
+  {
+   "id": "promis3d/world/room/bed",
+   "url": "/promis3d/world/room/bed.glb",
+   "name": "bed",
+   "kind": "interior",
+   "look": "stylized",
+   "lite": false,
+   "size": [
+    0.8,
+    0.66,
+    0.88
+   ],
+   "tris": 7126,
+   "colors": [
+    {
+     "group": "grey",
+     "share": 0.76,
+     "hex": "#48433f"
+    },
+    {
+     "group": "dark",
+     "share": 0.16,
+     "hex": "#1a1915"
+    },
+    {
+     "group": "orange",
+     "share": 0.05,
+     "hex": "#564633"
+    }
+   ]
+  },
+  {
+   "id": "promis3d/world/room/coffin",
+   "url": "/promis3d/world/room/coffin.glb",
+   "name": "coffin",
+   "kind": "prop",
+   "look": "stylized",
+   "lite": false,
+   "size": [
+    0.42,
+    0.96,
+    0.37
+   ],
+   "tris": 7044,
+   "colors": [
+    {
+     "group": "grey",
+     "share": 0.56,
+     "hex": "#373330"
+    },
+    {
+     "group": "dark",
+     "share": 0.28,
+     "hex": "#191815"
+    },
+    {
+     "group": "yellow",
+     "share": 0.13,
+     "hex": "#3c3a1c"
+    }
+   ]
+  },
+  {
+   "id": "promis3d/world/room/counter",
+   "url": "/promis3d/world/room/counter.glb",
+   "name": "counter",
+   "kind": "interior",
+   "look": "stylized",
+   "lite": false,
+   "size": [
+    0.9,
+    0.78,
+    0.77
+   ],
+   "tris": 7540,
+   "colors": [
+    {
+     "group": "grey",
+     "share": 0.56,
+     "hex": "#3a3634"
+    },
+    {
+     "group": "dark",
+     "share": 0.35,
+     "hex": "#151311"
+    },
+    {
+     "group": "yellow",
+     "share": 0.04,
+     "hex": "#37391f"
+    }
+   ]
+  },
+  {
+   "id": "promis3d/world/room/hearth",
+   "url": "/promis3d/world/room/hearth.glb",
+   "name": "hearth",
+   "kind": "prop",
+   "look": "stylized",
+   "lite": false,
+   "size": [
+    0.65,
+    0.87,
+    0.49
+   ],
+   "tris": 7102,
+   "colors": [
+    {
+     "group": "dark",
+     "share": 0.39,
+     "hex": "#19160f"
+    },
+    {
+     "group": "grey",
+     "share": 0.28,
+     "hex": "#3f3b33"
+    },
+    {
+     "group": "yellow",
+     "share": 0.17,
+     "hex": "#39361b"
+    },
+    {
+     "group": "orange",
+     "share": 0.13,
+     "hex": "#382d1f"
+    }
+   ]
+  },
+  {
+   "id": "promis3d/world/room/shelf",
+   "url": "/promis3d/world/room/shelf.glb",
+   "name": "shelf",
+   "kind": "interior",
+   "look": "stylized",
+   "lite": false,
+   "size": [
+    0.48,
+    0.93,
+    0.42
+   ],
+   "tris": 6850,
+   "colors": [
+    {
+     "group": "grey",
+     "share": 0.5,
+     "hex": "#3e3936"
+    },
+    {
+     "group": "dark",
+     "share": 0.35,
+     "hex": "#151210"
+    },
+    {
+     "group": "yellow",
+     "share": 0.08,
+     "hex": "#484625"
+    },
+    {
+     "group": "orange",
+     "share": 0.05,
+     "hex": "#4b3e2a"
+    }
+   ]
+  },
+  {
+   "id": "promis3d/world/room/table",
+   "url": "/promis3d/world/room/table.glb",
+   "name": "table",
+   "kind": "interior",
+   "look": "stylized",
+   "lite": false,
+   "size": [
+    0.91,
+    0.63,
+    0.83
+   ],
+   "tris": 7390,
+   "colors": [
+    {
+     "group": "dark",
+     "share": 0.34,
+     "hex": "#17130f"
+    },
+    {
+     "group": "orange",
+     "share": 0.32,
+     "hex": "#524333"
+    },
+    {
+     "group": "grey",
+     "share": 0.28,
+     "hex": "#413734"
+    }
+   ]
+  },
+  {
+   "id": "promis3d/world/runestone",
+   "url": "/promis3d/world/runestone.glb",
+   "name": "runestone",
+   "kind": "landmark",
+   "look": "storybook",
+   "lite": false,
+   "size": [
+    0.38,
+    0.9,
+    0.4
+   ],
+   "tris": 5144,
+   "colors": [
+    {
+     "group": "yellow",
+     "share": 0.33,
+     "hex": "#3c3b1b"
+    },
+    {
+     "group": "dark",
+     "share": 0.32,
+     "hex": "#1e1c10"
+    },
+    {
+     "group": "grey",
+     "share": 0.21,
+     "hex": "#353130"
+    },
+    {
+     "group": "orange",
+     "share": 0.05,
+     "hex": "#392f1f"
+    },
+    {
+     "group": "violet",
+     "share": 0.04,
+     "hex": "#38214a"
+    }
+   ]
+  },
+  {
+   "id": "promis3d/world/signpost",
+   "url": "/promis3d/world/signpost.glb",
+   "name": "signpost",
+   "kind": "prop",
+   "look": "storybook",
+   "lite": false,
+   "size": [
+    0.45,
+    0.96,
+    0.23
+   ],
+   "tris": 5096,
+   "colors": [
+    {
+     "group": "grey",
+     "share": 0.3,
+     "hex": "#443e3d"
+    },
+    {
+     "group": "orange",
+     "share": 0.3,
+     "hex": "#413424"
+    },
+    {
+     "group": "dark",
+     "share": 0.2,
+     "hex": "#1c180c"
+    },
+    {
+     "group": "yellow",
+     "share": 0.15,
+     "hex": "#403e15"
+    }
+   ]
+  },
+  {
+   "id": "promis3d/world/stump-lite",
+   "url": "/promis3d/world/stump-lite.glb",
+   "name": "stump",
+   "kind": "other",
+   "look": "storybook",
+   "lite": true,
+   "size": [
+    0.7,
+    0.8,
+    0.63
+   ],
+   "tris": 1782,
+   "colors": [
+    {
+     "group": "grey",
+     "share": 0.54,
+     "hex": "#46403b"
+    },
+    {
+     "group": "dark",
+     "share": 0.21,
+     "hex": "#1a1812"
+    },
+    {
+     "group": "yellow",
+     "share": 0.12,
+     "hex": "#373620"
+    },
+    {
+     "group": "orange",
+     "share": 0.11,
+     "hex": "#43382a"
+    }
+   ]
+  },
+  {
+   "id": "promis3d/world/stump",
+   "url": "/promis3d/world/stump.glb",
+   "name": "stump",
+   "kind": "other",
+   "look": "storybook",
+   "lite": false,
+   "size": [
+    0.82,
+    0.82,
+    0.68
+   ],
+   "tris": 7000,
+   "colors": [
+    {
+     "group": "grey",
+     "share": 0.56,
+     "hex": "#48423e"
+    },
+    {
+     "group": "dark",
+     "share": 0.21,
+     "hex": "#1b1914"
+    },
+    {
+     "group": "orange",
+     "share": 0.11,
+     "hex": "#45392c"
+    },
+    {
+     "group": "yellow",
+     "share": 0.1,
+     "hex": "#35341f"
+    }
+   ]
+  },
+  {
+   "id": "promis3d/world/tavern",
+   "url": "/promis3d/world/tavern.glb",
+   "name": "tavern",
+   "kind": "building",
+   "look": "storybook",
+   "lite": false,
+   "size": [
+    0.97,
+    0.76,
+    0.82
+   ],
+   "tris": 7000,
+   "colors": [
+    {
+     "group": "grey",
+     "share": 0.43,
+     "hex": "#494641"
+    },
+    {
+     "group": "orange",
+     "share": 0.34,
+     "hex": "#423427"
+    },
+    {
+     "group": "dark",
+     "share": 0.16,
+     "hex": "#1a1712"
+    },
+    {
+     "group": "yellow",
+     "share": 0.05,
+     "hex": "#3f3c22"
+    }
+   ]
+  },
+  {
+   "id": "promis3d/world/thornbush",
+   "url": "/promis3d/world/thornbush.glb",
+   "name": "thornbush",
+   "kind": "bush",
+   "look": "storybook",
+   "lite": false,
+   "size": [
+    0.71,
+    0.75,
+    0.32
+   ],
+   "tris": 1688,
+   "colors": [
+    {
+     "group": "dark",
+     "share": 0.47,
+     "hex": "#181611"
+    },
+    {
+     "group": "grey",
+     "share": 0.4,
+     "hex": "#3a3632"
+    },
+    {
+     "group": "yellow",
+     "share": 0.1,
+     "hex": "#434322"
+    }
+   ]
+  },
+  {
+   "id": "promis3d/world/tower",
+   "url": "/promis3d/world/tower.glb",
+   "name": "tower",
+   "kind": "building",
+   "look": "storybook",
+   "lite": false,
+   "size": [
+    0.31,
+    0.92,
+    0.41
+   ],
+   "tris": 7000,
+   "colors": [
+    {
+     "group": "grey",
+     "share": 0.33,
+     "hex": "#43413a"
+    },
+    {
+     "group": "orange",
+     "share": 0.23,
+     "hex": "#3b2f20"
+    },
+    {
+     "group": "yellow",
+     "share": 0.22,
+     "hex": "#3e3c22"
+    },
+    {
+     "group": "dark",
+     "share": 0.2,
+     "hex": "#1d1810"
+    }
+   ]
+  },
+  {
+   "id": "promis3d/world/townhouse",
+   "url": "/promis3d/world/townhouse.glb",
+   "name": "townhouse",
+   "kind": "building",
+   "look": "storybook",
+   "lite": false,
+   "size": [
+    0.45,
+    0.89,
+    0.46
+   ],
+   "tris": 7000,
+   "colors": [
+    {
+     "group": "grey",
+     "share": 0.38,
+     "hex": "#413e3a"
+    },
+    {
+     "group": "orange",
+     "share": 0.26,
+     "hex": "#453827"
+    },
+    {
+     "group": "dark",
+     "share": 0.17,
+     "hex": "#1d1911"
+    },
+    {
+     "group": "yellow",
+     "share": 0.15,
+     "hex": "#3e3d1f"
+    }
+   ]
+  },
+  {
+   "id": "promis3d/world/tree-a-lite",
+   "url": "/promis3d/world/tree-a-lite.glb",
+   "name": "tree-a",
+   "kind": "tree",
+   "look": "storybook",
+   "lite": true,
+   "size": [
+    0.49,
+    0.91,
+    0.37
+   ],
+   "tris": 2608,
+   "colors": [
+    {
+     "group": "grey",
+     "share": 0.49,
+     "hex": "#383530"
+    },
+    {
+     "group": "dark",
+     "share": 0.29,
+     "hex": "#1c1912"
+    },
+    {
+     "group": "yellow",
+     "share": 0.15,
+     "hex": "#34321e"
+    },
+    {
+     "group": "orange",
+     "share": 0.07,
+     "hex": "#2f281d"
+    }
+   ]
+  },
+  {
+   "id": "promis3d/world/tree-a",
+   "url": "/promis3d/world/tree-a.glb",
+   "name": "tree-a",
+   "kind": "tree",
+   "look": "storybook",
+   "lite": false,
+   "size": [
+    0.52,
+    0.92,
+    0.38
+   ],
+   "tris": 7000,
+   "colors": [
+    {
+     "group": "grey",
+     "share": 0.51,
+     "hex": "#393531"
+    },
+    {
+     "group": "dark",
+     "share": 0.27,
+     "hex": "#1c1913"
+    },
+    {
+     "group": "yellow",
+     "share": 0.15,
+     "hex": "#35331e"
+    },
+    {
+     "group": "orange",
+     "share": 0.07,
+     "hex": "#30291e"
+    }
+   ]
+  },
+  {
+   "id": "promis3d/world/tree-b-lite",
+   "url": "/promis3d/world/tree-b-lite.glb",
+   "name": "tree-b",
+   "kind": "tree",
+   "look": "storybook",
+   "lite": true,
+   "size": [
+    0.71,
+    0.89,
+    0.4
+   ],
+   "tris": 2470,
+   "colors": [
+    {
+     "group": "grey",
+     "share": 0.41,
+     "hex": "#3d3a35"
+    },
+    {
+     "group": "dark",
+     "share": 0.41,
+     "hex": "#191910"
+    },
+    {
+     "group": "yellow",
+     "share": 0.15,
+     "hex": "#333517"
+    }
+   ]
+  },
+  {
+   "id": "promis3d/world/tree-b",
+   "url": "/promis3d/world/tree-b.glb",
+   "name": "tree-b",
+   "kind": "tree",
+   "look": "storybook",
+   "lite": false,
+   "size": [
+    0.76,
+    0.9,
+    0.41
+   ],
+   "tris": 7000,
+   "colors": [
+    {
+     "group": "grey",
+     "share": 0.44,
+     "hex": "#403c36"
+    },
+    {
+     "group": "dark",
+     "share": 0.39,
+     "hex": "#1a1a10"
+    },
+    {
+     "group": "yellow",
+     "share": 0.13,
+     "hex": "#353816"
+    },
+    {
+     "group": "orange",
+     "share": 0.04,
+     "hex": "#4b4031"
+    }
+   ]
+  },
+  {
+   "id": "promis3d/world/well",
+   "url": "/promis3d/world/well.glb",
+   "name": "well",
+   "kind": "landmark",
+   "look": "storybook",
+   "lite": false,
+   "size": [
+    0.63,
+    0.84,
+    0.55
+   ],
+   "tris": 5512,
+   "colors": [
+    {
+     "group": "grey",
+     "share": 0.37,
+     "hex": "#4b453f"
+    },
+    {
+     "group": "orange",
+     "share": 0.3,
+     "hex": "#483728"
+    },
+    {
+     "group": "dark",
+     "share": 0.21,
+     "hex": "#17120f"
+    },
+    {
+     "group": "yellow",
+     "share": 0.09,
+     "hex": "#474429"
+    }
+   ]
+  }
+ ]
+}

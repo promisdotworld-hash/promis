@@ -1,0 +1,72 @@
+// Vesper Pass: a road race round a mountain lake at the end of the day. Two laps against three rivals who know the road, with grip that can
+// be lost and a handbrake to lose it on purpose. Written with the Promis Kit: kit.road lays the tarmac and grades the land to it, kit.car
+// drives, kit.carModel is the car (a sculpted, textured model), and the interface is kit.hud's speedometer, minimap, objective and menus.
+import { kit } from "./promis-game.js";
+const { THREE } = kit, T0 = performance.now(), LAP = {}, mark = (k) => (LAP[k] = Math.round(performance.now() - T0));
+const stage = kit.stage({ mount: "#game", art: "cinematic", time: "day", sunDir: [-0.74, 0.3, -0.42], far: 2600, fogDensity: 0.0011, shadowSize: 70, fov: 56, bloom: 0.62, birds: true, clouds: 0.46 });
+const { scene, camera } = stage, input = kit.input({ el: stage.el, buttons: ["Space"], labels: ["Handbrake"] });
+const ui = kit.hud(stage, { font: "'Rajdhani', 'Trebuchet MS', sans-serif", accent: "#ff8a3c", panel: "rgba(10,10,14,.62)" });
+{ const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;700&display=swap"; document.head.appendChild(l); }
+let seed = 90210; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), sm = (a, b, v) => { const t = clamp((v - a) / (b - a)); return t * t * (3 - 2 * t); };
+const vh = (x, z) => { const s = Math.sin(x * 127.1 + z * 311.7) * 43758.5453; return s - Math.floor(s); };
+const vn = (x, z) => { const xi = Math.floor(x), zi = Math.floor(z), xf = x - xi, zf = z - zi, u = xf * xf * (3 - 2 * xf), v = zf * zf * (3 - 2 * zf); return (vh(xi, zi) * (1 - u) + vh(xi + 1, zi) * u) * (1 - v) + (vh(xi, zi + 1) * (1 - u) + vh(xi + 1, zi + 1) * u) * v; };
+const fbm = (x, z) => vn(x, z) * 0.55 + vn(x * 2.1 + 5, z * 2.1 + 9) * 0.3 + vn(x * 4.3 + 11, z * 4.3 + 3) * 0.15;
+
+/* ---------- the land before the road: a lake in a bowl of hills, one shoulder the road must climb ---------- */
+const SIZE = 1900, LAPS = 2;
+const hill = (x, z) => { const r = Math.hypot(x, z); let h = 5 + (fbm(x / 150, z / 150) - 0.5) * 16; h -= 17 * (1 - sm(105, 225, r)); h += 20 * Math.exp(-((x - 250) ** 2 + (z + 190) ** 2) / (150 * 150)) + 12 * Math.exp(-((x + 300) ** 2 + (z - 120) ** 2) / (130 * 130));
+  const rim = sm(420, 820, r); h += Math.pow(rim, 1.35) * 210 * (0.72 + 0.28 * Math.sin(Math.atan2(z, x) * 5 + 0.8)); { const rg = 1 - Math.abs(2 * fbm(x / 90 + 3, z / 90 + 8) - 1); h += sm(450, 640, r) * rg * rg * 62; } return h; };
+/* ---------- the road: one loop round the water ---------- */
+const pts = []; for (let i = 0; i < 16; i++) { const a = (i / 16) * Math.PI * 2, r = 322 + 44 * Math.sin(3 * a + 0.6) + 28 * Math.sin(5 * a + 2.1) + (i % 2 ? 13 : -13); pts.push([Math.cos(a) * r, Math.sin(a) * r]); }
+const road = kit.road(pts, { closed: true, width: 10.5, heightAt: hill, floor: 1.6, rails: true, railsWhere: (q, side) => { const ix = q.x + q.rx * side * 16, iz = q.z + q.rz * side * 16; return hill(ix, iz) < q.y - 1.6 || hill(ix, iz) > q.y + 5; } });
+mark("road"); const land = kit.ground({ size: SIZE, segments: 280, relief: 0, seed: 7, shape: (x, z) => road.level(x, z, hill(x, z)), flatShading: false, grain: true, cloudShadows: 0.26,
+  paint: (x, z, y, sl) => { const n = fbm(x / 22, z / 22); if (y < 1.1) return "#cbb98a"; if (y > 150 + n * 30) return "#f2f3f5"; if (sl > 0.85 || y > 95 + n * 30) return n > 0.5 ? "#807c75" : "#6f6c66"; return n > 0.62 ? "#5fa637" : n > 0.38 ? "#4f9a2e" : "#44892a"; } });
+mark("land"); scene.add(land, road.group); const H = land.heightAt, onRoad = (x, z) => road.on(x, z, 0.35), GY = (x, z) => { const q = road.near(x, z, 12); return q && Math.abs(q.d) < road.width * 0.5 + 0.5 ? q.y + 0.04 : H(x, z); };
+{ const w = new THREE.Mesh(new THREE.PlaneGeometry(SIZE, SIZE).rotateX(-Math.PI / 2)); stage.water(w, "#1f6aa6", 200, { depth: (x, z) => -hill(x, z), size: SIZE, res: 512, shallow: "#58c8bd" }); w.material.normalScale.set(0.18, 0.18); scene.add(w); }
+mark("water"); stage.daylight(0.66); stage.clouds({ count: 22, height: 300, band: 150, spread: 1000 });
+/* ---------- woods and stone, kept off the tarmac ---------- */
+{ const pine = [[], [], []], leaf = [[], []], rock = [[], []]; for (let i = 0; i < 5200; i++) { const a = rnd() * 6.283, r = 130 + Math.sqrt(rnd()) * 700, x = Math.cos(a) * r, z = Math.sin(a) * r, y = H(x, z); if (y < 1.6 || y > 120) continue; const q = road.near(x, z, 20); if (q && Math.abs(q.d) < 9.5) continue; if (Math.hypot(H(x + 2, z) - y, H(x, z + 2) - y) > 2.2) continue; const dense = fbm(x / 70 + 4, z / 70 + 1); if (dense < 0.4 && rnd() < 0.8) continue;
+    if (rnd() < 0.05) rock[(rnd() * 2) | 0].push({ x, y: y - 0.4, z, ry: rnd() * 6.28, s: 0.6 + rnd() * 1.2 }); else if (y < 14 && rnd() < 0.3) leaf[(rnd() * 2) | 0].push({ x, y: y - 0.3, z, ry: rnd() * 6.28, s: 0.8 + rnd() * 0.6, tint: new THREE.Color(0.85 + rnd() * 0.3, 0.9 + rnd() * 0.2, 0.7 + rnd() * 0.3) }); else pine[(rnd() * 3) | 0].push({ x, y: y - 0.3, z, ry: rnd() * 6.28, s: 0.75 + rnd() * 0.75, tint: new THREE.Color(0.74 + rnd() * 0.34, 0.84 + rnd() * 0.26, 0.66 + rnd() * 0.3) }); }
+  const made = await Promise.all([...pine.map((s, i) => kit.scatter(`lib:nature/Pine_${i + 1}_LOD`, s, { height: 15 })), ...leaf.map((s, i) => kit.scatter(`lib:nature/CommonTree_${i + 2}_LOD`, s, { height: 11 })), ...rock.map((s, i) => kit.scatter(`lib:nature/Rock_Medium_${i + 1}`, s, { height: 3.2 }))]); made.slice(-2).forEach((m) => kit.surface(m, { moss: 0.7 })); for (const m of made) scene.add(m); }
+mark("woods");
+/* the verges: grass, ferns and flowers set once along the road, so nothing has to grow while she passes at speed */
+{ const kinds = ["Grass_Common_Tall", "Grass_Wispy_Tall", "Grass_Common_Short", "Flower_3_Group", "Flower_4_Group", "Fern_1", "Bush_Common_Flowers"], hs = [0.9, 1.0, 0.55, 0.6, 0.6, 0.8, 1.3], spots = kinds.map(() => []);
+  for (const q of road.samples) for (let k = 0; k < 7; k++) { const side = rnd() < 0.5 ? -1 : 1, d = road.width * 0.5 + 1.6 + rnd() * rnd() * 20, x = q.x + q.rx * side * d + (rnd() - 0.5) * 2, z = q.z + q.rz * side * d + (rnd() - 0.5) * 2, y = H(x, z); if (y < 0.8 || road.on(x, z, 1.2)) continue; const r = rnd(), t = r < 0.34 ? 0 : r < 0.6 ? 1 : r < 0.78 ? 2 : r < 0.86 ? 3 : r < 0.93 ? 4 : r < 0.98 ? 5 : 6; spots[t].push({ x, y: y - 0.04, z, ry: rnd() * 6.28, s: 0.7 + rnd() * 0.8 }); }
+  const made = await Promise.all(kinds.map((k, i) => kit.scatter("lib:nature/" + k, spots[i], { height: hs[i] }))); for (const m of made) { m.traverse((o) => { if (o.isMesh) o.castShadow = false; }); scene.add(m); } }
+mark("verges");
+/* ---------- the line, and the cars on the grid ---------- */
+{ const p = road.at(0), g = new THREE.Group(), dark = new THREE.MeshStandardMaterial({ color: "#1b1c20", roughness: 0.6, metalness: 0.4 }), glow = new THREE.MeshStandardMaterial({ color: "#fff", emissive: "#ff8a3c", emissiveIntensity: 2.4, toneMapped: false }); for (const s of [-1, 1]) { const m = new THREE.Mesh(new THREE.BoxGeometry(0.5, 7, 0.5), dark); m.position.set(s * 6.6, 3.5, 0); m.castShadow = true; g.add(m); }
+  const beam = new THREE.Mesh(new THREE.BoxGeometry(13.7, 1.1, 0.6), dark); beam.position.y = 6.7; beam.castShadow = true; const strip = new THREE.Mesh(new THREE.BoxGeometry(12.6, 0.16, 0.64), glow); strip.position.y = 6.2; g.add(beam, strip);
+  const cv = document.createElement("canvas"); cv.width = 256; cv.height = 32; const x = cv.getContext("2d"); for (let i = 0; i < 32; i++) for (let j = 0; j < 4; j++) { x.fillStyle = (i + j) % 2 ? "#f4f4f2" : "#111"; x.fillRect(i * 8, j * 8, 8, 8); } const line = new THREE.Mesh(new THREE.PlaneGeometry(10.5, 1.3).rotateX(-Math.PI / 2), new THREE.MeshStandardMaterial({ map: new THREE.CanvasTexture(cv), roughness: 0.8, polygonOffset: true, polygonOffsetFactor: -3 })); line.position.y = 0.07; g.add(line);
+  g.position.set(p.x, p.y, p.z); g.rotation.y = p.yaw; scene.add(g); }
+const TOP = 262, CAR = "./nextlevel/hypercar-split.glb", mkCar = async (hue, s, lane, o = {}) => { const v = await kit.carModel(CAR, { height: 1.1, hue, repaint: "#c8440f" }), p = road.at(s, lane); /* the Vesper GT: our own design, sculpted and textured for Promis, its wheels cut free so they turn; the rivals drive it in other colours */ scene.add(v.group); return kit.car({ vehicle: v, x: p.x, z: p.z, yaw: p.yaw, ground: GY, surface: (x, z) => (onRoad(x, z) ? 1 : 0.55), road, topSpeed: TOP, ...o }); };
+const car = await mkCar(0, -30, -2.4, { camera, input, scene, renderer: stage.renderer, tailHappy: true });
+const rivals = []; for (const [color, hue, s, lane, skill, name] of [["#2f6fd6", 3.55, -6, 2.4, 0.9, "Okafor"], ["#c9b21e", 0.75, -14, -2.4, 0.86, "Lindqvist"], ["#3a9a5c", 1.9, -22, 2.4, 0.82, "Moreau"]]) rivals.push(Object.assign(await mkCar(hue, s, lane, { topSpeed: TOP * (0.93 + skill * 0.07) }), { skill, name, lane, total: s, lastS: ((s % road.length) + road.length) % road.length, color }));
+const GRID = [[car, -30, -2.4], ...rivals.map((r) => [r, r.total, r.lane])], hold = () => { for (const [c, s0, l] of GRID) { const p = road.at(s0, l); c.place(p.x, p.z, p.yaw); c.vx = 0; c.vz = 0; } }; /* every car stands on its own mark until the lights go */
+/* ---------- the race ---------- */
+const fmt = (t) => `${Math.floor(t / 60)}:${(t % 60).toFixed(1).padStart(4, "0")}`, KEYS = [["W", "Drive"], ["S", "Brake, then reverse"], ["A D", "Steer"], ["Space", "Handbrake"], ["R", "Back on the road"], ["Esc", "Pause"]];
+let started = false, go = false, count = 3.6, clock = 0, total = -30, lastS = road.length - 30, lap = 1, lapStart = 0, best = 0, over = false, paused = false, shown = "", offT = 0;
+const begin = () => { if (started) return; started = true; ui.place("Vesper Pass", "Two laps round the lake"); };
+ui.menu({ title: "Vesper Pass", sub: "An evening run round the lake", text: "Three drivers who know every bend, and one lap of daylight left. The handbrake breaks the tail loose.", items: [{ id: "play", label: "To the grid" }], controls: KEYS, options: true, stage }).then(begin);
+const pause = () => { if (paused || !started || over) return; paused = true; ui.menu({ title: "Vesper Pass", sub: "Paused", items: [{ id: "resume", label: "Resume" }, { id: "again", label: "Start again" }], controls: KEYS, options: true, stage, escape: "resume" }).then((id) => { if (id === "again") location.reload(); paused = false; }); };
+const along = (c, was) => { const q = road.near(c.x, c.z, 200); if (!q) return [0, was, null]; let d = q.s - was; if (d > road.length / 2) d -= road.length; if (d < -road.length / 2) d += road.length; return [d, q.s, q]; };
+stage.loop((dt) => { stage.focus(car.vehicle.group.position);
+  if (!started || paused) { car.update(dt, { frozen: true, snap: !started }); for (const r of rivals) r.update(dt, { frozen: true }); if (!started) hold(); return; }
+  if (input.hit("Escape") || input.hit("KeyP")) pause();
+  if (!go) { count -= dt; const n = Math.ceil(count - 0.6), txt = count <= 0.6 ? "Go" : String(n); if (txt !== shown) { shown = txt; ui.place(txt, "", 0.9); kit.sfx("ui", { vol: 0.5, rate: count <= 0.6 ? 1.5 : 1 }); } if (count <= 0.6) go = true; }
+  car.update(dt, { frozen: !go || over }); if (go && !over) clock += dt; if (!go) hold();
+  for (const r of rivals) { const cmd = go ? road.pilot(r, { skill: r.skill, lane: r.lane * (0.6 + 0.4 * Math.sin(clock * 0.2 + r.skill * 30)), grip: 1.9 }) : { frozen: true }; r.update(dt, cmd); const [d, s] = along(r, r.lastS); r.total += d; r.lastS = s; }
+  /* cars do not pass through each other: the one behind is held back, both are nudged apart */
+  { const all = [car, ...rivals]; for (let i = 0; i < all.length; i++) for (let j = i + 1; j < all.length; j++) { const a = all[i], b = all[j], dx = b.x - a.x, dz = b.z - a.z, d = Math.hypot(dx, dz); if (d < 2.5 && d > 0.01) { const nx = dx / d, nz = dz / d, push = (2.5 - d) / 2; a.x -= nx * push; a.z -= nz * push; b.x += nx * push; b.z += nz * push; const rel = (b.vx - a.vx) * nx + (b.vz - a.vz) * nz; if (rel < 0) { a.vx += nx * rel * 0.5; a.vz += nz * rel * 0.5; b.vx -= nx * rel * 0.5; b.vz -= nz * rel * 0.5; if (a === car || b === car) kit.sfx("hit", { vol: Math.min(0.6, -rel * 0.06) }); } } } }
+  const [d, s, q] = along(car, lastS); total += d; lastS = s; if (car.hit > 4) kit.sfx("hit_heavy", { vol: Math.min(0.7, car.hit * 0.04) });
+  const nowLap = Math.max(1, Math.floor(total / road.length) + 1); if (nowLap > lap && !over) { const t = clock - lapStart; lapStart = clock; if (!best || t < best) best = t; ui.feed(`Lap ${lap}  <b>${fmt(t)}</b>`); kit.sfx("chest", { vol: 0.5 }); lap = nowLap; if (lap > LAPS) { over = true; const pos = 1 + rivals.filter((r) => r.total > total).length; setTimeout(() => ui.menu({ title: ["First across", "Second", "Third", "Fourth"][pos - 1], sub: `${fmt(clock)}  ·  best lap ${fmt(best)}`, text: pos === 1 ? "Nobody saw which way you went." : "They knew the road. Now you do too.", items: [{ id: "again", label: "Run it again" }], stage }).then(() => location.reload()), 1800); } }
+  /* off the tarmac too long, or R: set her back on the road */
+  offT = q && Math.abs(q.d) < road.width * 0.5 + 14 ? 0 : offT + dt; if ((input.hit("KeyR") || offT > 4) && go && !over) { const p = road.at(lastS, 0); car.place(p.x, p.z, p.yaw); offT = 0; }
+  const pos = 1 + rivals.filter((r) => r.total > total).length;
+  ui.objective(over ? "Finished" : `Lap ${Math.min(lap, LAPS)} of ${LAPS}`, `Position ${pos} of ${rivals.length + 1}`, { label: "Vesper Pass", progress: [Math.min(lap - 1, LAPS), LAPS] }); ui.stat("time", "Time", fmt(clock)); ui.stat("best", "Best lap", best ? fmt(best) : "--");
+  ui.speedo(car.kmh, { max: 280, gear: car.speed < -0.5 ? "R" : car.gear, rpm: car.rpm }); ui.radar(camera, rivals.map((r) => ({ x: r.x, z: r.z, color: r.color, big: true })), { range: 240, size: 170, paths: [PATH], pathWidth: 4 });
+  ui.prompt(go && q && Math.abs(q.d) > road.width * 0.5 + 6 ? "<b>R</b> Back on the road" : "");
+});
+const PATH = road.path(8);
+window.__vp = { loadMs: Math.round(performance.now() - T0), marks: LAP, kit, stage, car, road, rivals, ui, THREE, H, GY, hill, start: () => { const m = document.querySelector(".pkw-menu"); if (m) m.remove(); begin(); }, skip: () => { count = 0.5; }, get total() { return total; }, get lap() { return lap; }, get go() { return go; }, get clock() { return clock; } };

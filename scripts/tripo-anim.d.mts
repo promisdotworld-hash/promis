@@ -1,0 +1,11 @@
+export const TRIPO_BASE: string[];
+export const TRIPO_EXTRA: Record<string, string>;
+export const TRIPO_MOTIONS: string[][];
+export const TRIPO_CLIP_NAMES: Record<string, string>;
+export const TRIPO_CREDITS: { rig: number; motion: number };
+export type MotionExtras = Partial<Record<"climb" | "shoot" | "cast" | "swim" | "sit" | "greet" | "dance" | "punch" | "kick", boolean>>;
+export function tripoMotions(o?: MotionExtras): string[][];
+export function tripoCredits(motions?: number): number;
+export function mergeMotion(base: Uint8Array, extra?: Uint8Array[], names?: Record<string, string>): Buffer;
+export function finishMotion(buf: Uint8Array, opt?: { report?: { name: string; dur: number; fixed?: number[]; cut?: number[] }[] }): Buffer;
+export function clipNames(buf: Uint8Array): string[];

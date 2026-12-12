@@ -1,0 +1,339 @@
+{
+ "contract": "PromisPay",
+ "compiler": "0.8.28+commit.7893614a.Emscripten.clang",
+ "settings": {
+  "optimizer": 200,
+  "evmVersion": "paris"
+ },
+ "sourceSha256": "5d0bca612342326b125d91817389aa37afae2e068f58a4f093add3e7f06e486f",
+ "abi": [
+  {
+   "inputs": [
+    {
+     "internalType": "address",
+     "name": "token_",
+     "type": "address"
+    },
+    {
+     "internalType": "address",
+     "name": "reserve_",
+     "type": "address"
+    },
+    {
+     "internalType": "uint256",
+     "name": "burnBps_",
+     "type": "uint256"
+    },
+    {
+     "internalType": "address",
+     "name": "owner_",
+     "type": "address"
+    }
+   ],
+   "stateMutability": "nonpayable",
+   "type": "constructor"
+  },
+  {
+   "inputs": [],
+   "name": "BadBps",
+   "type": "error"
+  },
+  {
+   "inputs": [],
+   "name": "NotOwner",
+   "type": "error"
+  },
+  {
+   "inputs": [],
+   "name": "Reentrancy",
+   "type": "error"
+  },
+  {
+   "inputs": [],
+   "name": "TransferFailed",
+   "type": "error"
+  },
+  {
+   "inputs": [],
+   "name": "ZeroAddress",
+   "type": "error"
+  },
+  {
+   "inputs": [],
+   "name": "ZeroAmount",
+   "type": "error"
+  },
+  {
+   "anonymous": false,
+   "inputs": [
+    {
+     "indexed": true,
+     "internalType": "address",
+     "name": "from",
+     "type": "address"
+    },
+    {
+     "indexed": true,
+     "internalType": "address",
+     "name": "to",
+     "type": "address"
+    }
+   ],
+   "name": "OwnershipTransferStarted",
+   "type": "event"
+  },
+  {
+   "anonymous": false,
+   "inputs": [
+    {
+     "indexed": true,
+     "internalType": "address",
+     "name": "from",
+     "type": "address"
+    },
+    {
+     "indexed": true,
+     "internalType": "address",
+     "name": "to",
+     "type": "address"
+    }
+   ],
+   "name": "OwnershipTransferred",
+   "type": "event"
+  },
+  {
+   "anonymous": false,
+   "inputs": [
+    {
+     "indexed": true,
+     "internalType": "address",
+     "name": "payer",
+     "type": "address"
+    },
+    {
+     "indexed": true,
+     "internalType": "bytes32",
+     "name": "ref",
+     "type": "bytes32"
+    },
+    {
+     "indexed": false,
+     "internalType": "uint256",
+     "name": "received",
+     "type": "uint256"
+    },
+    {
+     "indexed": false,
+     "internalType": "uint256",
+     "name": "burned",
+     "type": "uint256"
+    },
+    {
+     "indexed": false,
+     "internalType": "uint256",
+     "name": "toReserve",
+     "type": "uint256"
+    }
+   ],
+   "name": "Paid",
+   "type": "event"
+  },
+  {
+   "anonymous": false,
+   "inputs": [
+    {
+     "indexed": true,
+     "internalType": "address",
+     "name": "from",
+     "type": "address"
+    },
+    {
+     "indexed": true,
+     "internalType": "address",
+     "name": "to",
+     "type": "address"
+    }
+   ],
+   "name": "ReserveChanged",
+   "type": "event"
+  },
+  {
+   "inputs": [],
+   "name": "BPS",
+   "outputs": [
+    {
+     "internalType": "uint256",
+     "name": "",
+     "type": "uint256"
+    }
+   ],
+   "stateMutability": "view",
+   "type": "function"
+  },
+  {
+   "inputs": [],
+   "name": "BURN",
+   "outputs": [
+    {
+     "internalType": "address",
+     "name": "",
+     "type": "address"
+    }
+   ],
+   "stateMutability": "view",
+   "type": "function"
+  },
+  {
+   "inputs": [],
+   "name": "acceptOwnership",
+   "outputs": [],
+   "stateMutability": "nonpayable",
+   "type": "function"
+  },
+  {
+   "inputs": [],
+   "name": "burnBps",
+   "outputs": [
+    {
+     "internalType": "uint256",
+     "name": "",
+     "type": "uint256"
+    }
+   ],
+   "stateMutability": "view",
+   "type": "function"
+  },
+  {
+   "inputs": [],
+   "name": "flush",
+   "outputs": [],
+   "stateMutability": "nonpayable",
+   "type": "function"
+  },
+  {
+   "inputs": [],
+   "name": "owner",
+   "outputs": [
+    {
+     "internalType": "address",
+     "name": "",
+     "type": "address"
+    }
+   ],
+   "stateMutability": "view",
+   "type": "function"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "uint256",
+     "name": "amount",
+     "type": "uint256"
+    },
+    {
+     "internalType": "bytes32",
+     "name": "ref",
+     "type": "bytes32"
+    }
+   ],
+   "name": "pay",
+   "outputs": [],
+   "stateMutability": "nonpayable",
+   "type": "function"
+  },
+  {
+   "inputs": [],
+   "name": "pendingOwner",
+   "outputs": [
+    {
+     "internalType": "address",
+     "name": "",
+     "type": "address"
+    }
+   ],
+   "stateMutability": "view",
+   "type": "function"
+  },
+  {
+   "inputs": [],
+   "name": "reserve",
+   "outputs": [
+    {
+     "internalType": "address",
+     "name": "",
+     "type": "address"
+    }
+   ],
+   "stateMutability": "view",
+   "type": "function"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "address",
+     "name": "newReserve",
+     "type": "address"
+    }
+   ],
+   "name": "setReserve",
+   "outputs": [],
+   "stateMutability": "nonpayable",
+   "type": "function"
+  },
+  {
+   "inputs": [],
+   "name": "token",
+   "outputs": [
+    {
+     "internalType": "address",
+     "name": "",
+     "type": "address"
+    }
+   ],
+   "stateMutability": "view",
+   "type": "function"
+  },
+  {
+   "inputs": [],
+   "name": "totalBurned",
+   "outputs": [
+    {
+     "internalType": "uint256",
+     "name": "",
+     "type": "uint256"
+    }
+   ],
+   "stateMutability": "view",
+   "type": "function"
+  },
+  {
+   "inputs": [],
+   "name": "totalReceived",
+   "outputs": [
+    {
+     "internalType": "uint256",
+     "name": "",
+     "type": "uint256"
+    }
+   ],
+   "stateMutability": "view",
+   "type": "function"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "address",
+     "name": "newOwner",
+     "type": "address"
+    }
+   ],
+   "name": "transferOwnership",
+   "outputs": [],
+   "stateMutability": "nonpayable",
+   "type": "function"
+  }
+ ],
+ "bytecode": "0x6080604052600160075534801561001557600080fd5b50604051610b15380380610b1583398101604081905261003491610131565b6001600160a01b038416158061005157506001600160a01b038316155b8061006357506001600160a01b038116155b156100815760405163d92e233d60e01b815260040160405180910390fd5b6127108211156100a457604051636e549e5960e01b815260040160405180910390fd5b600280546001600160a01b038087166001600160a01b0319928316179092556003805486841690831617905560048490556000805492841692909116821781556040517f8be0079c531659141344cd1fd0a4f28419497f9722a3daafe3b4186f6b6457e0908290a35050505061017e565b80516001600160a01b038116811461012c57600080fd5b919050565b6000806000806080858703121561014757600080fd5b61015085610115565b935061015e60208601610115565b92506040850151915061017360608601610115565b905092959194509250565b6109888061018d6000396000f3fe608060405234801561001057600080fd5b50600436106100ea5760003560e01c8063a3c2c4621161008c578063d89135cd11610066578063d89135cd1461019c578063e30c3978146101a5578063f2fde38b146101b8578063fc0c546a146101cb57600080fd5b8063a3c2c46214610177578063c0a2526c14610180578063cd3293de1461018957600080fd5b806379ba5097116100c857806379ba50971461011e5780638da5cb5b146101265780638e6bee97146101515780639cecc80a1461016457600080fd5b8063249d39e9146100ef57806353deb3d61461010b5780636b9f96ea14610114575b600080fd5b6100f861271081565b6040519081526020015b60405180910390f35b6100f860045481565b61011c6101de565b005b61011c61024f565b600054610139906001600160a01b031681565b6040516001600160a01b039091168152602001610102565b61011c61015f366004610844565b6102d2565b61011c610172366004610866565b610543565b6100f860055481565b61013961dead81565b600354610139906001600160a01b031681565b6100f860065481565b600154610139906001600160a01b031681565b61011c6101c6366004610866565b6105f1565b600254610139906001600160a01b031681565b6000546001600160a01b03163314610209576040516330cd747160e01b815260040160405180910390fd5b600061021361066d565b90508060000361023657604051631f2a200560e01b815260040160405180910390fd5b60035461024c906001600160a01b031682610754565b50565b6001546001600160a01b0316331461027a576040516330cd747160e01b815260040160405180910390fd5b6000805460405133926001600160a01b03909216917f8be0079c531659141344cd1fd0a4f28419497f9722a3daafe3b4186f6b6457e091a3600080546001600160a01b03199081163317909155600180549091169055565b6007546001146102f55760405163558a1e0360e11b815260040160405180910390fd5b6002600755600082900361031c57604051631f2a200560e01b815260040160405180910390fd5b600061032661066d565b60025460408051336024820152306044820152606480820188905282518083039091018152608490910182526020810180516001600160e01b03166323b872dd60e01b179052905192935060009283926001600160a01b03169161038991610896565b6000604051808303816000865af19150503d80600081146103c6576040519150601f19603f3d011682016040523d82523d6000602084013e6103cb565b606091505b50915091508115806103f957508051158015906103f95750808060200190518101906103f791906108c5565b155b8061040e57506002546001600160a01b03163b155b1561042c576040516312171d8360e31b815260040160405180910390fd5b60008361043761066d565b61044191906108fd565b90508060000361046457604051631f2a200560e01b815260040160405180910390fd5b6000612710600454836104779190610916565b610481919061092d565b9050600061048f82846108fd565b905082600560008282546104a3919061094f565b9250508190555081600660008282546104bc919061094f565b909155505081156104d3576104d361dead83610754565b80156104ef576003546104ef906001600160a01b031682610754565b6040805184815260208101849052908101829052879033907f960eb94ee51eb27e7e5e10d3a732bfe1df2676ad57ce834122d082f6ae1031819060600160405180910390a350506001600755505050505050565b6000546001600160a01b0316331461056e576040516330cd747160e01b815260040160405180910390fd5b6001600160a01b0381166105955760405163d92e233d60e01b815260040160405180910390fd5b6003546040516001600160a01b038084169216907f603843a6dd1d6acb956bb55e8300061ced1a658c146dc06073c2081fd6b7af6a90600090a3600380546001600160a01b0319166001600160a01b0392909216919091179055565b6000546001600160a01b0316331461061c576040516330cd747160e01b815260040160405180910390fd5b600180546001600160a01b0319166001600160a01b0383811691821790925560008054604051929316917f38d16b8cac22d99fc7c124b9cd0de2d3fa1faef420bfe791d8c362d765e227009190a350565b600254604080513060248083019190915282518083039091018152604490910182526020810180516001600160e01b03166370a0823160e01b1790529051600092839283926001600160a01b03909216916106c89190610896565b600060405180830381855afa9150503d8060008114610703576040519150601f19603f3d011682016040523d82523d6000602084013e610708565b606091505b509150915081158061071b575060208151105b15610739576040516312171d8360e31b815260040160405180910390fd5b8080602001905181019061074d9190610962565b9250505090565b600254604080516001600160a01b038581166024830152604480830186905283518084039091018152606490920183526020820180516001600160e01b031663a9059cbb60e01b1790529151600093849316916107b091610896565b6000604051808303816000865af19150503d80600081146107ed576040519150601f19603f3d011682016040523d82523d6000602084013e6107f2565b606091505b5091509150811580610820575080511580159061082057508080602001905181019061081e91906108c5565b155b1561083e576040516312171d8360e31b815260040160405180910390fd5b50505050565b6000806040838503121561085757600080fd5b50508035926020909101359150565b60006020828403121561087857600080fd5b81356001600160a01b038116811461088f57600080fd5b9392505050565b6000825160005b818110156108b7576020818601810151858301520161089d565b506000920191825250919050565b6000602082840312156108d757600080fd5b8151801515811461088f57600080fd5b634e487b7160e01b600052601160045260246000fd5b81810381811115610910576109106108e7565b92915050565b8082028115828204841417610910576109106108e7565b60008261094a57634e487b7160e01b600052601260045260246000fd5b500490565b80820180821115610910576109106108e7565b60006020828403121561097457600080fd5b505191905056fea164736f6c634300081c000a",
+ "deployedBytecode": "0x608060405234801561001057600080fd5b50600436106100ea5760003560e01c8063a3c2c4621161008c578063d89135cd11610066578063d89135cd1461019c578063e30c3978146101a5578063f2fde38b146101b8578063fc0c546a146101cb57600080fd5b8063a3c2c46214610177578063c0a2526c14610180578063cd3293de1461018957600080fd5b806379ba5097116100c857806379ba50971461011e5780638da5cb5b146101265780638e6bee97146101515780639cecc80a1461016457600080fd5b8063249d39e9146100ef57806353deb3d61461010b5780636b9f96ea14610114575b600080fd5b6100f861271081565b6040519081526020015b60405180910390f35b6100f860045481565b61011c6101de565b005b61011c61024f565b600054610139906001600160a01b031681565b6040516001600160a01b039091168152602001610102565b61011c61015f366004610844565b6102d2565b61011c610172366004610866565b610543565b6100f860055481565b61013961dead81565b600354610139906001600160a01b031681565b6100f860065481565b600154610139906001600160a01b031681565b61011c6101c6366004610866565b6105f1565b600254610139906001600160a01b031681565b6000546001600160a01b03163314610209576040516330cd747160e01b815260040160405180910390fd5b600061021361066d565b90508060000361023657604051631f2a200560e01b815260040160405180910390fd5b60035461024c906001600160a01b031682610754565b50565b6001546001600160a01b0316331461027a576040516330cd747160e01b815260040160405180910390fd5b6000805460405133926001600160a01b03909216917f8be0079c531659141344cd1fd0a4f28419497f9722a3daafe3b4186f6b6457e091a3600080546001600160a01b03199081163317909155600180549091169055565b6007546001146102f55760405163558a1e0360e11b815260040160405180910390fd5b6002600755600082900361031c57604051631f2a200560e01b815260040160405180910390fd5b600061032661066d565b60025460408051336024820152306044820152606480820188905282518083039091018152608490910182526020810180516001600160e01b03166323b872dd60e01b179052905192935060009283926001600160a01b03169161038991610896565b6000604051808303816000865af19150503d80600081146103c6576040519150601f19603f3d011682016040523d82523d6000602084013e6103cb565b606091505b50915091508115806103f957508051158015906103f95750808060200190518101906103f791906108c5565b155b8061040e57506002546001600160a01b03163b155b1561042c576040516312171d8360e31b815260040160405180910390fd5b60008361043761066d565b61044191906108fd565b90508060000361046457604051631f2a200560e01b815260040160405180910390fd5b6000612710600454836104779190610916565b610481919061092d565b9050600061048f82846108fd565b905082600560008282546104a3919061094f565b9250508190555081600660008282546104bc919061094f565b909155505081156104d3576104d361dead83610754565b80156104ef576003546104ef906001600160a01b031682610754565b6040805184815260208101849052908101829052879033907f960eb94ee51eb27e7e5e10d3a732bfe1df2676ad57ce834122d082f6ae1031819060600160405180910390a350506001600755505050505050565b6000546001600160a01b0316331461056e576040516330cd747160e01b815260040160405180910390fd5b6001600160a01b0381166105955760405163d92e233d60e01b815260040160405180910390fd5b6003546040516001600160a01b038084169216907f603843a6dd1d6acb956bb55e8300061ced1a658c146dc06073c2081fd6b7af6a90600090a3600380546001600160a01b0319166001600160a01b0392909216919091179055565b6000546001600160a01b0316331461061c576040516330cd747160e01b815260040160405180910390fd5b600180546001600160a01b0319166001600160a01b0383811691821790925560008054604051929316917f38d16b8cac22d99fc7c124b9cd0de2d3fa1faef420bfe791d8c362d765e227009190a350565b600254604080513060248083019190915282518083039091018152604490910182526020810180516001600160e01b03166370a0823160e01b1790529051600092839283926001600160a01b03909216916106c89190610896565b600060405180830381855afa9150503d8060008114610703576040519150601f19603f3d011682016040523d82523d6000602084013e610708565b606091505b509150915081158061071b575060208151105b15610739576040516312171d8360e31b815260040160405180910390fd5b8080602001905181019061074d9190610962565b9250505090565b600254604080516001600160a01b038581166024830152604480830186905283518084039091018152606490920183526020820180516001600160e01b031663a9059cbb60e01b1790529151600093849316916107b091610896565b6000604051808303816000865af19150503d80600081146107ed576040519150601f19603f3d011682016040523d82523d6000602084013e6107f2565b606091505b5091509150811580610820575080511580159061082057508080602001905181019061081e91906108c5565b155b1561083e576040516312171d8360e31b815260040160405180910390fd5b50505050565b6000806040838503121561085757600080fd5b50508035926020909101359150565b60006020828403121561087857600080fd5b81356001600160a01b038116811461088f57600080fd5b9392505050565b6000825160005b818110156108b7576020818601810151858301520161089d565b506000920191825250919050565b6000602082840312156108d757600080fd5b8151801515811461088f57600080fd5b634e487b7160e01b600052601160045260246000fd5b81810381811115610910576109106108e7565b92915050565b8082028115828204841417610910576109106108e7565b60008261094a57634e487b7160e01b600052601260045260246000fd5b500490565b80820180821115610910576109106108e7565b60006020828403121561097457600080fd5b505191905056fea164736f6c634300081c000a",
+ "source": "// SPDX-License-Identifier: MIT\npragma solidity 0.8.28;\n\n/// @title PromisPay\n/// @notice Takes payment in one token and splits it on the spot: a fixed share is burned, the rest goes to the reserve wallet.\n/// @dev Design rules, each covered by tests:\n///  - Nothing stays in the contract. Every payment is forwarded in the same transaction.\n///  - The burn share is set once at deployment and can never be changed.\n///  - \"Burned\" means sent to 0x...dEaD, an address nobody controls. It works for any ERC-20, including tokens without a burn function.\n///  - The owner can only change where the reserve share goes. The owner cannot redirect the burn share.\n///  - `ref` ties a payment to an account off chain. It has no effect on where funds go.\n///  - No immutables: the runtime bytecode is identical for every deployment and can be verified byte for byte.\ncontract PromisPay {\n    address public constant BURN = 0x000000000000000000000000000000000000dEaD;\n    uint256 public constant BPS = 10_000;\n\n    address public owner;\n    address public pendingOwner;\n    address public token;\n    address public reserve;\n    uint256 public burnBps;\n\n    uint256 public totalReceived;\n    uint256 public totalBurned;\n    uint256 private _entered = 1;\n\n    event Paid(address indexed payer, bytes32 indexed ref, uint256 received, uint256 burned, uint256 toReserve);\n    event ReserveChanged(address indexed from, address indexed to);\n    event OwnershipTransferStarted(address indexed from, address indexed to);\n    event OwnershipTransferred(address indexed from, address indexed to);\n\n    error NotOwner();\n    error Reentrancy();\n    error ZeroAmount();\n    error ZeroAddress();\n    error BadBps();\n    error TransferFailed();\n\n    modifier onlyOwner() {\n        if (msg.sender != owner) revert NotOwner();\n        _;\n    }\n\n    constructor(address token_, address reserve_, uint256 burnBps_, address owner_) {\n        if (token_ == address(0) || reserve_ == address(0) || owner_ == address(0)) revert ZeroAddress();\n        if (burnBps_ > BPS) revert BadBps();\n        token = token_;\n        reserve = reserve_;\n        burnBps = burnBps_;\n        owner = owner_;\n        emit OwnershipTransferred(address(0), owner_);\n    }\n\n    /// @notice Pay `amount` tokens. The caller must have approved this contract for at least `amount`.\n    function pay(uint256 amount, bytes32 ref) external {\n        if (_entered != 1) revert Reentrancy();\n        _entered = 2;\n        if (amount == 0) revert ZeroAmount();\n        uint256 before = _balance();\n        (bool ok, bytes memory data) = token.call(abi.encodeWithSelector(0x23b872dd, msg.sender, address(this), amount));\n        if (!ok || (data.length != 0 && !abi.decode(data, (bool))) || token.code.length == 0) revert TransferFailed();\n        uint256 received = _balance() - before; // what actually arrived, so fee on transfer tokens are counted honestly\n        if (received == 0) revert ZeroAmount();\n        uint256 burned = (received * burnBps) / BPS;\n        uint256 toReserve = received - burned;\n        totalReceived += received;\n        totalBurned += burned;\n        if (burned != 0) _push(BURN, burned);\n        if (toReserve != 0) _push(reserve, toReserve);\n        emit Paid(msg.sender, ref, received, burned, toReserve);\n        _entered = 1;\n    }\n\n    /// @notice Tokens sent here by mistake (not through pay) are forwarded to the reserve. Payments never wait here.\n    function flush() external onlyOwner {\n        uint256 bal = _balance();\n        if (bal == 0) revert ZeroAmount();\n        _push(reserve, bal);\n    }\n\n    function setReserve(address newReserve) external onlyOwner {\n        if (newReserve == address(0)) revert ZeroAddress();\n        emit ReserveChanged(reserve, newReserve);\n        reserve = newReserve;\n    }\n\n    function transferOwnership(address newOwner) external onlyOwner {\n        pendingOwner = newOwner;\n        emit OwnershipTransferStarted(owner, newOwner);\n    }\n\n    function acceptOwnership() external {\n        if (msg.sender != pendingOwner) revert NotOwner();\n        emit OwnershipTransferred(owner, msg.sender);\n        owner = msg.sender;\n        pendingOwner = address(0);\n    }\n\n    function _balance() private view returns (uint256) {\n        (bool ok, bytes memory data) = token.staticcall(abi.encodeWithSelector(0x70a08231, address(this)));\n        if (!ok || data.length < 32) revert TransferFailed();\n        return abi.decode(data, (uint256));\n    }\n\n    function _push(address to, uint256 amount) private {\n        (bool ok, bytes memory data) = token.call(abi.encodeWithSelector(0xa9059cbb, to, amount));\n        if (!ok || (data.length != 0 && !abi.decode(data, (bool)))) revert TransferFailed();\n    }\n}\n"
+}

@@ -1,0 +1,20 @@
+// Shoulder view with a gun: where the gun points against where the shot goes, what a hit does to the hero's look, and how far the feet float on slopes.
+export default async ({ p, sleep, shot }) => { await sleep(Number(process.env.W || 24000));
+  const a = await p.evaluate(() => { localStorage.clear(); document.querySelector(".pg-over button")?.click(); const g = game, P = g.player, T = g.THREE, run = (n, dt = 1 / 60) => { for (let i = 0; i < n; i++) g.step(dt); }; run(10); P.invuln = 1e9; for (const m of g.monsters) { m.def.aggro = 0; }
+    const b = {}; g.body.group.traverse((o) => { if (o.isBone) b[o.name] = o; });
+    const mats = []; g.body.group.traverse((o) => { if (o.isMesh) for (const m of [].concat(o.material)) mats.push({ t: m.type, tr: m.transparent, op: m.opacity, em: !!m.emissiveMap, at: m.alphaTest, side: m.side, dw: m.depthWrite, map: !!m.map }); });
+    g.teleport(g.world.spawn.x + 0.5, g.world.spawn.z + 5); g.look.yaw = 0.4; g.look.pitch = 0.0; run(20);
+    const gunDir = () => { const v = new T.Vector3(0, 0, 1).applyQuaternion(b.hand_r.getWorldQuaternion(new T.Quaternion())); return v; };
+    const cam = () => { const v = new T.Vector3(); g.camera.getWorldDirection(v); return v; };
+    const ang = () => { const a = g.body.aimAt; if (!a) return 'none'; const tp = g.body.tip.getWorldPosition(new T.Vector3()); return +(gunDir().angleTo(a.clone().sub(tp)) * 57.3).toFixed(1); };
+    const out = { gen: g.body.group.children.length, mats: mats.slice(0, 4), standAngle: ang() };
+    g.look.pitch = 0.4; run(10); out.upAngle = ang(); g.look.pitch = -0.3; run(10); out.downAngle = ang(); g.look.pitch = 0;
+    window.dispatchEvent(new KeyboardEvent("keydown", { code: "KeyD" })); run(20); out.strafeAngle = ang(); window.dispatchEvent(new KeyboardEvent("keydown", { code: "ShiftLeft" })); window.dispatchEvent(new KeyboardEvent("keydown", { code: "KeyW" })); run(30); out.sprintAim = String(g.body.aimAt); window.dispatchEvent(new KeyboardEvent("keyup", { code: "ShiftLeft" })); window.dispatchEvent(new KeyboardEvent("keyup", { code: "KeyW" })); window.dispatchEvent(new KeyboardEvent("keyup", { code: "KeyD" }));
+    // slopes: how far the drawn feet are above the ground under the middle of the body
+    let worst = 0, n = 0; const gaps = [], bad = []; const w = g.world; for (let t = 0; t < 4000 && n < 60; t++) { const x = 20 + Math.random() * (w.N - 40), z = 20 + Math.random() * (w.N - 40), y = w.ground(x, z, 200); if (y < w.seaY + 0.3) continue; const s = Math.abs(w.ground(x + 0.5, z, 200) - w.ground(x - 0.5, z, 200)) + Math.abs(w.ground(x, z + 0.5, 200) - w.ground(x, z - 0.5, 200)); if (s < 0.3 || s > 1.4) continue; g.teleport(x, z); run(30); if (!P.onGround) continue; const gap = g.body.group.position.y - w.ground(P.x, P.z, P.y + 0.5); gaps.push(+gap.toFixed(2)); if (gap > 0.5) bad.push({ x: +P.x.toFixed(2), z: +P.z.toFixed(2), y: +P.y.toFixed(2), c: +w.ground(P.x, P.z, P.y + 0.3).toFixed(2), H: +w.H(P.x, P.z).toFixed(2), k: [[-1,-1],[1,-1],[-1,1],[1,1]].map(([a, b]) => +w.ground(P.x + a * 0.28, P.z + b * 0.28, P.y + 0.3).toFixed(2)), sink: +(P.y - g.body.group.position.y).toFixed(2) }); if (gap > worst) worst = gap; n++; }
+    gaps.sort((a, b) => a - b); out.slopeGap = +worst.toFixed(2); out.gaps = gaps.filter((_, i) => i % 6 === 0).concat(gaps.slice(-4)); out.slopes = n; out.bad = bad; return out; });
+  console.log("QUIRKS " + JSON.stringify(a));
+  await p.evaluate(() => { const g = game; g.teleport(g.world.spawn.x + 0.5, g.world.spawn.z + 5); g.look.yaw = 0.4; g.look.pitch = 0; for (let i = 0; i < 20; i++) g.step(1 / 60); }); await sleep(800); await shot("q-stand");
+  await p.evaluate(() => { const g = game, P = g.player; P.invuln = 0; g.hurtPlayer(1); P.invuln = 1e9; g.step(1 / 60); g.step(1 / 60); }); await sleep(60); await shot("q-hurt");
+  await p.evaluate(() => { for (let i = 0; i < 30; i++) game.step(1 / 60); window.dispatchEvent(new KeyboardEvent("keydown", { code: "KeyW" })); window.dispatchEvent(new KeyboardEvent("keydown", { code: "ShiftLeft" })); for (let i = 0; i < 40; i++) game.step(1 / 60); }); await sleep(300); await shot("q-run");
+};

@@ -1,0 +1,25 @@
+Sounds and music for Promis games. Every file here is CC0 1.0 (public domain): no attribution is required, it is given anyway.
+Made by scripts/make-sounds.py: trimmed, made mono (effects), set to one level and written as mp3.
+
+From OpenGameArt.org, each page checked for CC0 (some also offer other licenses; CC0 is the one used):
+  80 CC0 RPG SFX (rubberduck)                         opengameart.org/content/80-cc0-rpg-sfx
+  20 Sword Sound Effects, attacks and clashes (StarNinjas)  opengameart.org/content/20-sword-sound-effects-attacks-and-clashes
+  10 Impact/Shield Blocks (StarNinjas)                opengameart.org/content/10-impactshield-blocks
+  Fantozzi's Footsteps (Fantozzi)                     opengameart.org/content/fantozzis-footsteps-grasssand-stone
+  Footsteps: leather, cloth, armor                    opengameart.org/content/footsteps-leather-cloth-armor
+  75 CC0 breaking / falling / hit SFX (rubberduck)    opengameart.org/content/75-cc0-breaking-falling-hit-sfx
+  150 Combat Sound Effects (a CC0 collection; its LICENSES.txt credits Kenney, CoMiGo, Kronbits, lentikula and others, all CC0)
+                                                      opengameart.org/content/150-combat-sound-effects
+  Swishes Sound Pack                                  opengameart.org/content/swishes-sound-pack
+  Magic Spell SFX                                     opengameart.org/content/magic-spell-sfx
+  RPG Sound Pack (artisticdude)                       opengameart.org/content/rpg-sound-pack
+  Two whimsical RPG themes: overworld.mp3, town.mp3   opengameart.org/content/2-whimsical-rpg-themes
+  Battle Theme A: battle.mp3                          opengameart.org/content/battle-theme-a
+  Fast fight battle music (looped): action.mp3        opengameart.org/content/fast-fight-battle-music-looped
+  Creepy Forest: dark.mp3                             opengameart.org/content/creepy-forest-f
+  Dungeon ambience: dungeon.mp3                       opengameart.org/content/dungeon-ambience
+  Happy adventure loop: adventure.mp3                 opengameart.org/content/happy-adventure-loop
+  Crystal Cave (song18): crystal.mp3                  opengameart.org/content/crystal-cave-song18
+  Outdoor ambience loop: amb_day.mp3                  opengameart.org/content/amb-outside-1
+  Crickets ambient loop: amb_night.mp3                opengameart.org/content/crickets-ambient-noise-loopable
+  Loopable dungeon ambience: amb_cave.mp3             opengameart.org/content/loopable-dungeon-ambience

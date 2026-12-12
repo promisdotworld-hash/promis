@@ -1,0 +1,213 @@
+/* PROMIS_3D {"style":{"world":"bright low-poly floating isles in a sunny sky, toy-box cheerful","palette":"sky blue, white, warm wood, one tomato red accent","materials":"matte painted plastic, soft wood, pale stone, glowing glass","shapes":"chunky rounded low-poly forms with big simple silhouettes","light":"warm daylight, red portal glow, soft cyan crystal light"},"models":[{"id":"hero","kind":"character","hero":true,"subject":"a young portal-walker in a white hooded tunic with a tomato red scarf, tan boots, short brown hair, small satchel"},{"id":"slime","kind":"creature","rig":"blob","subject":"a cheerful round jelly slime in sky blue with two big shiny eyes"},{"id":"moth","kind":"creature","rig":"wing","subject":"a fat fuzzy cream moth with big soft wings and tiny red-tipped antennae"},{"id":"crawler","kind":"creature","rig":"crawler","subject":"a chunky eight-legged orange crawler with a round shell and dot eyes"},{"id":"sprite","kind":"creature","rig":"biped","subject":"a small mischievous sprite with pointy ears, red skin and a leafy tuft"},{"id":"brute","kind":"creature","rig":"biped","subject":"a big stone-skinned brute with mossy shoulders, a small head and huge fists"},{"id":"boss-meadow","kind":"creature","rig":"biped","subject":"a giant rooted treant guardian with a crown of red flowers and glowing green eyes"},{"id":"boss-dune","kind":"creature","rig":"crawler","subject":"a giant sand scorpion with sandstone armor plates and a golden stinger"},{"id":"boss-frost","kind":"creature","rig":"biped","subject":"a giant ice golem with blue crystal spikes, white fur shoulders and a cold glowing chest"},{"id":"elder","kind":"character","subject":"an old village elder in a cream robe with a long white beard and a wooden staff"},{"id":"smith","kind":"character","subject":"a stocky blacksmith with a leather apron, red headband and big forearms"},{"id":"merchant","kind":"character","subject":"a cheerful trader in a yellow coat and wide hat carrying a big backpack"},{"id":"scout","kind":"character","subject":"a lean scout in a green cloak with a feather cap and a spyglass"},{"id":"child","kind":"character","subject":"a small village kid in a blue tunic and red cap holding a kite"},{"id":"mage","kind":"character","subject":"a frost mage in a pale blue robe with a tall hat and silver beads"},{"id":"house","kind":"building","subject":"a small cozy low-poly cottage with white walls, a tomato red roof, a round door and a chimney"},{"id":"tower","kind":"building","subject":"a tall round stone watchtower with a conical red roof and arched windows"},{"id":"ruins","kind":"building","subject":"a ring of broken pale stone pillars and one standing arch overgrown with vines"},{"id":"tent","kind":"building","subject":"a striped red and white camp tent with a small flag"},{"id":"tree","kind":"nature","subject":"a chunky round low-poly tree with a brown trunk and a bright green puffy crown"},{"id":"rock","kind":"nature","subject":"a smooth grey low-poly boulder with a flat top"},{"id":"bush","kind":"nature","subject":"a round low-poly flowering bush with tiny red flowers"},{"id":"crate","kind":"prop","subject":"a small wooden crate with a rope handle and a painted red ring"},{"id":"lantern","kind":"prop","subject":"a hanging brass lantern on a short post with a warm glowing bulb"},{"id":"wall","kind":"prop","subject":"a short piece of pale stone wall with a rounded cap"}]} */
+import { createGame } from "./promis-game.js";
+
+const m = (id, h) => ({ url: `assets/3d/${id}.glb`, height: h });
+
+const game = createGame({
+  mount: "#game",
+  title: "Pellora",
+  tagline: "Repair the Ring. One world at a time.",
+  seed: 64,
+  style: "adventure",
+  art: "toon",
+  theme: { accent: "#E8412C", panel: "#FFFFFF", text: "#0E2238", font: "'Onest', sans-serif", hud: "modern" },
+  world: {
+    size: 176, relief: 0.9, time: "day", look: "isles", climate: "meadow", dress: false,
+    sky: ["#7EC3FF", "#EAF5FF"], particles: "petals", kit: "planks",
+    map: { shape: "isles", relief: "rolling", rivers: 0 },
+    biomes: [
+      { id: "meadow", name: "Meadow Isle", ground: "#8BD36B", accent: "#5DB84A", cliff: "#B9A98A", trees: "none", density: 1, rocks: 0 },
+      { id: "dune", name: "Dune Isle", ground: "#F0CF8A", accent: "#D9A441", cliff: "#C08A4E", trees: "none", density: 0.6, rocks: 0 },
+      { id: "frost", name: "Frost Isle", ground: "#E4F2FA", accent: "#A9D8F0", cliff: "#8FB6CC", trees: "none", density: 0.8, rocks: 0 }
+    ],
+    landmarks: [
+      { id: "village", type: "village", name: "Brightfield", biome: "meadow", at: [-0.48, -0.42], plaza: "square", size: 11, empty: true },
+      { id: "shrine", type: "shrine", name: "Ring Shrine", biome: "meadow", at: [0, 0], rise: 3, empty: true },
+      { id: "ruins", type: "ruins", name: "Old Gate Ruins", biome: "dune", at: [0.45, -0.5], empty: true },
+      { id: "tower", type: "tower", name: "Sky Watch", biome: "frost", at: [0.57, 0.36], rise: 5, empty: true },
+      { id: "camp", type: "camp", name: "Scout Camp", biome: "dune", at: [-0.3, 0.52], empty: true },
+      { id: "arena", type: "arena", name: "Guardian Arena", biome: "meadow", at: [-0.58, 0.4], rise: -1, empty: true },
+      { id: "gate", type: "portal", name: "Ring Gate", biome: "frost", at: [0.38, 0.6], rise: 2, empty: true }
+    ],
+    paths: [
+      { from: "village", to: "shrine", width: 3, bend: 0.2 },
+      { from: "shrine", to: "ruins", width: 3, bend: -0.2 },
+      { from: "shrine", to: "tower", width: 3, bend: 0.15 },
+      { from: "village", to: "camp", width: 3, bend: -0.25 },
+      { from: "village", to: "arena", width: 3, bend: 0.3 },
+      { from: "tower", to: "gate", width: 3, bend: 0.1 }
+    ],
+    scenery: [
+      { model: "assets/3d/house.glb", at: "village", x: -8, z: -6, yaw: 0.6, height: 5 },
+      { model: "assets/3d/house.glb", at: "village", x: 8, z: -6, yaw: -0.6, height: 5 },
+      { model: "assets/3d/house.glb", at: "village", x: -9, z: 6, yaw: 2.4, height: 5 },
+      { model: "assets/3d/house.glb", at: "village", x: 9, z: 6, yaw: -2.4, height: 5 },
+      { model: "assets/3d/house.glb", at: "village", x: 0, z: -11, yaw: 0, height: 6 },
+      { model: "assets/3d/lantern.glb", at: "village", x: -3, z: 2, height: 2.4, solid: false },
+      { model: "assets/3d/lantern.glb", at: "village", x: 3, z: 2, height: 2.4, solid: false },
+      { model: "assets/3d/crate.glb", at: "village", x: -5, z: 9, height: 1, yaw: 0.3 },
+      { model: "assets/3d/crate.glb", at: "village", x: 5, z: 9, height: 1, yaw: -0.4 },
+      { model: "assets/3d/wall.glb", at: "village", x: -13, z: 0, yaw: 1.57, height: 1.6 },
+      { model: "assets/3d/wall.glb", at: "village", x: 13, z: 0, yaw: 1.57, height: 1.6 },
+      { model: "assets/3d/ruins.glb", at: "shrine", x: 0, z: 0, height: 6 },
+      { model: "assets/3d/lantern.glb", at: "shrine", x: -4, z: 4, height: 2.4, solid: false },
+      { model: "assets/3d/lantern.glb", at: "shrine", x: 4, z: 4, height: 2.4, solid: false },
+      { model: "assets/3d/rock.glb", at: "shrine", x: -6, z: -3, height: 1.6 },
+      { model: "assets/3d/ruins.glb", at: "ruins", x: 0, z: 0, height: 7 },
+      { model: "assets/3d/wall.glb", at: "ruins", x: -7, z: 2, yaw: 0.4, height: 1.8 },
+      { model: "assets/3d/wall.glb", at: "ruins", x: 7, z: -2, yaw: -0.5, height: 1.8 },
+      { model: "assets/3d/wall.glb", at: "ruins", x: 2, z: 8, yaw: 1.4, height: 1.8 },
+      { model: "assets/3d/rock.glb", at: "ruins", x: -5, z: -7, height: 2 },
+      { model: "assets/3d/rock.glb", at: "ruins", x: 8, z: 6, height: 1.8 },
+      { model: "assets/3d/tower.glb", at: "tower", x: 0, z: 0, height: 13 },
+      { model: "assets/3d/wall.glb", at: "tower", x: -7, z: 4, yaw: 0.2, height: 1.8 },
+      { model: "assets/3d/wall.glb", at: "tower", x: 7, z: 4, yaw: -0.2, height: 1.8 },
+      { model: "assets/3d/rock.glb", at: "tower", x: 5, z: -6, height: 2.2 },
+      { model: "assets/3d/lantern.glb", at: "tower", x: -3, z: 5, height: 2.4, solid: false },
+      { model: "assets/3d/tent.glb", at: "camp", x: -5, z: 0, yaw: 0.5, height: 4 },
+      { model: "assets/3d/tent.glb", at: "camp", x: 5, z: 1, yaw: -0.7, height: 4 },
+      { model: "assets/3d/tent.glb", at: "camp", x: 0, z: -6, yaw: 0, height: 4 },
+      { model: "assets/3d/crate.glb", at: "camp", x: 0, z: 4, height: 1 },
+      { model: "assets/3d/crate.glb", at: "camp", x: 2, z: 5, height: 1, yaw: 0.8 },
+      { model: "assets/3d/rock.glb", at: "camp", x: -8, z: 7, height: 1.8 },
+      { model: "assets/3d/wall.glb", at: "arena", x: -9, z: 0, yaw: 1.57, height: 2 },
+      { model: "assets/3d/wall.glb", at: "arena", x: 9, z: 0, yaw: 1.57, height: 2 },
+      { model: "assets/3d/wall.glb", at: "arena", x: 0, z: -9, height: 2 },
+      { model: "assets/3d/wall.glb", at: "arena", x: 0, z: 9, height: 2 },
+      { model: "assets/3d/rock.glb", at: "arena", x: -4, z: -4, height: 2 },
+      { model: "assets/3d/rock.glb", at: "arena", x: 4, z: 4, height: 2 },
+      { model: "assets/3d/ruins.glb", at: "gate", x: 0, z: -5, height: 6 },
+      { model: "assets/3d/lantern.glb", at: "gate", x: -4, z: 2, height: 2.4, solid: false },
+      { model: "assets/3d/lantern.glb", at: "gate", x: 4, z: 2, height: 2.4, solid: false },
+      { model: "assets/3d/rock.glb", at: "gate", x: 7, z: 5, height: 2 }
+    ],
+    scatter: [
+      { model: "assets/3d/tree.glb", count: 70, height: 6, solid: true, biome: "meadow" },
+      { model: "assets/3d/tree.glb", count: 18, height: 5, solid: true, biome: "frost" },
+      { model: "assets/3d/rock.glb", count: 40, height: 1.8, solid: true },
+      { model: "assets/3d/bush.glb", count: 36, height: 1.2, solid: false }
+    ],
+    portals: [
+      { at: "gate", x: 0, z: 0, to: "play.html", name: "Ring portal", color: "#E8412C", need: "q_meadow_boss" }
+    ],
+    pickups: [
+      { model: "assets/3d/crate.glb", at: "village", x: 4, z: -2, kind: "pick", item: "potion", count: 2 },
+      { model: "assets/3d/crate.glb", at: "village", x: -4, z: -2, kind: "pick", item: "potion", count: 1 },
+      { model: "assets/3d/crate.glb", at: "shrine", x: 3, z: -4, kind: "chest", item: "scarf", count: 1 },
+      { model: "assets/3d/crate.glb", at: "ruins", x: 3, z: 3, kind: "chest", item: "charm", count: 1, gold: 20 },
+      { model: "assets/3d/crate.glb", at: "ruins", x: -3, z: -4, kind: "pick", item: "petal", count: 2 },
+      { model: "assets/3d/crate.glb", at: "ruins", x: 6, z: 0, kind: "pick", item: "sandglass", count: 2 },
+      { model: "assets/3d/crate.glb", at: "tower", x: 3, z: 3, kind: "chest", item: "frostplate", count: 1 },
+      { model: "assets/3d/crate.glb", at: "tower", x: -4, z: -2, kind: "pick", item: "shard", count: 2 },
+      { model: "assets/3d/crate.glb", at: "camp", x: -2, z: 3, kind: "pick", item: "key", count: 1 },
+      { model: "assets/3d/crate.glb", at: "camp", x: 3, z: 5, kind: "pick", item: "potion", count: 2 },
+      { model: "assets/3d/crate.glb", at: "camp", x: 6, z: -3, kind: "pick", item: "sandglass", count: 1 },
+      { model: "assets/3d/crate.glb", at: "arena", x: 6, z: 2, kind: "pick", item: "potion", count: 1 },
+      { model: "assets/3d/crate.glb", at: "arena", x: -6, z: -3, kind: "pick", item: "petal", count: 2 },
+      { model: "assets/3d/crate.glb", at: "gate", x: 4, z: 4, kind: "chest", item: "charm", count: 1, gold: 40 },
+      { model: "assets/3d/crate.glb", at: "gate", x: -4, z: 4, kind: "pick", item: "shard", count: 2 },
+      { model: "assets/3d/crate.glb", at: "shrine", x: -3, z: 5, kind: "pick", item: "petal", count: 2 },
+      { model: "assets/3d/crate.glb", at: "village", x: 0, z: 8, kind: "pick", item: "key", count: 1 },
+      { model: "assets/3d/crate.glb", at: "tower", x: 6, z: -4, kind: "pick", item: "shard", count: 1 },
+      { model: "assets/3d/crate.glb", at: "camp", x: -6, z: -2, kind: "pick", item: "petal", count: 1 },
+      { model: "assets/3d/crate.glb", at: "arena", x: 0, z: 5, kind: "pick", item: "potion", count: 1 },
+      { model: "assets/3d/crate.glb", at: "ruins", x: -6, z: 5, kind: "pick", item: "key", count: 1 },
+      { model: "assets/3d/crate.glb", at: "gate", x: 0, z: 6, kind: "pick", item: "potion", count: 2 },
+      { model: "assets/3d/crate.glb", at: "shrine", x: 5, z: 0, kind: "pick", item: "shard", count: 1 }
+    ],
+    rooms: [
+      { name: "Elder's Cottage", door: "assets/3d/house.glb", w: 8, d: 8, floor: "#C9A46B", wall: "#FFFFFF", items: [{ model: "assets/3d/crate.glb", x: -2, z: -2, height: 1 }, { model: "assets/3d/lantern.glb", x: 2, z: -2, height: 2 }] },
+      { name: "Smithy", door: "assets/3d/house.glb", w: 8, d: 8, floor: "#8A7A6A", wall: "#EAF5FF", items: [{ model: "assets/3d/crate.glb", x: 2, z: -2, height: 1 }] },
+      { name: "Scout Tent", door: "assets/3d/tent.glb", w: 7, d: 7, floor: "#D9B88A", wall: "#F4E3E0", items: [{ model: "assets/3d/crate.glb", x: -2, z: -1, height: 1 }] }
+    ]
+  },
+  player: {
+    name: "Wren", model: m("hero", 1.7), hp: 110, mp: 60, speed: 6, weapon: "hatchet",
+    colors: { skin: "#F2C9A0", body: "#FFFFFF", legs: "#8A6A4A", hair: "#5A3A22" },
+    features: ["hood"],
+    moves: ["dodge", "double", "slam"],
+    skills: ["strike", "spin", "wave", "leap", "shield", "heal"],
+    items: { potion: 3 }
+  },
+  weapons: {
+    hatchet: { name: "Hatchet", kind: "axe", damage: 15, speed: 2.2, range: 3, arc: 120, color: "#B5651D", desc: "A trusty starter." },
+    shortblade: { name: "Short Blade", kind: "sword", damage: 19, speed: 2.2, range: 3, arc: 120, color: "#C9D6E2", value: 60, desc: "Quick and light." },
+    longbow: { name: "Longbow", kind: "bow", damage: 17, speed: 1.2, range: 22, color: "#8A5A2B", value: 90, desc: "Hit from afar." },
+    glowstaff: { name: "Glow Staff", kind: "staff", damage: 22, speed: 1, range: 18, cost: 5, color: "#6FE3FF", value: 140, desc: "Fires cyan bolts." },
+    greatblade: { name: "Great Blade", kind: "sword", damage: 27, speed: 1.6, range: 3.4, arc: 120, color: "#E8412C", value: 220, desc: "Slow and heavy." },
+    lance: { name: "Skylance", kind: "spear", damage: 30, speed: 1.8, range: 4, arc: 100, color: "#FFD54A", value: 300, desc: "Long reach, big hit." }
+  },
+  skills: {
+    strike: { name: "Hard Strike", kind: "strike", power: 2, cost: 8, cooldown: 4, color: "#E8412C", level: 1, desc: "A heavy blow." },
+    spin: { name: "Whirl", kind: "spin", power: 1.2, cost: 12, cooldown: 7, radius: 4, color: "#FFFFFF", level: 1, desc: "Spin and hit all around." },
+    wave: { name: "Gust Wave", kind: "wave", power: 1.5, cost: 14, cooldown: 8, radius: 10, color: "#7EC3FF", level: 2, desc: "A shockwave that shoves foes." },
+    leap: { name: "Sky Leap", kind: "leap", power: 2, cost: 15, cooldown: 10, radius: 4, color: "#FFD54A", level: 3, desc: "Jump onto a foe." },
+    shield: { name: "Bubble Guard", kind: "shield", power: 0.6, cost: 14, cooldown: 16, duration: 6, color: "#6FE3FF", level: 4, desc: "Soak up damage." },
+    heal: { name: "Warm Light", kind: "heal", power: 45, cost: 18, cooldown: 14, color: "#7BE07B", level: 2, desc: "Restore health." }
+  },
+  items: {
+    potion: { name: "Red Potion", kind: "potion", heal: 45, color: "#E8412C", value: 15, desc: "Heals 45." },
+    petal: { name: "Sky Petal", kind: "material", color: "#FF9DB5", value: 6 },
+    sandglass: { name: "Sandglass", kind: "material", color: "#F0CF8A", value: 9 },
+    shard: { name: "Frost Shard", kind: "material", color: "#9AD8F5", value: 12 },
+    key: { name: "Brass Key", kind: "key", color: "#FFD54A", value: 0, desc: "Opens a gate." },
+    scarf: { name: "Red Scarf", kind: "armor", defense: 3, hp: 10, color: "#E8412C", value: 40 },
+    frostplate: { name: "Frost Plate", kind: "armor", defense: 6, hp: 25, color: "#9AD8F5", value: 120 },
+    charm: { name: "Luck Charm", kind: "trinket", damage: 3, color: "#FFD54A", value: 80, desc: "A little extra bite." }
+  },
+  monsters: {
+    slime: { name: "Jelly Slime", shape: "slime", model: m("slime", 1), colors: { body: "#6FC8FF", eyes: "#FFFFFF" }, hp: 20, damage: 6, speed: 3, aggro: 9, xp: 12, gold: [1, 4], level: 1, biome: "meadow", count: 10, loot: [{ item: "potion", chance: 0.2 }, { item: "petal", chance: 0.4 }] },
+    moth: { name: "Fluff Moth", shape: "bat", model: m("moth", 1), colors: { body: "#F3E6C8", eyes: "#E8412C" }, hp: 30, damage: 8, speed: 4.5, aggro: 12, xp: 16, gold: [2, 6], level: 2, biome: ["meadow", "dune"], count: 12, loot: [{ item: "petal", chance: 0.5 }] },
+    crawler: { name: "Shell Crawler", shape: "spider", model: m("crawler", 1), colors: { body: "#E88A3C", eyes: "#0E2238" }, hp: 45, damage: 11, speed: 4, aggro: 10, xp: 22, gold: [3, 8], level: 3, biome: "dune", count: 10, loot: [{ item: "sandglass", chance: 0.5 }] },
+    sprite: { name: "Red Sprite", shape: "imp", model: m("sprite", 1.2), colors: { body: "#E8412C", eyes: "#FFE866" }, hp: 60, damage: 14, speed: 4.2, aggro: 13, attack: "ranged", projectile: "#FF6A3C", xp: 30, gold: [4, 10], level: 4, biome: ["dune", "frost"], count: 12, loot: [{ item: "shard", chance: 0.4 }, { item: "potion", chance: 0.2 }] },
+    brute: { name: "Stone Brute", shape: "brute", model: m("brute", 2.6), colors: { body: "#8E9BA6", eyes: "#E8412C" }, hp: 120, damage: 22, speed: 3, aggro: 11, xp: 80, gold: [10, 25], level: 5, biome: ["frost", "dune"], count: 3, loot: [{ item: "frostplate", chance: 0.3 }, { item: "charm", chance: 0.3 }] },
+    treant: { name: "Old Rootheart", shape: "brute", model: m("boss-meadow", 4.5), colors: { body: "#5A8A3A", eyes: "#7BFF7B" }, scale: 1.4, hp: 400, damage: 18, speed: 3.2, aggro: 16, xp: 250, gold: [60, 90], level: 3, boss: true, biome: "meadow", count: 1, loot: [{ item: "key", chance: 1 }, { item: "shortblade", chance: 1 }] },
+    scorpion: { name: "Gilt Stinger", shape: "spider", model: m("boss-dune", 4), colors: { body: "#D9A441", eyes: "#E8412C" }, scale: 1.6, hp: 700, damage: 26, speed: 3.8, aggro: 16, effect: "poison", xp: 450, gold: [90, 140], level: 6, boss: true, biome: "dune", count: 1, loot: [{ item: "key", chance: 1 }, { item: "greatblade", chance: 1 }] },
+    golem: { name: "Rime Colossus", shape: "brute", model: m("boss-frost", 5), colors: { body: "#A9D8F0", eyes: "#FFFFFF" }, scale: 1.6, hp: 1100, damage: 34, speed: 3.4, aggro: 18, effect: "freeze", xp: 800, gold: [150, 220], level: 9, boss: true, biome: "frost", count: 1, loot: [{ item: "key", chance: 1 }, { item: "lance", chance: 1 }] }
+  },
+  npcs: [
+    { name: "Elder Moss", role: "Elder", at: "village", model: m("elder", 1.7), colors: { body: "#F4E8D0", skin: "#E8C39A", hair: "#FFFFFF" }, features: ["beard", "robe"], lines: ["The Ring is broken, young walker.", "Each world holds a boss with a portal key."], quests: ["q_slimes", "q_meadow_boss"] },
+    { name: "Hob the Smith", role: "Smith", at: "village", model: m("smith", 1.7), colors: { body: "#8A5A2B", skin: "#E0A878" }, lines: ["Bring me good materials."], quests: ["q_petals"], sells: [{ item: "shortblade", price: 60 }, { item: "greatblade", price: 220 }] },
+    { name: "Pip the Trader", role: "Trader", at: "village", model: m("merchant", 1.7), colors: { body: "#F2C94C", skin: "#F2C9A0" }, features: ["hat"], lines: ["Potions, bows, staffs!"], sells: [{ item: "potion", price: 15 }, { item: "longbow", price: 90 }, { item: "glowstaff", price: 140 }, { item: "lance", price: 300 }] },
+    { name: "Ferna the Scout", role: "Scout", at: "camp", model: m("scout", 1.7), colors: { body: "#4F9A5A", skin: "#E0A878" }, features: ["hood"], lines: ["Dunes ahead. Mind the crawlers."], quests: ["q_crawlers", "q_escort", "q_dune_boss"] },
+    { name: "Tiko", role: "Kid", at: "village", model: m("child", 1.2), colors: { body: "#4A8FE8", skin: "#F2C9A0" }, features: ["hat"], lines: ["I lost my kite near the shrine!"], quests: ["q_kite", "q_deliver"] },
+    { name: "Mage Elsa", role: "Frost Mage", at: "tower", model: m("mage", 1.7), colors: { body: "#BFE3F7", skin: "#F2D4BC", hair: "#FFFFFF" }, features: ["hat", "robe"], lines: ["The cold keeps the last portal."], quests: ["q_shards", "q_keys", "q_frost_boss"] }
+  ],
+  quests: {
+    q_slimes: { title: "Jelly Trouble", text: "Pop 5 jelly slimes near Brightfield.", kill: { monster: "slime", count: 5 }, reward: { xp: 40, gold: 20, item: "potion" }, next: "q_kite" },
+    q_kite: { title: "Tiko's Kite", text: "Find 2 sky petals to patch the kite.", collect: { item: "petal", count: 2 }, reward: { xp: 40, gold: 15 }, next: "q_petals" },
+    q_petals: { title: "Petals for Hob", text: "Bring 4 sky petals to the smith.", collect: { item: "petal", count: 4 }, reward: { xp: 60, gold: 30, item: "shortblade" } },
+    q_meadow_boss: { title: "Rootheart Falls", text: "Defeat Old Rootheart in the Guardian Arena.", kill: { monster: "treant", count: 1 }, reward: { xp: 200, gold: 80, item: "key" } },
+    q_crawlers: { title: "Shell Hunt", text: "Hunt 6 shell crawlers on Dune Isle.", kill: { monster: "crawler", count: 6 }, reward: { xp: 120, gold: 50 }, next: "q_escort" },
+    q_escort: { title: "Safe Passage", text: "Reach the Old Gate Ruins safely.", reach: "ruins", reward: { xp: 100, gold: 40 }, next: "q_deliver" },
+    q_deliver: { title: "Sand Delivery", text: "Bring 3 sandglasses to the camp.", collect: { item: "sandglass", count: 3 }, reward: { xp: 110, gold: 60, item: "charm" }, next: "q_dune_boss" },
+    q_dune_boss: { title: "Gilt Stinger", text: "Defeat the scorpion boss.", kill: { monster: "scorpion", count: 1 }, reward: { xp: 350, gold: 120 } },
+    q_shards: { title: "Frost Shards", text: "Collect 4 frost shards for the mage.", collect: { item: "shard", count: 4 }, reward: { xp: 180, gold: 80, item: "frostplate" }, next: "q_keys" },
+    q_keys: { title: "Key Hunt", text: "Find 3 brass keys across the isles.", collect: { item: "key", count: 3 }, reward: { xp: 200, gold: 100 }, next: "q_frost_boss" },
+    q_frost_boss: { title: "Rime Colossus", text: "Defeat the frost boss and restore the Ring.", kill: { monster: "golem", count: 1 }, reward: { xp: 600, gold: 250 } }
+  },
+  goal: { text: "Defeat the Rime Colossus and restore the Ring.", boss: "golem" },
+  music: { explore: "adventure", fight: "action", town: "town" }
+});
+
+if (game) {
+  const ensureWeapon = () => {
+    const p = game.player;
+    const w = game.config && game.config.weapons && game.config.weapons[p.weapon];
+    if (!w || !(w.damage >= 15)) {
+      p.weapon = "hatchet";
+    }
+  };
+  ensureWeapon();
+  game.on("start", ensureWeapon);
+  game.on("tick", () => {
+    if (!game.player.weapon) ensureWeapon();
+  });
+  game.on("kill", (def) => {
+    if (def.boss) game.say(`${def.name} falls! A portal key drops.`, true);
+  });
+  game.on("levelup", (lv) => {
+    game.player.hp = Math.min(game.player.hp + 8, 110 + lv * 8);
+    game.say(`Level ${lv}! +8 HP`, true);
+  });
+}

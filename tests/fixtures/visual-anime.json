@@ -1,0 +1,259 @@
+{
+ "style": {
+  "summary": "Stylized anime-influenced illustrated fantasy landscape with inked outlines, painterly flat-shaded colour and hazy atmospheric depth. A Japanese-inspired village sits by a turquoise lake among dense forest and craggy mountains.",
+  "attributes": {
+   "anime": 0.7,
+   "cartoon": 0.6,
+   "painterly": 0.5,
+   "cel-shaded": 0.5,
+   "cinematic": 0.5,
+   "cozy": 0.6,
+   "surreal": 0.2,
+   "comic": 0.3
+  },
+  "fidelity": "stylized",
+  "dimension": "2d",
+  "confidence": 0.85
+ },
+ "color": {
+  "primary": [
+   "#21392e",
+   "#3a513f",
+   "#5a6f4b"
+  ],
+  "secondary": [
+   "#9dc6c3",
+   "#7a7a64",
+   "#8fb04a"
+  ],
+  "accent": [
+   "#b32a26",
+   "#e9a0c8",
+   "#3fd0c0"
+  ],
+  "shadow": [
+   "#0e2522",
+   "#1b2f27"
+  ],
+  "highlight": [
+   "#e8e5d3",
+   "#f3e3b0",
+   "#ffffff"
+  ],
+  "fog": [
+   "#e8e5d3",
+   "#d7dccf"
+  ],
+  "sky": [
+   "#7fb4c0",
+   "#b9d6d0",
+   "#f1e2b5"
+  ],
+  "saturation": 0.321,
+  "contrast": 0.824,
+  "brightness": 0.436,
+  "temperature": "neutral",
+  "measured": [
+   {
+    "hex": "#e8e5d3",
+    "share": 0.173
+   },
+   {
+    "hex": "#21392e",
+    "share": 0.165
+   },
+   {
+    "hex": "#0e2522",
+    "share": 0.141
+   },
+   {
+    "hex": "#3a513f",
+    "share": 0.135
+   },
+   {
+    "hex": "#9dc6c3",
+    "share": 0.115
+   },
+   {
+    "hex": "#5a6f4b",
+    "share": 0.104
+   },
+   {
+    "hex": "#778a68",
+    "share": 0.099
+   },
+   {
+    "hex": "#a9ac80",
+    "share": 0.069
+   }
+  ]
+ },
+ "shape": {
+  "rounded": 0.5,
+  "chunky": 0.5,
+  "organic": 0.7,
+  "exaggeration": 0.6,
+  "detail": 0.7,
+  "edges": "outlined",
+  "notes": "Round puffy tree canopies, jagged exaggerated rock peaks, needle-like spires, steep curved red roofs with upturned eaves, winding cobblestone path with stone borders."
+ },
+ "materials": [],
+ "lighting": {
+  "time": "golden",
+  "sunAzimuth": 0,
+  "sunElevation": 20,
+  "softness": 0.6,
+  "rim": 0.4,
+  "scattering": 0.6,
+  "emissive": 0.05,
+  "grading": "Soft backlit golden haze at horizon, cool teal sky above, deep green shadowed forests, vivid turquoise lake.",
+  "confidence": 0.6
+ },
+ "environment": {
+  "terrain": "valley",
+  "biomes": [
+   "temperate forest",
+   "mountain valley",
+   "lakeside village"
+  ],
+  "vegetation": [
+   "dense round broadleaf trees",
+   "cherry blossom trees",
+   "grassy meadows"
+  ],
+  "architecture": [
+   "timber-framed houses with red tiled roofs",
+   "red torii gate",
+   "small wooden shrine/watchtower",
+   "stone path borders"
+  ],
+  "water": "lake",
+  "paths": true,
+  "landmarks": [
+   "cluster of tall stone spires",
+   "red torii gate between pink cherry trees",
+   "turquoise lake"
+  ],
+  "props": [
+   "cobblestone path",
+   "stone lanterns",
+   "falling petals",
+   "wooden frame structure"
+  ],
+  "sky": "Teal-to-cream gradient with puffy cumulus and thin horizontal mist bands",
+  "weather": "clouds",
+  "density": 0.8
+ },
+ "mood": {
+  "peaceful": 0.8,
+  "cozy": 0.6,
+  "magical": 0.6,
+  "dreamlike": 0.5,
+  "epic": 0.5,
+  "nostalgic": 0.4,
+  "mysterious": 0.3
+ },
+ "characters": [],
+ "spatial": {
+  "camera": {
+   "height": "aerial",
+   "fov": "wide"
+  },
+  "elements": [
+   {
+    "what": "red-roofed timber houses at lower centre and right",
+    "kind": "building",
+    "layer": "foreground",
+    "x": 0.3,
+    "scale": "medium",
+    "provenance": "observed"
+   },
+   {
+    "what": "",
+    "kind": "path",
+    "layer": "foreground",
+    "x": 0.1,
+    "scale": "large",
+    "provenance": "observed"
+   },
+   {
+    "what": "dense dark green tree canopies framing corners",
+    "kind": "vegetation",
+    "layer": "foreground",
+    "x": -0.8,
+    "scale": "large",
+    "provenance": "observed"
+   },
+   {
+    "what": "turquoise lake with sandy shore",
+    "kind": "water",
+    "layer": "midground",
+    "x": -0.3,
+    "scale": "large",
+    "provenance": "observed"
+   },
+   {
+    "what": "red torii gate flanked by pink cherry trees",
+    "kind": "landmark",
+    "layer": "midground",
+    "x": 0.1,
+    "scale": "medium",
+    "provenance": "observed"
+   },
+   {
+    "what": "distant hamlet of three red-roofed houses on far shore",
+    "kind": "building",
+    "layer": "midground",
+    "x": -0.6,
+    "scale": "small",
+    "provenance": "observed"
+   },
+   {
+    "what": "craggy rocky mountains left and right",
+    "kind": "terrain",
+    "layer": "background",
+    "x": -0.7,
+    "scale": "huge",
+    "provenance": "observed"
+   },
+   {
+    "what": "needle-like stone spires",
+    "kind": "landmark",
+    "layer": "background",
+    "x": 0.35,
+    "scale": "huge",
+    "provenance": "observed"
+   },
+   {
+    "what": "cumulus clouds and mist bands over golden horizon",
+    "kind": "sky",
+    "layer": "background",
+    "x": 0,
+    "scale": "huge",
+    "provenance": "observed"
+   },
+   {
+    "what": "hazy layered distant mountain ridges",
+    "kind": "terrain",
+    "layer": "background",
+    "x": 0.1,
+    "scale": "large",
+    "provenance": "observed"
+   }
+  ],
+  "traversable": [
+   "cobblestone path",
+   "village meadow",
+   "lakeshore",
+   "forest floor (inferred)"
+  ]
+ },
+ "uncertain": [
+  "Interior of buildings not visible",
+  "Actual scale of spires and mountains",
+  "Lake depth and far shore extent",
+  "Back sides of houses and mountains",
+  "Whether forest is walkable or dense",
+  "Exact materials; image is illustrated, not physical"
+ ]
+}

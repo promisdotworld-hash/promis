@@ -1,0 +1,24 @@
+{
+  "project": "prj_a73d8fd8451d26ce9b",
+  "read": "2026-11-30, read only from /api/creation/<id> (jobs[1]); the vision is cut to the fields worldBrief reads, words kept as the model wrote them",
+  "message": "a sci-fi mining colony on a red alien planet: chrome domes, glowing pipes and hover bikes, endless red dunes to the horizon under a pale orange sky, no island",
+  "liveMode": "Played aiming as you go, carried along a path.",
+  "liveFix": "Added what your words ask for and the plan lacked: the land is archipelago, dome market, flicker bridges, heart-pump house, squat tower.",
+  "vision": {
+    "by": "model",
+    "title": "Sci",
+    "logline": "You are Ione Vask, a pipe-runner at a failing mining colony, and you must restart the dead heart-pump before the dust takes the last dome.",
+    "world": "Kessar Station sits in a red desert with no sea and no end. Chrome domes hold the last air, and glowing pipes carry water-ice melt between them. The main pump has gone quiet, the pipes are dimming, and the dunes are creeping in.",
+    "places": [
+      { "name": "Dome Prime", "what": "The largest chrome dome. Market ring, bunks, a hangar at its foot. Warm light inside, scratched silver outside." },
+      { "name": "The Pipe Mile", "what": "A raised walkway along fat glowing pipes of blue and amber. Some segments flicker. Bridges cross gullies between the dunes." },
+      { "name": "Heart-Pump House", "what": "A squat tower at the end of the pipes. Dark. Its valve wheel is jammed with red grit." },
+      { "name": "Bike Yard", "what": "Open lot of hover bikes on stands, tool racks, fuel drums, a rusted ramp onto the sand." },
+      { "name": "Dune Edge", "what": "Where the colony ends. Endless red ridges, wind-carved, wrecked drills half buried under a pale orange sky." },
+      { "name": "Old Shaft Nine", "what": "A dug-out mine mouth ringed by lamps. Cold air breathes out. Ore carts sit abandoned on rails." }
+    ],
+    "hero": { "name": "Ione Vask", "who": "A young pipe-runner in a patched orange suit and cracked visor. Fast on foot, good with a wrench, stubborn." },
+    "look": "Red sand, pale orange sky, low sun. Mirror-chrome domes reflecting dunes. Pipes glow cyan and amber against rust-colored rock. Dust haze at the horizon.",
+    "first": ["A wide red dune plain, rolling ridges to the horizon, no coast, no island", "Rocky gullies and a dry riverbed crossed by pipe bridges", "Three chrome domes, the biggest called Dome Prime", "The mine mouth of Old Shaft Nine with lamps and rails", "Pale orange sky, low sun, dust haze, a few distant moons"]
+  }
+}

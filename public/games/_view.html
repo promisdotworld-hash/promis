@@ -1,0 +1,12 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;height:100%;background:#9fb4c8}#v{position:fixed;inset:0}</style></head><body><div id="v"></div>
+<script type="module">
+import { kit } from "./promis-game.js";
+const q = new URLSearchParams(location.search), list = (q.get("m") || "").split(",").filter(Boolean), chars = (q.get("c") || "").split(",").filter(Boolean);
+const st = kit.stage({ mount: "#v", art: "toon", time: "day", sky: ["#8fb8e8", "#e8f0ff"], fog: false, bloom: 0.3 });
+st.add(kit.ground({ size: 60, relief: 0, color: "#7aa86a", color2: "#6a9a5a" }));
+const all = [...chars.map((u) => ({ u, c: true })), ...list.map((u) => ({ u, c: false }))], gap = 3.2, x0 = -(all.length - 1) * gap / 2, objs = [];
+for (const [i, it] of all.entries()) { const o = it.c ? await kit.character({ model: it.u, height: 1.8 }) : await kit.model(it.u, { height: 1.6 }); const g = o.group || o; g.position.set(x0 + i * gap, 0, 0); st.add(g); objs.push({ o, g, c: it.c }); }
+st.camera.position.set(0, +q.get("h") || 1.6, +q.get("d") || Math.max(4, all.length * 1.7)); st.camera.lookAt(0, +q.get("ly") || 0.95, 0); st.camera.fov = 35; st.camera.updateProjectionMatrix();
+let t = 0; st.loop((dt) => { t += dt; for (const x of objs) { x.g.rotation.y = q.get("spin") ? t * 0.6 : (+q.get("yaw") || 0.5); if (x.c && x.o.animate) x.o.animate(dt, q.get("walk") ? 2 : 0, 0, 0); } });
+window.ready = true;
+</script></body></html>

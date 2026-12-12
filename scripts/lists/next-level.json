@@ -1,0 +1,99 @@
+[
+ {
+  "id": "tide",
+  "out": "public/games/nextlevel/tide.glb",
+  "kind": "character",
+  "engine": "tripo",
+  "budget": 30000,
+  "tex": 2048,
+  "tripo": {
+   "model": "P2-20260801",
+   "face_limit": 40000,
+   "texture_quality": "detailed"
+  },
+  "styleRef": "scripts/lists/style-wanderer.png",
+  "prompt": "an original stylized fantasy hero for a video game: a young tide caller, a sea mage. Big expressive head and compact chibi body like the reference, teal hair swept up like a breaking wave, a small coral crown, a short cape shaped like overlapping fish scales in deep teal and seafoam that hangs only down the back and never covers the arms, pearl clasps, shell shoulder guards, wrapped forearms, baggy shorts, chunky boots with brass buckles, a small glass lantern with a glowing jellyfish hanging at the belt. Friendly determined face. Standing straight facing the camera in a relaxed A-pose with the arms held well away from the body and the legs apart, empty open hands, full body from head to boots",
+  "styleNote": "Keep the proportions, the charm and the colourful fantasy style of the character in the reference image, but render it at a much higher level of detail: a polished high-end stylized 3D game character with sculpted forms, clean readable materials, fine stitching, trims and buckles, soft even studio lighting with no harsh shadows. Draw a NEW, different character, not the one in the reference:",
+  "turn": 3,
+  "flat": true,
+  "lift": 0.75
+ },
+ {
+  "id": "thorn",
+  "out": "public/games/nextlevel/thorn.glb",
+  "kind": "character",
+  "engine": "tripo",
+  "budget": 30000,
+  "tex": 2048,
+  "tripo": {
+   "model": "v3.1-20260211",
+   "face_limit": 80000,
+   "texture_quality": "detailed",
+   "geometry_quality": "detailed"
+  },
+  "styleRef": "scripts/lists/style-wanderer.png",
+  "prompt": "an original stylized fantasy hero for a video game: a young thorn warden, a forest knight. Big expressive head and compact chibi body like the reference, short messy moss green hair, a helm made of pale wood with two small antlers, armour plates of dark bark edged with gold, a short cape made of large layered autumn leaves in orange and red that hangs only down the back and never covers the arms, both arms fully visible, a thick knitted scarf, leather gloves, sturdy boots with vine wrappings, a small acorn charm at the belt. Calm brave face. Standing straight facing the camera in a relaxed A-pose with the arms held well away from the body and the legs apart, empty open hands, full body from head to boots",
+  "styleNote": "Keep the proportions, the charm and the colourful fantasy style of the character in the reference image, but render it at a much higher level of detail: a polished high-end stylized 3D game character with sculpted forms, clean readable materials, fine stitching, trims and buckles, soft even studio lighting with no harsh shadows. Draw a NEW, different character, not the one in the reference:",
+  "turn": 3,
+  "flat": true,
+  "lift": 0.75,
+  "rigOpt": {
+   "armAt": 0.2,
+   "shoulder": 0.6
+  }
+ },
+ {
+  "id": "cog",
+  "out": "public/games/nextlevel/cog.glb",
+  "kind": "character",
+  "engine": "tripo",
+  "budget": 30000,
+  "tex": 2048,
+  "tripo": {
+   "model": "v3.1-20260211",
+   "face_limit": 80000,
+   "texture_quality": "detailed",
+   "geometry_quality": "detailed"
+  },
+  "styleRef": "scripts/lists/style-wanderer.png",
+  "prompt": "an original stylized fantasy hero for a video game: a young clockwright, a tinkerer inventor. Big expressive head and compact chibi body like the reference, wild copper orange hair, round brass goggles pushed up on the forehead, a cream shirt with rolled sleeves, a dark blue work apron with tool loops, one oversized riveted brass gauntlet on the right arm, a small backpack with visible brass gears (no smoke, no steam, nothing floating in the air), striped trousers tucked into heavy boots with brass toe caps. Cheeky grin. Standing straight facing the camera in a relaxed A-pose with the arms held well away from the body and the legs apart, empty open hands, full body from head to boots",
+  "styleNote": "Keep the proportions, the charm and the colourful fantasy style of the character in the reference image, but render it at a much higher level of detail: a polished high-end stylized 3D game character with sculpted forms, clean readable materials, fine stitching, trims and buckles, soft even studio lighting with no harsh shadows. Draw a NEW, different character, not the one in the reference:",
+  "turn": 3,
+  "flat": true,
+  "lift": 0.75
+ },
+ {
+  "id": "dragon",
+  "out": "public/games/nextlevel/dragon.glb",
+  "kind": "creature",
+  "engine": "tripo",
+  "rig": "none",
+  "budget": 45000,
+  "tex": 2048,
+  "tripo": {
+   "model": "v3.1-20260211",
+   "face_limit": 80000,
+   "texture_quality": "detailed",
+   "geometry_quality": "detailed"
+  },
+  "prompt": "an original fantasy dragon for a video game, a great ember drake: deep crimson scales with a pale gold belly, a long neck, a horned head with a closed mouth, four strong legs standing on the ground, a long thick tail held straight out behind with a row of back spines, two huge bat-like wings spread wide open straight out to the sides and held level, wing membranes in dark red with visible wing fingers. Detailed sculpted scales, stylized but not cartoonish. Seen from the front three-quarter view slightly above so the whole body, both open wings and the tail are visible",
+  "turn": 3,
+  "flat": true,
+  "lift": 0.75
+ },
+ {
+  "id": "hypercar",
+  "out": "public/games/nextlevel/hypercar.glb",
+  "kind": "vehicle",
+  "engine": "tripo",
+  "budget": 60000,
+  "tex": 2048,
+  "turn": 3,
+  "tripo": {
+   "model": "P2-20260801",
+   "face_limit": 50000,
+   "texture_quality": "detailed"
+  },
+  "prompt": "an original mid-engine hypercar for a racing video game, an invented design with no brand and no badges: low wide body in deep metallic sunset orange paint, sharp front splitter, slim LED headlights, big side air intakes, a dark glass canopy, a low fixed rear wing, a full-width red tail light bar, a rear diffuser, five-spoke dark wheels with red brake calipers, low-profile tyres. Clean studio render with soft even light. Seen from the front three-quarter view slightly above so the whole car is visible"
+ }
+]

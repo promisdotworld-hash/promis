@@ -1,0 +1,39 @@
+  /* ----- games of chance -----
+     Tables a game can stand in its world: slots, dice, roulette and a coin flip. Walk up, press E, put coins down and play. Every bet is
+     in the game's own coins: nothing here can take or pay real money. The house keeps a small edge, as a casino does, and a win is
+     loud: coins burst, the number flies up, the sound rings.
+     world.tables: [{ type: "slots" | "dice" | "roulette" | "coin", at: landmarkId, x, z, model, height, name, min, max }] */
+  const chance = (() => {
+    const T = [], NAMES = { slots: "Slots", dice: "Dice", roulette: "Roulette", coin: "Coin flip" }, ICON = { slots: "777", dice: "⚄", roulette: "◉", coin: "◎" };
+    const SYM = ["7", "★", "◆", "♣", "BAR"], PAY = { "7": 25, "★": 12, "◆": 7, "♣": 4, BAR: 3 }, WEIGHT = [1, 2, 3, 4, 5];
+    for (const t of c.world.tables || []) { const l = world.landmarks.find((q) => q.id === t.at) || world.spawn; if (!l) continue; const x = l.x + 0.5 + t.x, z = l.z + 0.5 + t.z; if (x < 3 || z < 3 || x > N - 3 || z > N - 3) continue; if (t.model) placeModel(t.model, x, z, { height: t.height || (t.type === "slots" ? 2.8 : 1.4), yaw: t.yaw || 0 }); T.push({ ...t, x, z, name: t.name || NAMES[t.type] }); }
+    let open = null, bet = 0, pick = "", busy = false, hinted = null;
+    const near = () => { if (P.dead || P.car) return null; let best = null, bd = 3.4; for (const t of T) { const d = Math.hypot(t.x - P.x, t.z - P.z); if (d < bd) { bd = d; best = t; } } return best; };
+    const spin = () => SYM[(() => { let r = rand() * 15; for (let i = 0; i < 5; i++) { r -= WEIGHT[i]; if (r < 0) return i; } return 4; })()];
+    const html = (msg = "", win = 0) => { const t = open, min = t.min || 10, max = Math.max(min, t.max || 500), opts = t.type === "dice" ? [["low", "Low 2 to 6 · pays 2"], ["seven", "Seven · pays 5"], ["high", "High 8 to 12 · pays 2"]] : t.type === "roulette" ? [["red", "Red · pays 2"], ["black", "Black · pays 2"], ["green", "Green zero · pays 36"]] : t.type === "coin" ? [["heads", "Heads · pays 1.95"], ["tails", "Tails · pays 1.95"]] : [];
+      const chips = [min, min * 5, min * 20, max].filter((v, i, a) => v <= max && a.indexOf(v) === i);
+      return `<h2>${esc(t.name)}</h2><p>${t.type === "slots" ? "Three of a kind pays: 7 ×25, ★ ×12, ◆ ×7, ♣ ×4, BAR ×3. Two sevens pay ×2." : "Pick a side, put coins down, play."}</p>
+        <div class="pg-ch-show" data-ch-show>${t.type === "slots" ? `<b>${spin()}</b><b>${spin()}</b><b>${spin()}</b>` : t.type === "dice" ? "<b>⚀</b><b>⚀</b>" : t.type === "roulette" ? "<b>0</b>" : "<b>◎</b>"}</div>
+        ${opts.length ? `<div class="pg-ch-row">${opts.map(([k, l]) => `<button data-ch-pick="${k}"${pick === k ? ' class="on"' : ""}>${esc(l)}</button>`).join("")}</div>` : ""}
+        <div class="pg-ch-row">${chips.map((v) => `<button data-ch-bet="${v}"${bet === v ? ' class="on"' : ""}>${v}</button>`).join("")}</div>
+        <p class="pg-ch-msg${win > 0 ? " win" : win < 0 ? " lose" : ""}">${esc(msg || `You have ${P.gold} coins.`)}</p>
+        <div class="pg-ch-row"><button data-ch-go class="go"${busy ? " disabled" : ""}>${t.type === "slots" ? "Pull" : t.type === "dice" ? "Roll" : t.type === "roulette" ? "Spin" : "Flip"}${bet ? " · " + bet : ""}</button><button data-x="close">Leave</button></div>`; };
+    if (!document.getElementById("pg-ch-css")) { const s = h("style"); s.id = "pg-ch-css"; s.textContent = `.pg-ch-show{display:flex;gap:10px;justify-content:center;margin:12px 0}.pg-ch-show b{min-width:64px;height:72px;display:grid;place-items:center;font:800 34px/1 var(--pg-font,system-ui);border-radius:12px;background:#0006;box-shadow:inset 0 0 0 2px var(--pg-accent,#ffd24a)}.pg-ch-show.roll b{animation:pg-ch .09s linear infinite}@keyframes pg-ch{50%{transform:translateY(-4px)}}.pg-ch-row{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.pg-ch-row button{flex:1 1 auto}.pg-ch-row button.on{outline:2px solid var(--pg-accent,#ffd24a)}.pg-ch-row button.go{font-weight:800}.pg-ch-msg.win{color:#7dff8a;font-weight:700}.pg-ch-msg.lose{opacity:.75}`; document.head.appendChild(s); }
+    const show = (msg, win) => { if (open && panelKind === "chance") panel.innerHTML = html(msg, win); };
+    const play = () => { const t = open; if (!t || busy) return; const min = t.min || 10; if (!bet) bet = min; if (t.type !== "slots" && !pick) return show("Pick a side first."); if (P.gold < bet) return show(`Not enough coins: you have ${P.gold}.`, -1);
+      P.gold -= bet; dirty = true; busy = true; show("…"); const el = panel.querySelector("[data-ch-show]"); if (el) el.classList.add("roll"); sfx("pick"); let ticks = 0;
+      const roll = setInterval(() => { const e = panel.querySelector("[data-ch-show]"); if (e && t.type === "slots") e.innerHTML = `<b>${spin()}</b><b>${spin()}</b><b>${spin()}</b>`; else if (e && t.type === "dice") e.innerHTML = `<b>${"⚀⚁⚂⚃⚄⚅"[(rand() * 6) | 0]}</b><b>${"⚀⚁⚂⚃⚄⚅"[(rand() * 6) | 0]}</b>`; else if (e && t.type === "roulette") e.innerHTML = `<b>${(rand() * 37) | 0}</b>`; else if (e) e.innerHTML = `<b>${rand() < 0.5 ? "◎" : "●"}</b>`; if (++ticks > 14) { clearInterval(roll); settle(); } }, 70);
+      const settle = () => { busy = false; let pay = 0, face = "", say0 = "";
+        if (t.type === "slots") { const r = [spin(), spin(), spin()]; face = r.map((s) => `<b>${s}</b>`).join(""); if (r[0] === r[1] && r[1] === r[2]) pay = bet * PAY[r[0]]; else if (r.filter((s) => s === "7").length === 2) pay = bet * 2; say0 = r.join(" "); }
+        else if (t.type === "dice") { const a = 1 + ((rand() * 6) | 0), b = 1 + ((rand() * 6) | 0), s = a + b; face = `<b>${"⚀⚁⚂⚃⚄⚅"[a - 1]}</b><b>${"⚀⚁⚂⚃⚄⚅"[b - 1]}</b>`; if ((pick === "low" && s <= 6) || (pick === "high" && s >= 8)) pay = bet * 2; else if (pick === "seven" && s === 7) pay = bet * 5; say0 = `${a} and ${b}: ${s}`; }
+        else if (t.type === "roulette") { const n = (rand() * 37) | 0, red = [1, 3, 5, 7, 9, 12, 14, 16, 18, 19, 21, 23, 25, 27, 30, 32, 34, 36].includes(n), colr = n === 0 ? "green" : red ? "red" : "black"; face = `<b style="color:${colr === "red" ? "#ff5a5a" : colr === "green" ? "#4dff88" : "#fff"}">${n}</b>`; if (pick === colr) pay = bet * (colr === "green" ? 36 : 2); say0 = `${n} ${colr}`; }
+        else { const side = rand() < 0.5 ? "heads" : "tails"; face = `<b>${side === "heads" ? "◎" : "●"}</b>`; if (pick === side) pay = Math.round(bet * 1.95); say0 = side; }
+        if (pay) { P.gold += pay; sfx("level"); burst(P.x, P.y + 1.4, P.z, "#ffd24a", 26, 6); shine(P.x, P.y + 1.6, P.z, "#ffd24a", 18, 3, 0.35, 0.8, 2); floatAt(P.x, P.y + 2.3, P.z, "+" + pay, "crit"); emit("chance", { type: t.type, bet, pay }); } else sfx("hurt", { vol: 0.25 });
+        dirty = true; show(pay ? `${say0}. You win ${pay} coins!` : `${say0}. The house wins.`, pay ? 1 : -1); const e = panel.querySelector("[data-ch-show]"); if (e) { e.classList.remove("roll"); e.innerHTML = face; } };
+    };
+    panel.addEventListener("click", (e) => { if (panelKind !== "chance") return; const b = e.target.closest("button"); if (!b) return; if (b.dataset.chBet) { bet = +b.dataset.chBet; show(); } else if (b.dataset.chPick) { pick = b.dataset.chPick; show(); } else if (b.dataset.chGo !== undefined) play(); });
+    let lastHp = P.hp; /* a hit, death, a car or walking away closes the table so the fight is never played blind */
+    return { tables: T, near, open(t) { open = t; pick = ""; bet = t.min || 10; busy = false; openPanel("chance", html()); },
+      /* a short line when someone walks up to a table, once per visit */
+      tick() { if (panelKind === "chance") { if (P.dead || P.car || !open || Math.hypot(open.x - P.x, open.z - P.z) > 5 || P.hp < lastHp) { closePanel(); open = null; } } lastHp = P.hp; const t = near(); if (t && t !== hinted && !panelKind) say(`${ICON[t.type] || ""} ${t.name}: press E to play.`); hinted = t; } };
+  })();

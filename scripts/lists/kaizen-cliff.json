@@ -1,0 +1,12 @@
+[
+ {
+  "id": "kz-cliff-sand",
+  "out": "public/games/kaizen/cliff-sand.glb",
+  "kind": "nature",
+  "styleRef": "node_modules/_to_delete/hq/refs/kaito.png",
+  "styleNote": "Keep exactly the art style and rendering of the reference image (a polished cel shaded anime 3D game asset with crisp clean shapes, bold saturated colours and soft even studio lighting), but draw a completely different subject, NOT a person:",
+  "prompt": "An original anime fantasy cliff wall section in warm sandstone: a long wide wall of stacked layered tan, ochre and rust rock strata like a canyon face, bright green grass and small round bushes along the flat top edge, a broad white waterfall pouring from a notch in the middle of the top edge down the front face into a small foamy splash at the foot, clean cel shaded shapes in a classic cartoon adventure style. One single object only, the whole object visible and centred, seen from a three quarter view from slightly above, standing on nothing, on a plain light grey background, no ground, no people, no text.",
+  "tex": 1024,
+  "budget": 40000
+ }
+]

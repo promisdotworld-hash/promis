@@ -1,0 +1,390 @@
+{
+ "style": {
+  "summary": "Photoreal-leaning stylized 3D render of an underground bunker control hall: cold blue-grey concrete, steel, glowing monitors, amber strip lights, hazard striping. Cinematic symmetric one-point perspective.",
+  "attributes": {
+   "cinematic": 0.8,
+   "industrial": 0.95,
+   "photorealistic": 0.6,
+   "retro": 0.2,
+   "surreal": 0.1,
+   "cozy": 0.05
+  },
+  "fidelity": "stylized realistic",
+  "dimension": "3d",
+  "confidence": 0.85
+ },
+ "color": {
+  "primary": [
+   "#333f4a",
+   "#414f5b",
+   "#28323a"
+  ],
+  "secondary": [
+   "#20272d",
+   "#181d21",
+   "#5a6670"
+  ],
+  "accent": [
+   "#f0a830",
+   "#4fa8ff",
+   "#7fd0ff",
+   "#c9a227"
+  ],
+  "shadow": [
+   "#0f1214",
+   "#181d21",
+   "#20272d"
+  ],
+  "highlight": [
+   "#dff1ff",
+   "#ffcf6a",
+   "#9fd8ff"
+  ],
+  "fog": [
+   "#2a3640",
+   "#35444f"
+  ],
+  "sky": [
+   "#0f1214"
+  ],
+  "saturation": 0.178,
+  "contrast": 0.345,
+  "brightness": 0.217,
+  "temperature": "cool",
+  "measured": [
+   {
+    "hex": "#333f4a",
+    "share": 0.158
+   },
+   {
+    "hex": "#414f5b",
+    "share": 0.157
+   },
+   {
+    "hex": "#28323a",
+    "share": 0.153
+   },
+   {
+    "hex": "#20272d",
+    "share": 0.148
+   },
+   {
+    "hex": "#181d21",
+    "share": 0.145
+   },
+   {
+    "hex": "#0f1214",
+    "share": 0.115
+   },
+   {
+    "hex": "#546774",
+    "share": 0.092
+   },
+   {
+    "hex": "#8e918b",
+    "share": 0.033
+   }
+  ]
+ },
+ "shape": {
+  "rounded": 0.25,
+  "chunky": 0.7,
+  "organic": 0.05,
+  "exaggeration": 0.25,
+  "detail": 0.85,
+  "edges": "crisp",
+  "notes": "Heavy rectilinear forms, chamfered octagonal blast door, curved console with angled monitor wings, dense overhead pipe and cable clutter, riveted panels."
+ },
+ "materials": [
+  {
+   "name": "concrete",
+   "look": "stained, rough grey-blue, cracked, patched",
+   "confidence": 0.9
+  },
+  {
+   "name": "painted steel",
+   "look": "dark grey riveted panels, scuffed on blast door and console",
+   "confidence": 0.8
+  },
+  {
+   "name": "pipes",
+   "look": "grey and rust-brown, clamped, bundled",
+   "confidence": 0.8
+  },
+  {
+   "name": "screen glass",
+   "look": "emissive cyan-blue displays",
+   "confidence": 0.85
+  },
+  {
+   "name": "hazard paint",
+   "look": "worn yellow-black diagonal stripes",
+   "confidence": 0.9
+  },
+  {
+   "name": "server cabinets",
+   "look": "light grey metal with glass doors and blue LEDs",
+   "confidence": 0.8
+  },
+  {
+   "name": "military crates",
+   "look": "dark olive-grey metal boxes",
+   "confidence": 0.7
+  }
+ ],
+ "lighting": {
+  "time": "night",
+  "sunAzimuth": 0,
+  "sunElevation": 0,
+  "softness": 0.4,
+  "rim": 0.3,
+  "scattering": 0.25,
+  "emissive": 0.7,
+  "grading": "Cold teal-blue shadows with warm amber strip-light accents and cyan screen glow; dark vignette, deep black doorway.",
+  "confidence": 0.8
+ },
+ "environment": {
+  "terrain": "interior",
+  "biomes": [
+   "underground bunker"
+  ],
+  "vegetation": [],
+  "architecture": [
+   "reinforced concrete walls",
+   "octagonal blast door",
+   "exposed pipe ceiling",
+   "cable trays",
+   "hazard-striped floor"
+  ],
+  "water": "none",
+  "paths": true,
+  "landmarks": [
+   "central curved control console",
+   "giant blast door"
+  ],
+  "props": [
+   "server racks",
+   "ammo crates",
+   "gas cylinders",
+   "amber floor strip lights",
+   "caged ceiling lamps",
+   "wall pipes",
+   "wall junction boxes"
+  ],
+  "sky": "none, concrete ceiling with pipes and cable trays",
+  "weather": "clear",
+  "density": 0.7
+ },
+ "mood": {
+  "mysterious": 0.7,
+  "oppressive": 0.65,
+  "futuristic": 0.5,
+  "dangerous": 0.5,
+  "melancholic": 0.3,
+  "epic": 0.3
+ },
+ "characters": [],
+ "spatial": {
+  "camera": {
+   "height": "eye",
+   "fov": "wide"
+  },
+  "elements": [
+   {
+    "what": "blast door center back",
+    "kind": "building",
+    "layer": "background",
+    "x": 0,
+    "scale": "large",
+    "provenance": "observed"
+   },
+   {
+    "what": "control console",
+    "kind": "prop",
+    "layer": "midground",
+    "x": 0,
+    "scale": "large",
+    "provenance": "observed"
+   },
+   {
+    "what": "left server racks",
+    "kind": "prop",
+    "layer": "midground",
+    "x": -0.7,
+    "scale": "large",
+    "provenance": "observed"
+   },
+   {
+    "what": "right server racks",
+    "kind": "prop",
+    "layer": "midground",
+    "x": 0.7,
+    "scale": "large",
+    "provenance": "observed"
+   },
+   {
+    "what": "crates foreground corners",
+    "kind": "prop",
+    "layer": "foreground",
+    "x": -0.9,
+    "scale": "medium",
+    "provenance": "observed"
+   },
+   {
+    "what": "crates and cylinders right",
+    "kind": "prop",
+    "layer": "foreground",
+    "x": 0.9,
+    "scale": "medium",
+    "provenance": "observed"
+   },
+   {
+    "what": "ceiling pipes and lamps",
+    "kind": "prop",
+    "layer": "midground",
+    "x": 0,
+    "scale": "huge",
+    "provenance": "observed"
+   },
+   {
+    "what": "hazard-striped floor aisles",
+    "kind": "path",
+    "layer": "foreground",
+    "x": 0,
+    "scale": "large",
+    "provenance": "observed"
+   }
+  ],
+  "traversable": [
+   "central floor aisles around the console",
+   "corridors beside server racks",
+   "through the blast door"
+  ]
+ },
+ "objects": [
+  {
+   "name": "central control console",
+   "kind": "machine",
+   "placement": "floor",
+   "count": 1,
+   "size": 3,
+   "prominence": 0.9,
+   "look": "curved wide steel desk with angled multiple monitors, button panels, second console tier behind",
+   "provenance": "observed"
+  },
+  {
+   "name": "blast door",
+   "kind": "building",
+   "placement": "wall",
+   "count": 1,
+   "size": 6,
+   "prominence": 0.8,
+   "look": "octagonal frame with riveted double doors with X braces, open to dark void",
+   "provenance": "observed"
+  },
+  {
+   "name": "server rack bank",
+   "kind": "machine",
+   "placement": "wall",
+   "count": 8,
+   "size": 2.4,
+   "prominence": 0.7,
+   "look": "tall grey cabinets with glass doors and blue/cyan LEDs, in groups of 2-3",
+   "provenance": "observed"
+  },
+  {
+   "name": "caged ceiling lamp",
+   "kind": "light",
+   "placement": "ceiling",
+   "count": 6,
+   "size": 0.6,
+   "prominence": 0.5,
+   "look": "hanging industrial lamp with wire cage and cool white glow",
+   "provenance": "observed"
+  },
+  {
+   "name": "amber strip light",
+   "kind": "light",
+   "placement": "wall",
+   "count": 16,
+   "size": 1,
+   "prominence": 0.5,
+   "look": "horizontal orange glowing bars on walls and floor",
+   "provenance": "observed"
+  },
+  {
+   "name": "ceiling pipes and cable trays",
+   "kind": "prop",
+   "placement": "ceiling",
+   "count": 1,
+   "size": 30,
+   "prominence": 0.6,
+   "look": "dense overhead pipes, grates, hanging cables",
+   "provenance": "observed"
+  },
+  {
+   "name": "wall pipe runs",
+   "kind": "prop",
+   "placement": "wall",
+   "count": 6,
+   "size": 20,
+   "prominence": 0.4,
+   "look": "thick grey and rusty pipes running along walls",
+   "provenance": "observed"
+  },
+  {
+   "name": "metal supply crates",
+   "kind": "prop",
+   "placement": "floor",
+   "count": 10,
+   "size": 1,
+   "prominence": 0.5,
+   "look": "dark ammo-style boxes with handles, stacked",
+   "provenance": "observed"
+  },
+  {
+   "name": "gas cylinders",
+   "kind": "prop",
+   "placement": "corner",
+   "count": 8,
+   "size": 1.3,
+   "prominence": 0.35,
+   "look": "grey pressurized bottles",
+   "provenance": "observed"
+  },
+  {
+   "name": "wall junction box",
+   "kind": "prop",
+   "placement": "wall",
+   "count": 3,
+   "size": 0.8,
+   "prominence": 0.2,
+   "look": "electrical panel box beside blast door",
+   "provenance": "observed"
+  },
+  {
+   "name": "hazard floor markings",
+   "kind": "prop",
+   "placement": "floor",
+   "count": 1,
+   "size": 15,
+   "prominence": 0.4,
+   "look": "yellow-black striped lines forming cross and borders",
+   "provenance": "observed"
+  }
+ ],
+ "interior": {
+  "rooms": 1,
+  "kind": "bunker",
+  "ceiling": 7,
+  "floor": "worn concrete with yellow-black hazard stripes and cracks",
+  "walls": ""
+ },
+ "uncertain": [
+  "What lies beyond the blast door",
+  "Rear and side faces of the console and racks",
+  "Exact room dimensions and ceiling height",
+  "Whether the screens are interactive or animated",
+  "Contents of the crates"
+ ]
+}

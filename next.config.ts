@@ -1,0 +1,8 @@
+import type { NextConfig } from "next";
+// The Solidity compiler is loaded at run time, only by the Contract Studio. It and its dependencies are listed so the deployment carries them.
+const SOLC = ["solc", "command-exists", "commander", "follow-redirects", "js-sha3", "memorystream", "semver", "tmp"].map((p) => `./node_modules/${p}/**/*`);
+const CHROME = ["./node_modules/@sparticuz/chromium/**/*"];
+const config: NextConfig = { reactStrictMode: true, transpilePackages: ["geist"], serverExternalPackages: ["solc", "puppeteer-core", "@sparticuz/chromium"], outputFileTracingIncludes: { "/api/projects/[id]/studio": SOLC, "/api/admin/studio-check": SOLC, "/api/projects/[id]/review": CHROME, "/api/projects/[id]/build": CHROME, "/api/admin/bench/[run]": CHROME },
+  // The model library and the animation pack (/anim) are loaded by games on every published site, so they may be read from any origin.
+  async headers() { return [{ source: "/games/:dir/:file.glb", headers: [{ key: "Access-Control-Allow-Origin", value: "*" }, { key: "Cross-Origin-Resource-Policy", value: "cross-origin" }] }, { source: "/anim/:path*", headers: [{ key: "Access-Control-Allow-Origin", value: "*" }, { key: "Cross-Origin-Resource-Policy", value: "cross-origin" }, { key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" }] }, { source: "/library/:path*", headers: [{ key: "Access-Control-Allow-Origin", value: "*" }, { key: "Cross-Origin-Resource-Policy", value: "cross-origin" }, { key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" }] }]; } };
+export default config;

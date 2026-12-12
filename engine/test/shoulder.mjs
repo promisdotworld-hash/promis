@@ -1,0 +1,8 @@
+// Over-the-shoulder shooting: nothing fires unless you fire, the hero is in view, and a shot goes where the crosshair is.
+export default async ({ p, sleep, shot }) => { await sleep(Number(process.env.W || 26000));
+  const a = await p.evaluate(async () => { localStorage.clear(); document.querySelector(".pg-over button")?.click(); const g = game, P = g.player, run = (n) => { for (let i = 0; i < n; i++) g.step(0.05); }, wait = (ms) => new Promise((r) => setTimeout(r, ms)); run(6); P.invuln = 1e9; const out = { view: g.config.view, heroInView: g.body.group.visible, crosshair: !!document.querySelector(".pg-cross, .pg-x, [class*=cross]") };
+    const id = P.weapon, a0 = P.ammo[id]; const m = g.monsters.find((x) => x.alive); g.teleport(m.x, m.z + 9); m.def.speed = 0; m.hot = true; P.target = m; run(60); out.firedByItself = a0 - P.ammo[id];
+    g.look.yaw = Math.atan2(-(m.x - P.x), -(m.z - P.z)); g.look.pitch = Math.atan2(m.y + 1 - (P.y + 1.62), Math.hypot(m.x - P.x, m.z - P.z)); await wait(1200); const hp0 = m.hp; let shots = 0; for (let i = 0; i < 12 && m.alive; i++) { P.atk = 0; g.attack(); shots++; run(2); if (i % 4 === 0) await wait(250); } out.shots = shots; out.ammoUsed = a0 - P.ammo[id]; out.hitTarget = m.hp < hp0 || !m.alive;
+    const cam = g.camera.position; out.camBehind = +Math.hypot(cam.x - P.x, cam.z - P.z).toFixed(1); out.heroFacesAim = Math.abs(((P.yaw - (g.look.yaw + Math.PI)) % (Math.PI * 2))) < 0.05; return out; });
+  console.log("SHOULDER " + JSON.stringify(a)); await sleep(1200); await shot("shoulder");
+  await p.evaluate(() => { const g = game; g.teleport(g.world.spawn.x + 4, g.world.spawn.z + 8); g.look.yaw = 2.4; g.look.pitch = -0.08; for (let i = 0; i < 4; i++) g.step(0.05); }); await sleep(1500); await shot("shoulder2"); };

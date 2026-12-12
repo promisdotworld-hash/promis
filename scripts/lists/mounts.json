@@ -1,0 +1,7 @@
+[
+ { "id": "tusker", "out": "public/games/nextlevel/tusker.glb", "kind": "creature", "engine": "tripo", "rig": "none", "budget": 30000, "tex": 2048, "turn": 3, "flat": true, "lift": 0.75,
+   "tripo": { "model": "v3.1-20260211", "face_limit": 80000, "texture_quality": "detailed", "geometry_quality": "detailed" },
+   "styleRef": "node_modules/_to_delete/hq/refs/thorn.png",
+   "styleNote": "In the same polished, stylized, high-detail 3D game art style as the character in the reference image (sculpted forms, clean readable materials, soft even studio lighting, plain light grey background), draw a NEW subject, an animal and not a person:",
+   "prompt": "an original fantasy riding mount for a video game: a great forest tusker, a huge wild boar steed as tall as a horse at the shoulder. Powerful chest, a ridge of rust red bristles along the spine, warm brown hide with paler belly, two large curved ivory tusks, small bright eyes, big ears, a short tufted tail. It wears a simple worn leather saddle with a blanket in autumn orange and a leather chest strap with brass buckles, moss and a few tiny mushrooms growing on its shoulders. Standing still on all four legs on flat ground in a neutral pose, head level and looking straight ahead, mouth closed, the four legs straight, well apart and all clearly visible with air between them. Seen exactly from the side, the whole animal in view from nose to tail" }
+]

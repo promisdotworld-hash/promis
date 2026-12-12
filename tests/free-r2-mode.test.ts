@@ -1,0 +1,14 @@
+// @ts-nocheck
+/* The assistant can change how the game is played (P's play modes) and a composed game sets nothing to fight when the player sits in a vehicle or is a hand over the land. */
+import { describe, it, expect } from "vitest";
+import { applyOps, Op } from "@/lib/creation/world-agent";
+import { composeRules } from "@/lib/creation/rule-parts";
+const bp = (more = {}) => ({ spawn: { x: 5, z: 5, yaw: 0 }, size: 400, structures: [], props: [], vegetation: [], regions: [], paths: [], terrain: {}, life: {}, ...more });
+const W = { spawn: { x: 0, z: 0 }, size: 300 };
+describe("the way of playing, from the assistant", () => {
+  it("mode_set is an operation of the assistant and writes the play mode into the world", () => { const p = Op.safeParse({ op: "mode_set", view: "first", hero_as: "hands" }); expect(p.success).toBe(true); const a = applyOps(bp() as never, [], [p.data]); expect(a.bp.playMode.camera).toBe("third"); expect(a.bp.playMode.hero).toBe("figure"); /* 12 Dec 2026: no first person view */ expect(a.changed).toContain("mode"); });
+  it("a driving game keeps its course and vehicle; nonsense pieces change nothing", () => { const a = applyOps(bp() as never, [], [{ op: "mode_set", view: "chase", movement: "drive", hero_as: "vehicle", vehicle_kind: "kart", laps: 3, replace: true }]); expect(a.bp.playMode.move).toBe("drive"); expect(a.bp.playMode.vehicle.kind).toBe("kart"); expect(a.bp.playMode.course.laps).toBe(3); const b = applyOps(bp() as never, [], [{ op: "mode_set", view: "sideways" }]); expect(b.bp.playMode).toBeUndefined(); expect(b.changed).not.toContain("mode"); });
+  it("in a seat or a god view a composed game sets down no foe: an escort has no ambushers, a defence is not offered", () => { const on = composeRules("escort the princess safely home through an ambush", W).script, off = composeRules("escort the princess safely home through an ambush", { ...W, calm: true }).script; const spawns = (s) => s.rules.flatMap((r) => r.do).filter((a) => a.a === "spawn").length; expect(spawns(on)).toBeGreaterThan(0); expect(spawns(off)).toBe(0); expect((off.templates ?? []).filter((t) => t.kind === "foe").length).toBe(0); expect(off.rules.some((r) => r.do.some((a) => a.a === "win"))).toBe(true);
+    expect(composeRules("defend the egg from three waves of crows", { ...W, calm: true })).toBe(null); expect(composeRules("defend the egg from three waves of crows", W)).not.toBe(null); });
+  it("the assistant reads the world's play mode: asked for an escort in a kart world, nothing must be fought", () => { const a = applyOps(bp({ playMode: { camera: "chase", move: "drive", aim: "forward", hero: "vehicle", hud: [] } }) as never, [], [{ op: "rules_script", describe: "escort the princess safely home through an ambush with a rival" }]), sc = a.bp.life.rules.script; expect(sc.genre).toBe("composed"); expect(sc.rules.flatMap((r) => r.do).some((x) => x.a === "spawn")).toBe(false); });
+});

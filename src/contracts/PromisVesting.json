@@ -1,0 +1,387 @@
+{
+ "contract": "PromisVesting",
+ "compiler": "0.8.28+commit.7893614a.Emscripten.clang",
+ "settings": {
+  "optimizer": 200,
+  "evmVersion": "paris"
+ },
+ "sourceSha256": "5ea288cca7214a209025edb80ff46f9d6fe0c44c63f1fd86a82d381e75c8b564",
+ "abi": [
+  {
+   "inputs": [
+    {
+     "internalType": "address",
+     "name": "token_",
+     "type": "address"
+    },
+    {
+     "internalType": "address",
+     "name": "beneficiary_",
+     "type": "address"
+    },
+    {
+     "internalType": "uint256",
+     "name": "start_",
+     "type": "uint256"
+    },
+    {
+     "internalType": "uint256",
+     "name": "cliff_",
+     "type": "uint256"
+    },
+    {
+     "internalType": "uint256",
+     "name": "duration_",
+     "type": "uint256"
+    }
+   ],
+   "stateMutability": "nonpayable",
+   "type": "constructor"
+  },
+  {
+   "inputs": [],
+   "name": "BadSchedule",
+   "type": "error"
+  },
+  {
+   "inputs": [],
+   "name": "NotBeneficiary",
+   "type": "error"
+  },
+  {
+   "inputs": [],
+   "name": "NothingToRelease",
+   "type": "error"
+  },
+  {
+   "inputs": [],
+   "name": "ProtectedToken",
+   "type": "error"
+  },
+  {
+   "inputs": [],
+   "name": "Reentrancy",
+   "type": "error"
+  },
+  {
+   "inputs": [],
+   "name": "TransferFailed",
+   "type": "error"
+  },
+  {
+   "inputs": [],
+   "name": "ZeroAddress",
+   "type": "error"
+  },
+  {
+   "anonymous": false,
+   "inputs": [
+    {
+     "indexed": true,
+     "internalType": "address",
+     "name": "from",
+     "type": "address"
+    },
+    {
+     "indexed": true,
+     "internalType": "address",
+     "name": "to",
+     "type": "address"
+    }
+   ],
+   "name": "BeneficiaryTransferStarted",
+   "type": "event"
+  },
+  {
+   "anonymous": false,
+   "inputs": [
+    {
+     "indexed": true,
+     "internalType": "address",
+     "name": "from",
+     "type": "address"
+    },
+    {
+     "indexed": true,
+     "internalType": "address",
+     "name": "to",
+     "type": "address"
+    }
+   ],
+   "name": "BeneficiaryTransferred",
+   "type": "event"
+  },
+  {
+   "anonymous": false,
+   "inputs": [
+    {
+     "indexed": true,
+     "internalType": "address",
+     "name": "token",
+     "type": "address"
+    },
+    {
+     "indexed": true,
+     "internalType": "address",
+     "name": "to",
+     "type": "address"
+    },
+    {
+     "indexed": false,
+     "internalType": "uint256",
+     "name": "amount",
+     "type": "uint256"
+    }
+   ],
+   "name": "Recovered",
+   "type": "event"
+  },
+  {
+   "anonymous": false,
+   "inputs": [
+    {
+     "indexed": true,
+     "internalType": "address",
+     "name": "beneficiary",
+     "type": "address"
+    },
+    {
+     "indexed": false,
+     "internalType": "uint256",
+     "name": "amount",
+     "type": "uint256"
+    }
+   ],
+   "name": "Released",
+   "type": "event"
+  },
+  {
+   "inputs": [],
+   "name": "MAX_SPAN",
+   "outputs": [
+    {
+     "internalType": "uint256",
+     "name": "",
+     "type": "uint256"
+    }
+   ],
+   "stateMutability": "view",
+   "type": "function"
+  },
+  {
+   "inputs": [],
+   "name": "MAX_START_DELAY",
+   "outputs": [
+    {
+     "internalType": "uint256",
+     "name": "",
+     "type": "uint256"
+    }
+   ],
+   "stateMutability": "view",
+   "type": "function"
+  },
+  {
+   "inputs": [],
+   "name": "acceptBeneficiary",
+   "outputs": [],
+   "stateMutability": "nonpayable",
+   "type": "function"
+  },
+  {
+   "inputs": [],
+   "name": "beneficiary",
+   "outputs": [
+    {
+     "internalType": "address",
+     "name": "",
+     "type": "address"
+    }
+   ],
+   "stateMutability": "view",
+   "type": "function"
+  },
+  {
+   "inputs": [],
+   "name": "cliff",
+   "outputs": [
+    {
+     "internalType": "uint256",
+     "name": "",
+     "type": "uint256"
+    }
+   ],
+   "stateMutability": "view",
+   "type": "function"
+  },
+  {
+   "inputs": [],
+   "name": "duration",
+   "outputs": [
+    {
+     "internalType": "uint256",
+     "name": "",
+     "type": "uint256"
+    }
+   ],
+   "stateMutability": "view",
+   "type": "function"
+  },
+  {
+   "inputs": [],
+   "name": "end",
+   "outputs": [
+    {
+     "internalType": "uint256",
+     "name": "",
+     "type": "uint256"
+    }
+   ],
+   "stateMutability": "view",
+   "type": "function"
+  },
+  {
+   "inputs": [],
+   "name": "locked",
+   "outputs": [
+    {
+     "internalType": "uint256",
+     "name": "",
+     "type": "uint256"
+    }
+   ],
+   "stateMutability": "view",
+   "type": "function"
+  },
+  {
+   "inputs": [],
+   "name": "pendingBeneficiary",
+   "outputs": [
+    {
+     "internalType": "address",
+     "name": "",
+     "type": "address"
+    }
+   ],
+   "stateMutability": "view",
+   "type": "function"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "address",
+     "name": "other",
+     "type": "address"
+    },
+    {
+     "internalType": "address",
+     "name": "to",
+     "type": "address"
+    },
+    {
+     "internalType": "uint256",
+     "name": "amount",
+     "type": "uint256"
+    }
+   ],
+   "name": "recover",
+   "outputs": [],
+   "stateMutability": "nonpayable",
+   "type": "function"
+  },
+  {
+   "inputs": [],
+   "name": "releasable",
+   "outputs": [
+    {
+     "internalType": "uint256",
+     "name": "",
+     "type": "uint256"
+    }
+   ],
+   "stateMutability": "view",
+   "type": "function"
+  },
+  {
+   "inputs": [],
+   "name": "release",
+   "outputs": [],
+   "stateMutability": "nonpayable",
+   "type": "function"
+  },
+  {
+   "inputs": [],
+   "name": "released",
+   "outputs": [
+    {
+     "internalType": "uint256",
+     "name": "",
+     "type": "uint256"
+    }
+   ],
+   "stateMutability": "view",
+   "type": "function"
+  },
+  {
+   "inputs": [],
+   "name": "start",
+   "outputs": [
+    {
+     "internalType": "uint256",
+     "name": "",
+     "type": "uint256"
+    }
+   ],
+   "stateMutability": "view",
+   "type": "function"
+  },
+  {
+   "inputs": [],
+   "name": "token",
+   "outputs": [
+    {
+     "internalType": "address",
+     "name": "",
+     "type": "address"
+    }
+   ],
+   "stateMutability": "view",
+   "type": "function"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "address",
+     "name": "next",
+     "type": "address"
+    }
+   ],
+   "name": "transferBeneficiary",
+   "outputs": [],
+   "stateMutability": "nonpayable",
+   "type": "function"
+  },
+  {
+   "inputs": [
+    {
+     "internalType": "uint256",
+     "name": "timestamp",
+     "type": "uint256"
+    }
+   ],
+   "name": "vestedAt",
+   "outputs": [
+    {
+     "internalType": "uint256",
+     "name": "",
+     "type": "uint256"
+    }
+   ],
+   "stateMutability": "view",
+   "type": "function"
+  }
+ ],
+ "bytecode": "0x6080604052600160075534801561001557600080fd5b50604051610b29380380610b29833981016040819052610034916101d3565b6001600160a01b038516158061005157506001600160a01b038416155b8061006457506001600160a01b0385163b155b156100825760405163d92e233d60e01b815260040160405180910390fd5b8260000361008e574292505b61009c630966018042610221565b8311156100bc57604051636c345c1d60e11b815260040160405180910390fd5b6312cc03008211806100d157506312cc030081115b156100ef57604051636c345c1d60e11b815260040160405180910390fd5b811580156100fb575080155b1561011957604051636c345c1d60e11b815260040160405180910390fd5b801580159061012757508082115b1561014557604051636c345c1d60e11b815260040160405180910390fd5b600080546001600160a01b038088166001600160a01b0319928316178355600180549188169190921681179091556003859055600484905560058390556040519091907f57005c5083fa0952870a7906715a2f6f9ef2d01b4a423e4b3ce59c6129b1a763908290a35050505050610248565b80516001600160a01b03811681146101ce57600080fd5b919050565b600080600080600060a086880312156101eb57600080fd5b6101f4866101b7565b9450610202602087016101b7565b6040870151606088015160809098015196999198509695945092505050565b8082018082111561024257634e487b7160e01b600052601160045260246000fd5b92915050565b6108d2806102576000396000f3fe608060405234801561001057600080fd5b506004361061010b5760003560e01c80638977427a116100a2578063cf30901211610071578063cf309012146101db578063e380626b146101e3578063efbe1c1c146101ee578063fbccedae146101f6578063fc0c546a146101fe57600080fd5b80638977427a146101ab578063925db9d5146101b657806396132521146101c9578063be9a6555146101d257600080fd5b806338af3eed116100de57806338af3eed1461015d578063427db380146101885780634929e1621461019b57806386d1a69f146101a357600080fd5b80630fb5a6b41461011057806313d033c01461012c57806314bbe21c146101355780631ec82cb81461014a575b600080fd5b61011960055481565b6040519081526020015b60405180910390f35b61011960045481565b61014861014336600461076f565b610211565b005b61014861015836600461078a565b61028e565b600154610170906001600160a01b031681565b6040516001600160a01b039091168152602001610123565b600254610170906001600160a01b031681565b61014861036c565b6101486103ef565b610119630966018081565b6101196101c43660046107c7565b6104c2565b61011960065481565b61011960035481565b61011961053b565b6101196312cc030081565b610119610620565b61011961064a565b600054610170906001600160a01b031681565b6001546001600160a01b0316331461023c5760405163644d871f60e01b815260040160405180910390fd5b600280546001600160a01b0319166001600160a01b03838116918217909255600154604051919216907f196dc876dd46aa46f37190c438ea62215e5d33e7f0fb225c9cfbd5194376be5f90600090a350565b6001546001600160a01b031633146102b95760405163644d871f60e01b815260040160405180910390fd5b6000546001600160a01b03908116908416036102e85760405163093e1cdb60e01b815260040160405180910390fd5b6001600160a01b03821661030f5760405163d92e233d60e01b815260040160405180910390fd5b61031a838383610662565b816001600160a01b0316836001600160a01b03167ffff3b3844276f57024e0b42afec1a37f75db36511e43819a4f2a63ab7862b6488360405161035f91815260200190565b60405180910390a3505050565b6002546001600160a01b031633146103975760405163644d871f60e01b815260040160405180910390fd5b60015460405133916001600160a01b0316907f57005c5083fa0952870a7906715a2f6f9ef2d01b4a423e4b3ce59c6129b1a76390600090a3600180546001600160a01b03199081163317909155600280549091169055565b6007546001146104125760405163558a1e0360e11b815260040160405180910390fd5b6002600755600061042161064a565b9050806000036104445760405163b10205ed60e01b815260040160405180910390fd5b806006600082825461045691906107f6565b9091555050600054600154610478916001600160a01b03908116911683610662565b6001546040518281526001600160a01b03909116907fb21fb52d5749b80f3182f8c6992236b5e5576681880914484d7f4c9b062e619e9060200160405180910390a2506001600755565b6000806006546104d061053b565b6104da91906107f6565b90506004546003546104ec91906107f6565b8310156104fc5750600092915050565b610504610620565b83106105105792915050565b600554600354610520908561080f565b61052a9083610822565b6105349190610839565b9392505050565b60008054604080513060248083019190915282518083039091018152604490910182526020810180516001600160e01b03166370a0823160e01b1790529051839283926001600160a01b0390911691610594919061085b565b600060405180830381855afa9150503d80600081146105cf576040519150601f19603f3d011682016040523d82523d6000602084013e6105d4565b606091505b50915091508115806105e7575060208151105b15610605576040516312171d8360e31b815260040160405180910390fd5b80806020019051810190610619919061088a565b9250505090565b600060055460001461063457600554610638565b6004545b60035461064591906107f6565b905090565b6000600654610658426104c2565b610645919061080f565b604080516001600160a01b038481166024830152604480830185905283518084039091018152606490920183526020820180516001600160e01b031663a9059cbb60e01b17905291516000928392908716916106be919061085b565b6000604051808303816000865af19150503d80600081146106fb576040519150601f19603f3d011682016040523d82523d6000602084013e610700565b606091505b509150915081158061072e575080511580159061072e57508080602001905181019061072c91906108a3565b155b1561074c576040516312171d8360e31b815260040160405180910390fd5b5050505050565b80356001600160a01b038116811461076a57600080fd5b919050565b60006020828403121561078157600080fd5b61053482610753565b60008060006060848603121561079f57600080fd5b6107a884610753565b92506107b660208501610753565b929592945050506040919091013590565b6000602082840312156107d957600080fd5b5035919050565b634e487b7160e01b600052601160045260246000fd5b80820180821115610809576108096107e0565b92915050565b81810381811115610809576108096107e0565b8082028115828204841417610809576108096107e0565b60008261085657634e487b7160e01b600052601260045260246000fd5b500490565b6000825160005b8181101561087c5760208186018101518583015201610862565b506000920191825250919050565b60006020828403121561089c57600080fd5b5051919050565b6000602082840312156108b557600080fd5b8151801515811461053457600080fdfea164736f6c634300081c000a",
+ "deployedBytecode": "0x608060405234801561001057600080fd5b506004361061010b5760003560e01c80638977427a116100a2578063cf30901211610071578063cf309012146101db578063e380626b146101e3578063efbe1c1c146101ee578063fbccedae146101f6578063fc0c546a146101fe57600080fd5b80638977427a146101ab578063925db9d5146101b657806396132521146101c9578063be9a6555146101d257600080fd5b806338af3eed116100de57806338af3eed1461015d578063427db380146101885780634929e1621461019b57806386d1a69f146101a357600080fd5b80630fb5a6b41461011057806313d033c01461012c57806314bbe21c146101355780631ec82cb81461014a575b600080fd5b61011960055481565b6040519081526020015b60405180910390f35b61011960045481565b61014861014336600461076f565b610211565b005b61014861015836600461078a565b61028e565b600154610170906001600160a01b031681565b6040516001600160a01b039091168152602001610123565b600254610170906001600160a01b031681565b61014861036c565b6101486103ef565b610119630966018081565b6101196101c43660046107c7565b6104c2565b61011960065481565b61011960035481565b61011961053b565b6101196312cc030081565b610119610620565b61011961064a565b600054610170906001600160a01b031681565b6001546001600160a01b0316331461023c5760405163644d871f60e01b815260040160405180910390fd5b600280546001600160a01b0319166001600160a01b03838116918217909255600154604051919216907f196dc876dd46aa46f37190c438ea62215e5d33e7f0fb225c9cfbd5194376be5f90600090a350565b6001546001600160a01b031633146102b95760405163644d871f60e01b815260040160405180910390fd5b6000546001600160a01b03908116908416036102e85760405163093e1cdb60e01b815260040160405180910390fd5b6001600160a01b03821661030f5760405163d92e233d60e01b815260040160405180910390fd5b61031a838383610662565b816001600160a01b0316836001600160a01b03167ffff3b3844276f57024e0b42afec1a37f75db36511e43819a4f2a63ab7862b6488360405161035f91815260200190565b60405180910390a3505050565b6002546001600160a01b031633146103975760405163644d871f60e01b815260040160405180910390fd5b60015460405133916001600160a01b0316907f57005c5083fa0952870a7906715a2f6f9ef2d01b4a423e4b3ce59c6129b1a76390600090a3600180546001600160a01b03199081163317909155600280549091169055565b6007546001146104125760405163558a1e0360e11b815260040160405180910390fd5b6002600755600061042161064a565b9050806000036104445760405163b10205ed60e01b815260040160405180910390fd5b806006600082825461045691906107f6565b9091555050600054600154610478916001600160a01b03908116911683610662565b6001546040518281526001600160a01b03909116907fb21fb52d5749b80f3182f8c6992236b5e5576681880914484d7f4c9b062e619e9060200160405180910390a2506001600755565b6000806006546104d061053b565b6104da91906107f6565b90506004546003546104ec91906107f6565b8310156104fc5750600092915050565b610504610620565b83106105105792915050565b600554600354610520908561080f565b61052a9083610822565b6105349190610839565b9392505050565b60008054604080513060248083019190915282518083039091018152604490910182526020810180516001600160e01b03166370a0823160e01b1790529051839283926001600160a01b0390911691610594919061085b565b600060405180830381855afa9150503d80600081146105cf576040519150601f19603f3d011682016040523d82523d6000602084013e6105d4565b606091505b50915091508115806105e7575060208151105b15610605576040516312171d8360e31b815260040160405180910390fd5b80806020019051810190610619919061088a565b9250505090565b600060055460001461063457600554610638565b6004545b60035461064591906107f6565b905090565b6000600654610658426104c2565b610645919061080f565b604080516001600160a01b038481166024830152604480830185905283518084039091018152606490920183526020820180516001600160e01b031663a9059cbb60e01b17905291516000928392908716916106be919061085b565b6000604051808303816000865af19150503d80600081146106fb576040519150601f19603f3d011682016040523d82523d6000602084013e610700565b606091505b509150915081158061072e575080511580159061072e57508080602001905181019061072c91906108a3565b155b1561074c576040516312171d8360e31b815260040160405180910390fd5b5050505050565b80356001600160a01b038116811461076a57600080fd5b919050565b60006020828403121561078157600080fd5b61053482610753565b60008060006060848603121561079f57600080fd5b6107a884610753565b92506107b660208501610753565b929592945050506040919091013590565b6000602082840312156107d957600080fd5b5035919050565b634e487b7160e01b600052601160045260246000fd5b80820180821115610809576108096107e0565b92915050565b81810381811115610809576108096107e0565b8082028115828204841417610809576108096107e0565b60008261085657634e487b7160e01b600052601260045260246000fd5b500490565b6000825160005b8181101561087c5760208186018101518583015201610862565b506000920191825250919050565b60006020828403121561089c57600080fd5b5051919050565b6000602082840312156108b557600080fd5b8151801515811461053457600080fdfea164736f6c634300081c000a",
+ "source": "// SPDX-License-Identifier: MIT\npragma solidity 0.8.28;\n\n/// @title PromisVesting\n/// @notice Locks a token for one beneficiary and releases it over time: nothing before the cliff, then linearly until the end.\n///         With a duration of zero it is a plain time lock: everything unlocks at the cliff.\n/// @dev Design rules, each covered by tests:\n///  - Nobody can take the locked tokens out early or cancel the schedule. There is no owner and no admin.\n///  - Everything the contract ever receives of the token follows the same schedule, whoever sends it and whenever.\n///  - Anyone may trigger a release. The tokens always go to the beneficiary.\n///  - The beneficiary can hand the position to another wallet in two steps, and rescue other tokens sent by mistake.\n///  - No immutables: the runtime bytecode is identical for every deployment and can be verified byte for byte.\ncontract PromisVesting {\n    address public token;\n    address public beneficiary;\n    address public pendingBeneficiary;\n    uint256 public start;\n    uint256 public cliff; // seconds after start before anything unlocks\n    uint256 public duration; // seconds after start until everything is unlocked (0 = everything at the cliff)\n    uint256 public released;\n    uint256 private _entered = 1;\n\n    uint256 public constant MAX_SPAN = 10 * 365 days;\n    uint256 public constant MAX_START_DELAY = 5 * 365 days;\n\n    event Released(address indexed beneficiary, uint256 amount);\n    event Recovered(address indexed token, address indexed to, uint256 amount);\n    event BeneficiaryTransferStarted(address indexed from, address indexed to);\n    event BeneficiaryTransferred(address indexed from, address indexed to);\n\n    error NotBeneficiary();\n    error ZeroAddress();\n    error BadSchedule();\n    error NothingToRelease();\n    error ProtectedToken();\n    error Reentrancy();\n    error TransferFailed();\n\n    /// @param start_ Unix time the schedule starts at. Zero means now.\n    constructor(address token_, address beneficiary_, uint256 start_, uint256 cliff_, uint256 duration_) {\n        if (token_ == address(0) || beneficiary_ == address(0) || token_.code.length == 0) revert ZeroAddress();\n        if (start_ == 0) start_ = block.timestamp;\n        if (start_ > block.timestamp + MAX_START_DELAY) revert BadSchedule();\n        if (cliff_ > MAX_SPAN || duration_ > MAX_SPAN) revert BadSchedule();\n        if (cliff_ == 0 && duration_ == 0) revert BadSchedule();\n        if (duration_ != 0 && cliff_ > duration_) revert BadSchedule();\n        token = token_;\n        beneficiary = beneficiary_;\n        start = start_;\n        cliff = cliff_;\n        duration = duration_;\n        emit BeneficiaryTransferred(address(0), beneficiary_);\n    }\n\n    /// @notice The moment everything is unlocked.\n    function end() public view returns (uint256) {\n        return start + (duration == 0 ? cliff : duration);\n    }\n\n    /// @notice Tokens still held by the contract.\n    function locked() public view returns (uint256) {\n        (bool ok, bytes memory data) = token.staticcall(abi.encodeWithSelector(0x70a08231, address(this)));\n        if (!ok || data.length < 32) revert TransferFailed();\n        return abi.decode(data, (uint256));\n    }\n\n    /// @notice How much of everything received so far has unlocked at `timestamp`.\n    function vestedAt(uint256 timestamp) public view returns (uint256) {\n        uint256 total = locked() + released;\n        if (timestamp < start + cliff) return 0;\n        if (timestamp >= end()) return total;\n        return (total * (timestamp - start)) / duration;\n    }\n\n    /// @notice What can be released right now.\n    function releasable() public view returns (uint256) {\n        return vestedAt(block.timestamp) - released;\n    }\n\n    /// @notice Send everything that has unlocked to the beneficiary. Anyone can call this.\n    function release() external {\n        if (_entered != 1) revert Reentrancy();\n        _entered = 2;\n        uint256 amount = releasable();\n        if (amount == 0) revert NothingToRelease();\n        released += amount;\n        _send(token, beneficiary, amount);\n        emit Released(beneficiary, amount);\n        _entered = 1;\n    }\n\n    /// @notice Rescue a different token that was sent here by mistake. The locked token can never be rescued.\n    function recover(address other, address to, uint256 amount) external {\n        if (msg.sender != beneficiary) revert NotBeneficiary();\n        if (other == token) revert ProtectedToken();\n        if (to == address(0)) revert ZeroAddress();\n        _send(other, to, amount);\n        emit Recovered(other, to, amount);\n    }\n\n    function transferBeneficiary(address next) external {\n        if (msg.sender != beneficiary) revert NotBeneficiary();\n        pendingBeneficiary = next;\n        emit BeneficiaryTransferStarted(beneficiary, next);\n    }\n\n    function acceptBeneficiary() external {\n        if (msg.sender != pendingBeneficiary) revert NotBeneficiary();\n        emit BeneficiaryTransferred(beneficiary, msg.sender);\n        beneficiary = msg.sender;\n        pendingBeneficiary = address(0);\n    }\n\n    function _send(address asset, address to, uint256 amount) private {\n        (bool ok, bytes memory data) = asset.call(abi.encodeWithSelector(0xa9059cbb, to, amount));\n        if (!ok || (data.length != 0 && !abi.decode(data, (bool)))) revert TransferFailed();\n    }\n}\n"
+}

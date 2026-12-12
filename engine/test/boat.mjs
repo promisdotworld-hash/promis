@@ -1,0 +1,9 @@
+// A boat: it lies in the water, sails only on water, and puts you ashore when you step off.
+export default async ({ p, sleep, shot }) => { await sleep(Number(process.env.W || 24000));
+  const a = await p.evaluate(() => { localStorage.clear(); document.querySelector(".pg-over button")?.click(); const g = game, P = g.player, w = g.world, run = (n) => { for (let i = 0; i < n; i++) g.step(0.05); }, key = (t, c) => window.dispatchEvent(new KeyboardEvent(t, { code: c })); run(5); P.invuln = 1e9; for (const m of g.monsters) m.def.aggro = 0;
+    const boats = g.cars.filter((k) => k.def.boat), k = boats[0]; if (!k) return { boats: 0, cars: g.cars.length }; const out = { boats: boats.length, lands: g.cars.length - boats.length, afloat: boats.every((b) => w.ground(b.x, b.z, 200) < w.seaY - 0.6), fromStart: +Math.hypot(k.x - w.spawn.x, k.z - w.spawn.z).toFixed(0) };
+    g.teleport(k.x + 3, k.z); run(2); key("keydown", "KeyE"); key("keyup", "KeyE"); run(2); out.aboard = P.car === k; const x0 = k.x, z0 = k.z; let dry = 0; key("keydown", "KeyW"); for (let i = 0; i < 140; i++) { run(1); if (w.ground(k.x, k.z, 200) > w.seaY - 0.4) dry++; if (i === 60) { key("keydown", "KeyD"); } if (i === 90) key("keyup", "KeyD"); } key("keyup", "KeyW"); out.sailed = +Math.hypot(k.x - x0, k.z - z0).toFixed(1); out.everOnLand = dry; out.floatsAt = +(k.y - w.seaY).toFixed(2);
+    g.cam.dist = 12; return out; });
+  console.log("BOAT " + JSON.stringify(a)); await sleep(1500); await shot("boat");
+  const b = await p.evaluate(() => { const g = game, P = g.player, w = g.world, k = P.car; window.dispatchEvent(new KeyboardEvent("keydown", { code: "KeyE" })); window.dispatchEvent(new KeyboardEvent("keyup", { code: "KeyE" })); for (let i = 0; i < 3; i++) g.step(0.05); return { off: !P.car, onLand: w.ground(P.x, P.z, 200) > w.seaY, shoreWas: k ? +Math.hypot(P.x - k.x, P.z - k.z).toFixed(1) : null }; });
+  console.log("ASHORE " + JSON.stringify(b)); };

@@ -1,0 +1,3 @@
+export default async ({ p, sleep, shot }) => { await sleep(17000); await p.evaluate(() => { localStorage.clear(); document.querySelector(".pg-over button")?.click(); }); await sleep(500);
+  await p.evaluate(() => { const g = game, P = g.player, w = g.world, R = g.renderer, r0 = R.render.bind(R); for (let i = 0; i < 20; i++) g.step(1 / 60); g.dress && g.dress.update && g.dress.update(0.3, performance.now()); const y = w.ground(P.x, P.z, 200); R.render = (s, c) => { c.position.set(P.x - 14, y + 11, P.z + 14); c.lookAt(P.x + 10, y, P.z - 10); c.updateMatrixWorld(); r0(s, c); }; });
+  await sleep(3000); await shot(process.env.TAG || "clim"); };

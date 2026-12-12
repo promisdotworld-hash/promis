@@ -1,0 +1,2 @@
+export default async ({ p, sleep, shot }) => { await sleep(17000); await p.evaluate(() => { localStorage.clear(); document.querySelector(".pg-over button")?.click(); }); await sleep(4000);
+  const n = await p.evaluate(() => { const g = window.game; return { sc: g && g.world && g.world.scene ? g.world.scene.children.length : -1 }; }); console.log("FILL", JSON.stringify(n)); await shot(process.env.TAG || "fill"); };

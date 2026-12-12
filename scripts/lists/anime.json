@@ -1,0 +1,68 @@
+[
+ {
+  "id": "kaito",
+  "out": "public/games/nextlevel/kaito.glb",
+  "kind": "character",
+  "engine": "tripo",
+  "budget": 32000,
+  "tex": 2048,
+  "tripo": {
+   "model": "v3.1-20260211",
+   "face_limit": 80000,
+   "texture_quality": "detailed",
+   "geometry_quality": "detailed"
+  },
+  "prompt": "An original anime action hero for a 3D fighting game, drawn like a high-end anime arena fighter character model (cel shaded anime 3D, crisp clean shapes, bold saturated colours). A lean young martial artist: tall sharp spiky silver-white hair with electric blue tips swept back, determined amber eyes, a short open midnight-blue battle jacket with gold trim and a high collar, a long crimson scarf, black fitted undershirt, wrapped forearms and fingerless gloves, a glowing blue rune tattoo on the left forearm, dark grey baggy training trousers tied at the ankles, sturdy wrapped sandals with shin guards. Heroic anime proportions, normal human body (not chibi). Standing straight facing the camera in a relaxed A-pose with the arms held well away from the body and the legs apart, empty open hands, full body from head to feet, plain light grey background, soft even studio lighting",
+  "turn": 3,
+  "flat": true,
+  "lift": 0.8,
+  "rigOpt": {
+   "armAt": 0.2,
+   "shoulder": 0.6
+  }
+ },
+ {
+  "id": "ren",
+  "out": "public/games/nextlevel/ren.glb",
+  "kind": "character",
+  "engine": "tripo",
+  "budget": 32000,
+  "tex": 2048,
+  "tripo": {
+   "model": "v3.1-20260211",
+   "face_limit": 80000,
+   "texture_quality": "detailed",
+   "geometry_quality": "detailed"
+  },
+  "prompt": "An original anime action game character model for a 3D arena fighter (cel shaded anime 3D, crisp clean shapes, bold colours): Master Ren, an old martial arts master. Tall and wiry, a long white beard and long white eyebrows, a white topknot, kind sharp grey eyes, a weathered tanned face. A sleeveless dark green training robe with a wide orange sash, white wrapped forearms, loose cream trousers tied at the ankles, straw sandals, a string of wooden prayer beads around the neck. Standing straight facing the camera in a relaxed A-pose with the arms held well away from the body and the legs apart, empty open hands, full body from head to feet, plain light grey background, soft even studio lighting",
+  "turn": 3,
+  "flat": true,
+  "lift": 0.8,
+  "rigOpt": {
+   "armAt": 0.2,
+   "shoulder": 0.6
+  }
+ },
+ {
+  "id": "vor",
+  "out": "public/games/nextlevel/vor.glb",
+  "kind": "character",
+  "engine": "tripo",
+  "budget": 32000,
+  "tex": 2048,
+  "tripo": {
+   "model": "v3.1-20260211",
+   "face_limit": 80000,
+   "texture_quality": "detailed",
+   "geometry_quality": "detailed"
+  },
+  "prompt": "An original anime action game villain model for a 3D arena fighter (cel shaded anime 3D, crisp clean shapes, bold colours): Captain Vor of the Hollow Moon raiders. A big muscular warrior, wild dark crimson hair swept back, a jagged scar across one eye, glowing red eyes, a black half-mask over the mouth with a crescent moon emblem, heavy dark armour of black lacquered plates with crimson trim on the shoulders and chest, a tattered dark purple cape, armoured gauntlets, dark baggy trousers, armoured boots. Menacing and confident. Standing straight facing the camera in a relaxed A-pose with the arms held well away from the body and the legs apart, empty open hands, full body from head to feet, plain light grey background, soft even studio lighting",
+  "turn": 3,
+  "flat": true,
+  "lift": 0.8,
+  "rigOpt": {
+   "armAt": 0.2,
+   "shoulder": 0.6
+  }
+ }
+]

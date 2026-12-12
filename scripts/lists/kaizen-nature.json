@@ -1,0 +1,62 @@
+[
+ {
+  "id": "kz-tree-round",
+  "out": "public/games/kaizen/tree-round.glb",
+  "kind": "nature",
+  "styleRef": "node_modules/_to_delete/hq/refs/kaito.png",
+  "styleNote": "Keep exactly the art style and rendering of the reference image (a polished cel shaded anime 3D game asset with crisp clean shapes, bold saturated colours and soft even studio lighting), but draw a completely different subject, NOT a person:",
+  "prompt": "An original anime countryside tree in a classic hand painted cartoon adventure style: a short sturdy brown trunk and a big round bushy crown made of a few large soft clumps of bright saturated green leaves, clean simple cel shaded shapes with a lighter green top and a darker green underside. One single object only, the whole object visible and centred, seen from a three quarter view from slightly above, standing on nothing, on a plain light grey background, no ground, no people, no text.",
+  "tex": 1024,
+  "budget": 40000
+ },
+ {
+  "id": "kz-tree-tall",
+  "out": "public/games/kaizen/tree-tall.glb",
+  "kind": "nature",
+  "styleRef": "node_modules/_to_delete/hq/refs/kaito.png",
+  "styleNote": "Keep exactly the art style and rendering of the reference image (a polished cel shaded anime 3D game asset with crisp clean shapes, bold saturated colours and soft even studio lighting), but draw a completely different subject, NOT a person:",
+  "prompt": "An original anime forest tree: a tall straight trunk and a crown of three stacked rounded leaf clumps getting smaller toward the top, deep emerald green with lighter tips, clean cel shaded shapes like a hand drawn ninja forest. One single object only, the whole object visible and centred, seen from a three quarter view from slightly above, standing on nothing, on a plain light grey background, no ground, no people, no text.",
+  "tex": 1024,
+  "budget": 40000
+ },
+ {
+  "id": "kz-tree-ancient",
+  "out": "public/games/kaizen/tree-ancient.glb",
+  "kind": "nature",
+  "styleRef": "node_modules/_to_delete/hq/refs/kaito.png",
+  "styleNote": "Keep exactly the art style and rendering of the reference image (a polished cel shaded anime 3D game asset with crisp clean shapes, bold saturated colours and soft even studio lighting), but draw a completely different subject, NOT a person:",
+  "prompt": "An original anime giant ancient forest tree: a massive wide trunk with thick twisting roots spreading over the ground, a huge spreading crown of big round green leaf clumps, mossy bark, clean cel shaded shapes, a sacred rope tied around the trunk. One single object only, the whole object visible and centred, seen from a three quarter view from slightly above, standing on nothing, on a plain light grey background, no ground, no people, no text.",
+  "tex": 1024,
+  "budget": 40000
+ },
+ {
+  "id": "kz-spire",
+  "out": "public/games/kaizen/spire.glb",
+  "kind": "nature",
+  "styleRef": "node_modules/_to_delete/hq/refs/kaito.png",
+  "styleNote": "Keep exactly the art style and rendering of the reference image (a polished cel shaded anime 3D game asset with crisp clean shapes, bold saturated colours and soft even studio lighting), but draw a completely different subject, NOT a person:",
+  "prompt": "An original anime fantasy rock spire: a very tall narrow stone pillar of layered tan and ochre rock strata rising like a tower, a flat top covered with bright green grass and two small round trees, a few ledges, clean cel shaded shapes in a classic cartoon adventure style. One single object only, the whole object visible and centred, seen from a three quarter view from slightly above, standing on nothing, on a plain light grey background, no ground, no people, no text.",
+  "tex": 1024,
+  "budget": 40000
+ },
+ {
+  "id": "kz-mesa",
+  "out": "public/games/kaizen/mesa.glb",
+  "kind": "nature",
+  "styleRef": "node_modules/_to_delete/hq/refs/kaito.png",
+  "styleNote": "Keep exactly the art style and rendering of the reference image (a polished cel shaded anime 3D game asset with crisp clean shapes, bold saturated colours and soft even studio lighting), but draw a completely different subject, NOT a person:",
+  "prompt": "An original anime fantasy mesa: a wide tall flat topped rock plateau with steep layered tan and reddish cliff sides, the flat top covered with bright green grass and a few round trees, clean cel shaded shapes in a classic cartoon adventure style. One single object only, the whole object visible and centred, seen from a three quarter view from slightly above, standing on nothing, on a plain light grey background, no ground, no people, no text.",
+  "tex": 1024,
+  "budget": 40000
+ },
+ {
+  "id": "kz-cliff",
+  "out": "public/games/kaizen/cliff.glb",
+  "kind": "nature",
+  "styleRef": "node_modules/_to_delete/hq/refs/kaito.png",
+  "styleNote": "Keep exactly the art style and rendering of the reference image (a polished cel shaded anime 3D game asset with crisp clean shapes, bold saturated colours and soft even studio lighting), but draw a completely different subject, NOT a person:",
+  "prompt": "An original anime fantasy cliff wall section: a long tall wall of stacked grey blue rock blocks with green grass and bushes along the top edge and a thin white waterfall falling down the middle, clean cel shaded shapes. One single object only, the whole object visible and centred, seen from a three quarter view from slightly above, standing on nothing, on a plain light grey background, no ground, no people, no text.",
+  "tex": 1024,
+  "budget": 40000
+ }
+]

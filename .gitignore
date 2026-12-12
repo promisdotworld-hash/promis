@@ -1,0 +1,24 @@
+node_modules
+.next
+.data
+.env
+.env.local
+.vercel
+*.tsbuildinfo
+next-env.d.ts
+.env*
+
+# kept off the public repo (12 Dec 2026): internal notes, screenshots, old backups, test leftovers
+Claude outputs/
+*.tgz
+HANDOFF.md
+promis handoff.md
+motion-e2e.glb
+.DS_Store
+
+# local working files
+scripts/_pt/
+__pycache__/
+README.old.md
+!.env.example
+.nm-link-delete-me
