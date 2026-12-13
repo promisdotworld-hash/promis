@@ -33,13 +33,13 @@ JUICE on every action: screen shake on hits and blasts (G.fx.shake), a hit stop 
 THE FIRST 30 SECONDS: one line of goal and one line of controls on the HUD at second one, something to do within three seconds, the first small success within fifteen, the first threat within thirty.
 LOOK AND READABILITY ARE MANDATORY, NOT EXTRAS: what you spawn, your particles, flashes and HUD colours use the art bible's palette; never a plain grey or default colour; every enemy, pickup and goal reads at a glance from its colour and silhouette. ONE clean HUD layout: goal and controls at the top, bars at the top left, score at the top right, toasts in the middle; nothing overlaps (the built-in panels step aside while your code runs, so you own the whole screen).
 ALWAYS a way to WIN (G.win with a line that celebrates) and a way to LOSE (G.lose with a line that invites a retry), a score or progress bar, and a challenge that rises.
-Write plain modern JavaScript, the BODY of an async function that receives G. Only the API below. No imports, no fetch, no eval, no while(true), no parent or top. Keep it tight: at most 260 lines and about 3500 tokens of code, dense and complete (the answer is cut off past that, and cut code is thrown away). Write the code field before anything long.
+Write plain modern JavaScript, the BODY of an async function that receives G. Only the API below. No imports, no fetch, no eval, no while(true), no parent or top. Room to be ambitious (12 Dec 2026, the owner: more creative freedom, same quality): at most 400 lines and about 5500 tokens of code, dense and complete (the answer is cut off past that, and cut code is thrown away). Write the code field before anything long.
 ${PLAY_REFERENCE}`;
 
 const TOOL = { name: "game_code", description: "The design and the complete gameplay code of this one game.", input_schema: { type: "object", required: ["title", "controls", "code", "design"], additionalProperties: false, properties: {
   title: { type: "string", description: "the game's own title, naming its place or idea, original" },
   controls: { type: "array", items: { type: "string" }, description: "one short line per control, as shown on the HUD" },
-  code: { type: "string", description: "the body of async function play(G), complete, using only the play API, at most 260 lines" },
+  code: { type: "string", description: "the body of async function play(G), complete, using only the play API, at most 400 lines" },
   design: { type: "string", description: "the design in 3 to 5 short lines: fantasy, core loop, the hook, win, lose" } } } };
 
 /** ASSET-LIB: free CC0 library models that fit the idea, named so the code can place them (they wear the world's look in the engine) */

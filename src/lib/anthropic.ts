@@ -53,6 +53,10 @@ const readUsage = (u: any, usage: ModelUsage) => { // eslint-disable-line @types
 // so the budget is raised to leave room for them.
 const OA_URL = "https://api.openai.com/v1/responses";
 export const isOpenAI = (model: string | undefined) => /^gpt-|^o\d/.test(String(model ?? ""));
+/** When OpenAI does not answer (down, refused, timed out, no usable answer), the same call goes to this model instead, if its key is set. */
+export const fallbackModel = () => (process.env.ANTHROPIC_API_KEY ? process.env.PROMIS_FALLBACK_MODEL || "claude-opus-5-5" : null);
+const canFallBack = (e: unknown, signal?: AbortSignal) => !signal?.aborted && !/canceled/i.test(String((e as Error)?.message ?? e)) && !!fallbackModel();
+const fellBack = (e: unknown) => console.warn(`[model] OpenAI did not answer (${String((e as { detail?: string; message?: string })?.detail ?? (e as Error)?.message ?? e).slice(0, 160)}): using ${fallbackModel()}`);
 const oaHeaders = () => ({ "content-type": "application/json", authorization: `Bearer ${process.env.OPENAI_API_KEY ?? ""}` });
 const oaEffort = () => (["low", "medium", "high", "xhigh", "max"].includes(String(process.env.PROMIS_REASONING)) ? String(process.env.PROMIS_REASONING) : "medium");
 const oaBudget = (n: number | undefined, base: number) => Math.max(16000, (n ?? base) * 3);
@@ -156,7 +160,7 @@ export function repair(value: unknown, schema: object | undefined): unknown {
 }
 
 export async function callTool<T>(opts: { system: string; user: string; images?: { mediaType: "image/jpeg" | "image/png"; data: string }[]; tool: { name: string; description: string; input_schema: object }; maxTokens?: number; signal?: AbortSignal; meter?: Meter; /** a cheaper model for small, many calls (a person talking) */ model?: string }): Promise<{ input: T; usage: ModelUsage }> {
-  if (isOpenAI(opts.model ?? modelName())) { const r = await oaCallTool<T>(opts); return { input: r.input, usage: r.usage }; }
+  if (isOpenAI(opts.model ?? modelName())) { try { const r = await oaCallTool<T>(opts); return { input: r.input, usage: r.usage }; } catch (e) { if (!canFallBack(e, opts.signal)) throw e; fellBack(e); return callTool<T>({ ...opts, model: fallbackModel()! }); } }
   const usage: ModelUsage = { inputTokens: 0, outputTokens: 0 };
   const t0 = Date.now(); let ok = false, retries = 0;
   try {
@@ -176,15 +180,15 @@ export async function callTool<T>(opts: { system: string; user: string; images?:
 }
 
 /** Streaming text completion. onDelta receives the accumulated text so far. */
-export async function streamText(opts: { system: string; /** Identical across the files of a build: cached by the provider. */ shared?: string; /** Called when the first bytes arrive, which is when the cached prefix becomes usable by other requests. */ onFirst?: () => void; user: string; /** pictures sent before the words (free mode: the game as it ran) */ images?: { mediaType: "image/jpeg" | "image/png"; data: string }[]; maxTokens?: number; signal?: AbortSignal; onDelta?: (text: string) => void; meter?: Meter }): Promise<{ text: string; usage: ModelUsage; truncated: boolean }> {
-  if (isOpenAI(modelName())) return oaStreamText(opts);
+export async function streamText(opts: { system: string; /** Identical across the files of a build: cached by the provider. */ shared?: string; /** Called when the first bytes arrive, which is when the cached prefix becomes usable by other requests. */ onFirst?: () => void; user: string; /** another model than CORE_MODEL (the fallback) */ model?: string; /** pictures sent before the words (free mode: the game as it ran) */ images?: { mediaType: "image/jpeg" | "image/png"; data: string }[]; maxTokens?: number; signal?: AbortSignal; onDelta?: (text: string) => void; meter?: Meter }): Promise<{ text: string; usage: ModelUsage; truncated: boolean }> {
+  if (isOpenAI(opts.model ?? modelName())) { try { return await oaStreamText(opts); } catch (e) { if (!canFallBack(e, opts.signal)) throw e; fellBack(e); return streamText({ ...opts, model: fallbackModel()! }); } }
   const t0 = Date.now(); let ok = false, final = false, text = "", retries = 0;
   const usage: ModelUsage = { inputTokens: 0, outputTokens: 0 };
   try {
   // File writing follows a detailed brief, so extended thinking is switched off: it is faster and the whole token budget goes to the file.
   // Models that do not accept the option get the same request without it.
   const send = async (thinking: boolean, cache: boolean) => {
-    const sent = await post({ model: modelName(), max_tokens: opts.maxTokens ?? 12000, stream: true, ...(thinking ? {} : { thinking: { type: "between_tools" } }), system: sys(opts.system, opts.shared, cache), messages: [{ role: "user", content: opts.images?.length ? [...opts.images.map((i) => ({ type: "image", source: { type: "base64", media_type: i.mediaType, data: i.data } })), { type: "text", text: opts.user }] : opts.user }] }, opts.signal);
+    const sent = await post({ model: opts.model ?? modelName(), max_tokens: opts.maxTokens ?? 12000, stream: true, ...(thinking ? {} : { thinking: { type: "between_tools" } }), system: sys(opts.system, opts.shared, cache), messages: [{ role: "user", content: opts.images?.length ? [...opts.images.map((i) => ({ type: "image", source: { type: "base64", media_type: i.mediaType, data: i.data } })), { type: "text", text: opts.user }] : opts.user }] }, opts.signal);
     retries += sent.retries; return sent.res;
   };
   let res = await send(false, true);
@@ -215,7 +219,7 @@ export async function streamText(opts: { system: string; /** Identical across th
   } finally {
     // A canceled or failed stream is still billed for what was produced. Without a final count, estimate it from the text.
     const est = !final && text.length > 0; if (est) usage.outputTokens = Math.ceil(text.length / 3.3);
-    record(opts.meter, t0, usage, ok, est, retries); opts.onFirst?.();
+    record(opts.meter, t0, usage, ok, est, retries, opts.model); opts.onFirst?.();
   }
 }
 
@@ -224,7 +228,7 @@ export async function streamText(opts: { system: string; /** Identical across th
     With thinking off the same brief gives the tool answer in about 50 s. Streaming keeps a long answer alive (no idle cut) and lets the
     caller see how far it got. A model that does not take the option gets the same request without it. */
 export async function callToolStream<T>(opts: { system: string; user: string; tool: { name: string; description: string; input_schema: object }; maxTokens?: number; signal?: AbortSignal; meter?: Meter; model?: string; onProgress?: (chars: number) => void }): Promise<{ input: T; usage: ModelUsage; truncated: boolean; ms: number; firstMs: number }> {
-  if (isOpenAI(opts.model ?? modelName())) { const t1 = Date.now(), r = await oaCallTool<T>(opts); opts.onProgress?.(1); return { input: r.input, usage: r.usage, truncated: false, ms: Date.now() - t1, firstMs: Date.now() - t1 }; }
+  if (isOpenAI(opts.model ?? modelName())) { const t1 = Date.now(); try { const r = await oaCallTool<T>(opts); opts.onProgress?.(1); return { input: r.input, usage: r.usage, truncated: false, ms: Date.now() - t1, firstMs: Date.now() - t1 }; } catch (e) { if (!canFallBack(e, opts.signal)) throw e; fellBack(e); return callToolStream<T>({ ...opts, model: fallbackModel()! }); } }
   const usage: ModelUsage = { inputTokens: 0, outputTokens: 0 }; const t0 = Date.now(); let ok = false, final = false, retries = 0, json = "", firstMs = 0, truncated = false, inTool = false;
   try {
     const system = `${opts.system}\n\nRespond only by calling the ${opts.tool.name} tool. Do not answer in prose.`;
@@ -254,7 +258,7 @@ export const stripFences = (s: string) => s.replace(/^\s*```[a-zA-Z]*\s*\n/, "")
  * search results are passed back exactly as they came (their encrypted parts must not be altered). Web fetch is never offered.
  */
 export async function callToolSearch<T>(opts: { system: string; user: string; tool: { name: string; description: string; input_schema: object }; maxTokens?: number; signal?: AbortSignal; meter?: Meter; model?: string; search?: { maxUses: number } | null }): Promise<{ input: T; usage: ModelUsage; searches: number; sources: string[] }> {
-  if (isOpenAI(opts.model ?? modelName())) return oaCallTool<T>(opts);
+  if (isOpenAI(opts.model ?? modelName())) { try { return await oaCallTool<T>(opts); } catch (e) { if (!canFallBack(e, opts.signal)) throw e; fellBack(e); return callToolSearch<T>({ ...opts, model: fallbackModel()! }); } }
   const usage: ModelUsage = { inputTokens: 0, outputTokens: 0 }, sources: string[] = [];
   const t0 = Date.now(); let ok = false, retries = 0, searches = 0;
   const tools: object[] = [opts.tool]; if (opts.search && opts.search.maxUses > 0) tools.push({ type: "web_search_20250305", name: "web_search", max_uses: opts.search.maxUses });

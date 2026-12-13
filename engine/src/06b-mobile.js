@@ -21,3 +21,16 @@ let pkCrumbLast = "", pkCrumbInfo = null;
 function pkCrumbOut(s) { if (!PK_SMALL) return; try { if (s) pkCrumbLast = s; const L = globalThis.PROMIS_LOAD, i = pkCrumbInfo && pkCrumbInfo.info, m = i ? `tex=${i.memory.textures} geo=${i.memory.geometries} calls=${i.render.calls} tris=${i.render.triangles}` : ""; parent.postMessage({ promisCrumb: `${pkCrumbLast} models=${L ? `${L.done}/${L.want}` : "?"} ${m}`.trim() }, "*"); } catch (e) {} }
 if (PK_SMALL && typeof setInterval === "function") setInterval(() => pkCrumbOut(""), 2000);
 try { (globalThis.__pkTest ||= {}).mobile = { small: PK_SMALL, strong: PK_STRONG, max: PK_TEX_MAX, shrink: pkShrinkTextures }; } catch (e) {}
+
+/* 12 Dec 2026 (the owner: "varför är mina karaktärer genomskinliga"): some made models come with every material set to blend
+   (alpha BLEND at full opacity). Blended surfaces are drawn without depth, so a figure shows its own back through its front and looks
+   see-through. A material that is blended but (nearly) fully opaque is made solid: depth on, and any alpha in its texture cut at the
+   edge instead of blended. Real glass (clearly lower opacity) is left as it is. */
+function pkSolidSkin(root) {
+  if (!root || !root.traverse) return 0; let n = 0;
+  root.traverse((m) => { if (!m.isMesh) return; for (const mat of Array.isArray(m.material) ? m.material : [m.material]) {
+    if (!mat || !mat.transparent || (mat.opacity != null && mat.opacity < 0.9)) continue;
+    mat.transparent = false; mat.opacity = 1; mat.depthWrite = true; if (mat.map || mat.alphaMap) mat.alphaTest = Math.max(mat.alphaTest || 0, 0.5); mat.needsUpdate = true; n++; } });
+  return n;
+}
+try { (globalThis.__pkTest ||= {}).solidSkin = pkSolidSkin; } catch (e) {}
